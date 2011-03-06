@@ -7,11 +7,16 @@
 //
 
 #import <Cocoa/Cocoa.h>
+@class SetupController;
 
 @interface SelfAdminAppDelegate : NSObject <NSApplicationDelegate> {
-    NSWindow *window;
+    IBOutlet NSWindow *window;
+	IBOutlet SetupController *setupCtrl;
 }
 
-@property (assign) IBOutlet NSWindow *window;
+//@property (assign) IBOutlet NSWindow *window;
+
+-(SetupController *) setupCtrl;
+-(void) setSetupCtrl:(SetupController *) setupCtrl;
 
 @end

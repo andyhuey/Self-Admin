@@ -10,7 +10,19 @@
 
 @implementation SelfAdminAppDelegate
 
-@synthesize window;
+//@synthesize window;
+
+-(SetupController *) setupCtrl {
+	return setupCtrl;
+}
+
+-(void) setSetupCtrl:(SetupController *) newSetupCtrl {
+	if (setupCtrl != newSetupCtrl) {
+		[newSetupCtrl retain];
+		[setupCtrl release];
+		setupCtrl = newSetupCtrl;
+	}
+}
 
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification {
 	// Insert code here to initialize your application 

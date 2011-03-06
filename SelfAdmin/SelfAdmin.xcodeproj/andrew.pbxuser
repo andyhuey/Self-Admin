@@ -1,9 +1,28 @@
 // !$*UTF8*$!
 {
+	256AC3D80F4B6AC300CF3369 /* SelfAdminAppDelegate.h */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {556, 368}}";
+			sepNavSelRange = "{344, 0}";
+			sepNavVisRange = "{0, 323}";
+			sepNavWindowFrame = "{{15, 62}, {750, 716}}";
+		};
+	};
+	256AC3D90F4B6AC300CF3369 /* SelfAdminAppDelegate.m */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {580, 512}}";
+			sepNavSelRange = "{448, 0}";
+			sepNavVisRange = "{281, 308}";
+			sepNavWindowFrame = "{{384, 59}, {750, 716}}";
+		};
+	};
 	29B97313FDCFA39411CA2CEA /* Project object */ = {
 		activeBuildConfigurationName = Debug;
 		activeExecutable = 49C767E51322C31F0032C233 /* SelfAdmin */;
 		activeTarget = 8D1107260486CEB800E47090 /* SelfAdmin */;
+		addToTargets = (
+			8D1107260486CEB800E47090 /* SelfAdmin */,
+		);
 		codeSenseManager = 49C767F81322C3290032C233 /* Code sense */;
 		executables = (
 			49C767E51322C31F0032C233 /* SelfAdmin */,
@@ -16,7 +35,7 @@
 					20,
 					341,
 					20,
-					48.16259765625,
+					48,
 					43,
 					43,
 					20,
@@ -31,12 +50,123 @@
 					PBXFileDataSource_Target_ColumnID,
 				);
 			};
-			PBXPerProjectTemplateStateSaveDate = 321045279;
-			PBXWorkspaceStateSaveDate = 321045279;
+			PBXPerProjectTemplateStateSaveDate = 321127628;
+			PBXWorkspaceStateSaveDate = 321127628;
+		};
+		perUserProjectItems = {
+			49BE928E13241DAC00A74436 /* PBXTextBookmark */ = 49BE928E13241DAC00A74436 /* PBXTextBookmark */;
+			49BE928F13241DAC00A74436 /* PBXTextBookmark */ = 49BE928F13241DAC00A74436 /* PBXTextBookmark */;
+			49BE929113241DAC00A74436 /* PBXTextBookmark */ = 49BE929113241DAC00A74436 /* PBXTextBookmark */;
+			49BE929213241DAC00A74436 /* PBXTextBookmark */ = 49BE929213241DAC00A74436 /* PBXTextBookmark */;
+			49BE92C913241FC300A74436 /* PBXTextBookmark */ = 49BE92C913241FC300A74436 /* PBXTextBookmark */;
+			49BE92CA13241FC300A74436 /* PBXTextBookmark */ = 49BE92CA13241FC300A74436 /* PBXTextBookmark */;
+			49BE92D013241FD200A74436 /* PBXTextBookmark */ = 49BE92D013241FD200A74436 /* PBXTextBookmark */;
 		};
 		sourceControlManager = 49C767F71322C3290032C233 /* Source Control */;
 		userBuildSettings = {
 		};
+	};
+	49518F4D1323D4DF00936068 /* SetupController.h */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {519, 624}}";
+			sepNavSelRange = "{0, 0}";
+			sepNavVisRange = "{3, 331}";
+			sepNavWindowFrame = "{{409, 62}, {750, 716}}";
+		};
+	};
+	49518F4E1323D4DF00936068 /* SetupController.m */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {460, 2080}}";
+			sepNavSelRange = "{2676, 0}";
+			sepNavVisRange = "{2512, 274}";
+			sepNavWindowFrame = "{{23, 61}, {881, 717}}";
+		};
+	};
+	49518FC11323DFAA00936068 /* SelfAdminModel.h */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {519, 528}}";
+			sepNavSelRange = "{0, 0}";
+			sepNavVisRange = "{0, 267}";
+			sepNavWindowFrame = "{{494, 59}, {750, 719}}";
+		};
+	};
+	49518FC21323DFAA00936068 /* SelfAdminModel.m */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {691, 992}}";
+			sepNavSelRange = "{189, 0}";
+			sepNavVisRange = "{379, 550}";
+			sepNavWindowFrame = "{{15, 59}, {750, 719}}";
+		};
+	};
+	49BE928E13241DAC00A74436 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 256AC3D80F4B6AC300CF3369 /* SelfAdminAppDelegate.h */;
+		name = "SelfAdminAppDelegate.h: 17";
+		rLen = 0;
+		rLoc = 344;
+		rType = 0;
+		vrLen = 323;
+		vrLoc = 0;
+	};
+	49BE928F13241DAC00A74436 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 256AC3D90F4B6AC300CF3369 /* SelfAdminAppDelegate.m */;
+		name = "SelfAdminAppDelegate.m: 23";
+		rLen = 0;
+		rLoc = 448;
+		rType = 0;
+		vrLen = 308;
+		vrLoc = 281;
+	};
+	49BE929113241DAC00A74436 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 49518FC21323DFAA00936068 /* SelfAdminModel.m */;
+		name = "SelfAdminModel.m: 14";
+		rLen = 0;
+		rLoc = 189;
+		rType = 0;
+		vrLen = 235;
+		vrLoc = 0;
+	};
+	49BE929213241DAC00A74436 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 49518F4D1323D4DF00936068 /* SetupController.h */;
+		name = "SetupController.h: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 331;
+		vrLoc = 3;
+	};
+	49BE92C913241FC300A74436 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 49518F4E1323D4DF00936068 /* SetupController.m */;
+		name = "SetupController.m: 111";
+		rLen = 0;
+		rLoc = 2711;
+		rType = 0;
+		vrLen = 312;
+		vrLoc = 2450;
+	};
+	49BE92CA13241FC300A74436 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 49518FC11323DFAA00936068 /* SelfAdminModel.h */;
+		name = "SelfAdminModel.h: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 267;
+		vrLoc = 0;
+	};
+	49BE92D013241FD200A74436 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 256AC3D90F4B6AC300CF3369 /* SelfAdminAppDelegate.m */;
+		name = "SelfAdminAppDelegate.m: 23";
+		rLen = 0;
+		rLoc = 448;
+		rType = 0;
+		vrLen = 308;
+		vrLoc = 281;
 	};
 	49C767E51322C31F0032C233 /* SelfAdmin */ = {
 		isa = PBXExecutable;
