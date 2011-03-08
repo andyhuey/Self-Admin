@@ -13,7 +13,7 @@
 
 // getters and setters
 -(NSString *) label1 {
-	return label1;
+	return [[label1 retain] autorelease];
 }
 
 -(void) setLabel1:(NSString *) newLabel1 {
@@ -24,7 +24,7 @@
 }
 
 -(NSString *) label2 {
-	return label2;
+	return [[label2 retain] autorelease];
 }
 
 -(void) setLabel2:(NSString *) newLabel2 {
@@ -35,11 +35,14 @@
 }
 
 -(NSString *) subjectID {
-	return subjectID;
+	return [[subjectID retain] autorelease];
 }
 
 -(void) setSubjectID:(NSString *) newSubjectID {
-	subjectID = newSubjectID;
+	if (subjectID != newSubjectID) {
+		[subjectID release];
+		subjectID = [newSubjectID copy];
+	}
 }
 
 // not sure...

@@ -23,6 +23,8 @@
 	IBOutlet NSButton *cancelButton;
 	IBOutlet NSButton *nextButton;
 	IBOutlet NSButton *okButton;
+	
+	IBOutlet NSTableView *prTableView;
 }
 
 -(SelfAdminModel *) saModel;

@@ -56,6 +56,7 @@
 }
 
 -(void) toggleProgRatioList: (BOOL) enable {
+	[prTableView setEnabled: enable];
 	[okButton setEnabled: enable];
 }
 
@@ -80,11 +81,10 @@
 	return NO;
 }
 	
-
 -(IBAction) nextButtonPressed:(id)sender {
 	// validate input fields
 	
-	// populate PR list
+	// populate PR list	
 	
 	// enable PR list and OK button
 	[self toggleProgRatioList:YES];
@@ -95,7 +95,7 @@
 
 -(IBAction) okButtonPressed:(id)sender {
 	// validate PR values
-
+	
 	// show warning if not progressive.
 	if ([self showNonProgressiveWarning] == NO) {
 		return;
@@ -103,6 +103,20 @@
 	
 	// set up & open trial window, and close this one...
 }
+
+- (NSInteger)numberOfRowsInTableView:(NSTableView *)aTableView {
+	// TODO: return 0, maybe, before 'next' is hit.
+	// then, return value from # of trials box.
+	return 100;
+}
+
+- (id)			tableView:(NSTableView *)aTableView 
+objectValueForTableColumn:(NSTableColumn *)aTableColumn 
+			   row:(NSInteger)rowIndex {
+	// TODO: much to do here...
+	return [NSString stringWithFormat:@"Row = %d", rowIndex];
+}
+
 
 -(void) awakeFromNib {
 	//NSLog(@"wakey wakey!");
