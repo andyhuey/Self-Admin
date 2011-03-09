@@ -83,8 +83,12 @@
 	
 -(IBAction) nextButtonPressed:(id)sender {
 	// validate input fields
+	int nTrials = [numberOfTrialsField intValue];
+	if (nTrials < 1 || nTrials > 100)
+		return;
 	
 	// populate PR list	
+	[prTableView reloadData];
 	
 	// enable PR list and OK button
 	[self toggleProgRatioList:YES];
@@ -101,13 +105,21 @@
 		return;
 	}
 	
-	// set up & open trial window, and close this one...
+	// save values to model.
+	// pass pointer to (or copy of) model object along to TrialController.
+	// close this window & show the trial window.
+	// (the trial controller should actually be showing the trial window...)
+	[setupWindow orderOut:self];
+	[trialWindow makeKeyAndOrderFront: self];
 }
 
 - (NSInteger)numberOfRowsInTableView:(NSTableView *)aTableView {
+	if (!aTableView) return 0;
 	// TODO: return 0, maybe, before 'next' is hit.
 	// then, return value from # of trials box.
-	return 100;
+	int nTrials = [numberOfTrialsField intValue];
+	return MAX(0, nTrials);
+	//return 100;
 }
 
 - (id)			tableView:(NSTableView *)aTableView 

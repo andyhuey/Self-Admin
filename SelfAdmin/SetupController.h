@@ -12,6 +12,9 @@
 @interface SetupController : NSObject {
 	SelfAdminModel *saModel;
 	
+	IBOutlet NSWindow *setupWindow;
+	IBOutlet NSWindow *trialWindow;
+	
 	IBOutlet NSTextField *label1Field;	// drug
 	IBOutlet NSTextField *label2Field;	// money
 	IBOutlet NSTextField *subjectIDField;
