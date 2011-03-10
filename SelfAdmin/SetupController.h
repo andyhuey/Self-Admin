@@ -28,6 +28,8 @@
 	IBOutlet NSButton *okButton;
 	
 	IBOutlet NSTableView *prTableView;
+	IBOutlet NSTableColumn *trialNumCol;
+	IBOutlet NSTableColumn *prValCol;
 }
 
 -(SelfAdminModel *) saModel;

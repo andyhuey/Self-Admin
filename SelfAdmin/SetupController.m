@@ -126,7 +126,11 @@
 objectValueForTableColumn:(NSTableColumn *)aTableColumn 
 			   row:(NSInteger)rowIndex {
 	// TODO: much to do here...
-	return [NSString stringWithFormat:@"Row = %d", rowIndex];
+	if (aTableColumn == trialNumCol) {
+		return [NSString stringWithFormat:@"%d", rowIndex];
+	} else {
+		return nil;
+	}
 }
 
 

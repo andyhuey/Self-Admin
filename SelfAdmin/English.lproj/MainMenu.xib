@@ -12,9 +12,9 @@
 		</object>
 		<object class="NSMutableArray" key="IBDocument.EditedObjectIDs">
 			<bool key="EncodedWithXMLCoder">YES</bool>
+			<integer value="608"/>
 			<integer value="372"/>
 			<integer value="29"/>
-			<integer value="608"/>
 		</object>
 		<object class="NSArray" key="IBDocument.PluginDependencies">
 			<bool key="EncodedWithXMLCoder">YES</bool>
@@ -1817,6 +1817,7 @@
 				<string key="NSWindowTitle">Trial</string>
 				<string key="NSWindowClass">NSWindow</string>
 				<nil key="NSViewClass"/>
+				<string key="NSWindowContentMaxSize">{1.79769e+308, 1.79769e+308}</string>
 				<object class="NSView" key="NSWindowView" id="86109544">
 					<reference key="NSNextResponder"/>
 					<int key="NSvFlags">256</int>
@@ -2693,6 +2694,22 @@
 						<reference key="destination" ref="178768195"/>
 					</object>
 					<int key="connectionID">611</int>
+				</object>
+				<object class="IBConnectionRecord">
+					<object class="IBOutletConnection" key="connection">
+						<string key="label">trialNumCol</string>
+						<reference key="source" ref="1041789918"/>
+						<reference key="destination" ref="160719053"/>
+					</object>
+					<int key="connectionID">612</int>
+				</object>
+				<object class="IBConnectionRecord">
+					<object class="IBOutletConnection" key="connection">
+						<string key="label">prValCol</string>
+						<reference key="source" ref="1041789918"/>
+						<reference key="destination" ref="341233135"/>
+					</object>
+					<int key="connectionID">613</int>
 				</object>
 			</object>
 			<object class="IBMutableOrderedSet" key="objectRecords">
@@ -4736,7 +4753,7 @@
 				</object>
 			</object>
 			<nil key="sourceID"/>
-			<int key="maxID">611</int>
+			<int key="maxID">613</int>
 		</object>
 		<object class="IBClassDescriber" key="IBDocument.Classes">
 			<object class="NSMutableArray" key="referencedPartialClassDescriptions">
@@ -4849,10 +4866,12 @@
 							<string>numberOfTrialsStepper</string>
 							<string>okButton</string>
 							<string>prTableView</string>
+							<string>prValCol</string>
 							<string>sessionLengthField</string>
 							<string>sessionLengthStepper</string>
 							<string>setupWindow</string>
 							<string>subjectIDField</string>
+							<string>trialNumCol</string>
 							<string>trialWindow</string>
 						</object>
 						<object class="NSMutableArray" key="dict.values">
@@ -4865,10 +4884,12 @@
 							<string>NSStepper</string>
 							<string>NSButton</string>
 							<string>NSTableView</string>
+							<string>NSTableColumn</string>
 							<string>NSTextField</string>
 							<string>NSStepper</string>
 							<string>NSWindow</string>
 							<string>NSTextField</string>
+							<string>NSTableColumn</string>
 							<string>NSWindow</string>
 						</object>
 					</object>
@@ -4884,10 +4905,12 @@
 							<string>numberOfTrialsStepper</string>
 							<string>okButton</string>
 							<string>prTableView</string>
+							<string>prValCol</string>
 							<string>sessionLengthField</string>
 							<string>sessionLengthStepper</string>
 							<string>setupWindow</string>
 							<string>subjectIDField</string>
+							<string>trialNumCol</string>
 							<string>trialWindow</string>
 						</object>
 						<object class="NSMutableArray" key="dict.values">
@@ -4925,6 +4948,10 @@
 								<string key="candidateClassName">NSTableView</string>
 							</object>
 							<object class="IBToOneOutletInfo">
+								<string key="name">prValCol</string>
+								<string key="candidateClassName">NSTableColumn</string>
+							</object>
+							<object class="IBToOneOutletInfo">
 								<string key="name">sessionLengthField</string>
 								<string key="candidateClassName">NSTextField</string>
 							</object>
@@ -4939,6 +4966,10 @@
 							<object class="IBToOneOutletInfo">
 								<string key="name">subjectIDField</string>
 								<string key="candidateClassName">NSTextField</string>
+							</object>
+							<object class="IBToOneOutletInfo">
+								<string key="name">trialNumCol</string>
+								<string key="candidateClassName">NSTableColumn</string>
 							</object>
 							<object class="IBToOneOutletInfo">
 								<string key="name">trialWindow</string>
