@@ -30,6 +30,8 @@
 	IBOutlet NSTableView *prTableView;
 	IBOutlet NSTableColumn *trialNumCol;
 	IBOutlet NSTableColumn *prValCol;
+	
+	NSMutableArray *aPrValues;
 }
 
 -(SelfAdminModel *) saModel;

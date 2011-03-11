@@ -50,8 +50,7 @@
 	[sessionLengthField setEnabled: enable];
 	[numberOfTrialsField setEnabled: enable];
 	[sessionLengthStepper setEnabled: enable];
-	[numberOfTrialsStepper setEnabled: enable];
-	
+	[numberOfTrialsStepper setEnabled: enable];	
 	[nextButton setEnabled: enable];
 }
 
@@ -81,14 +80,31 @@
 	return NO;
 }
 	
+-(void)prTableSingleClick:(id)sender {
+	int rowIndex = [sender selectedRow];	// or clickedRow?
+	//NSLog(@"Editing row %d", rowIndex);
+	if (rowIndex >= 0) {
+		[sender editColumn:1 row:rowIndex withEvent:nil select:YES];
+	}
+}
+	
 -(IBAction) nextButtonPressed:(id)sender {
 	// validate input fields
 	int nTrials = [numberOfTrialsField intValue];
 	if (nTrials < 1 || nTrials > 100)
 		return;
 	
+	// init the array for the PR values
+	aPrValues = [[NSMutableArray alloc] initWithCapacity:nTrials];
+	for (int i=0; i < nTrials; i++) {
+		[aPrValues addObject:@""];
+	}
+	
 	// populate PR list	
 	[prTableView reloadData];
+	// set up click handling
+	[prTableView setTarget:self];
+	[prTableView setAction:@selector(prTableSingleClick:)];
 	
 	// enable PR list and OK button
 	[self toggleProgRatioList:YES];
@@ -125,14 +141,34 @@
 - (id)			tableView:(NSTableView *)aTableView 
 objectValueForTableColumn:(NSTableColumn *)aTableColumn 
 			   row:(NSInteger)rowIndex {
-	// TODO: much to do here...
+	// first col is just row index. 2nd is data.
 	if (aTableColumn == trialNumCol) {
-		return [NSString stringWithFormat:@"%d", rowIndex];
+		return [NSString stringWithFormat:@"%d", rowIndex+1];
+	} else if (aTableColumn == prValCol) {
+		return [aPrValues objectAtIndex: rowIndex];
 	} else {
 		return nil;
 	}
 }
 
+-(void)tableView:(NSTableView *)aTableView 
+  setObjectValue:(id)aData
+  forTableColumn:(NSTableColumn *)aTableColumn
+			 row:(NSInteger)rowIndex {
+	if (aTableColumn == prValCol) {
+		NSString *oldData;
+		oldData = [aPrValues objectAtIndex: rowIndex];
+		if (![oldData isEqual: aData]) {
+			// update the data source.
+			[aPrValues replaceObjectAtIndex:rowIndex withObject:aData];
+			// * I wonder if I can select the next row here...
+			if (rowIndex < [aPrValues count] - 1) {
+				//[aTableView selectRowIndexes:[NSIndexSet indexSetWithIndex:rowIndex+1] byExtendingSelection:NO];
+				[aTableView editColumn:1 row:rowIndex+1 withEvent:nil select:YES];
+			}
+		}
+	}
+}	
 
 -(void) awakeFromNib {
 	//NSLog(@"wakey wakey!");
@@ -143,7 +179,10 @@ objectValueForTableColumn:(NSTableColumn *)aTableColumn
 // not sure if I need this...
 -(void) dealloc {
 	// set stuff to nil...
-	self.saModel = nil;	//?
+	[self.saModel release];
+	self.saModel = nil;
+	[aPrValues release];
+	aPrValues = nil;
 	[super dealloc];
 }
 @end
