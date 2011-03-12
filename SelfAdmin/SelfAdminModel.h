@@ -14,17 +14,24 @@
 	NSString *label1;	// drug
 	NSString *label2;	// money
 	NSString *subjectID;
-	NSInteger *sessionLength;
-	NSInteger *numberOfTrials;
-	
+	NSInteger sessionLength;
+	NSInteger numberOfTrials;
+	NSMutableArray *trialList;
 }
 // getters and setters
 -(NSString *) label1;
 -(void) setLabel1:(NSString *) label1;
+
 -(NSString *) label2;
 -(void) setLabel2:(NSString *) label2;
+
 -(NSString *) subjectID;
 -(void) setSubjectID:(NSString *) subjectID;
 
+-(NSInteger) sessionLength;
+-(void) setSessionLength:(NSInteger) sessionLength;
+
+-(NSInteger) numberOfTrials;
+-(void) setNumberOfTrials:(NSInteger) numberOfTrials;
 
 @end

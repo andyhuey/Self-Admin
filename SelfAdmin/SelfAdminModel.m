@@ -45,7 +45,22 @@
 	}
 }
 
-// not sure...
+-(NSInteger) sessionLength {
+	return sessionLength;
+}
+
+-(void) setSessionLength:(NSInteger)newSessionLength {
+	sessionLength = newSessionLength;
+}
+
+-(NSInteger) numberOfTrials {
+	return numberOfTrials;
+}
+
+-(void) setNumberOfTrials:(NSInteger)newNumberOfTrials {
+	numberOfTrials = newNumberOfTrials;
+}
+
 -(id) init {
 	if (self = [super init]) {
 		// ...
@@ -53,11 +68,14 @@
 	return self;
 }
 
-// not sure if I need this...
 -(void) dealloc {
-	self.label1 = nil;	// this should also release it?
+	[self.label1 release];
+	self.label1 = nil;
+	[self.label2 release];
 	self.label2 = nil;
+	[self.subjectID release];
 	self.subjectID = nil;
+	
 	[super dealloc];
 }
 

@@ -8,10 +8,11 @@
 
 #import "SetupController.h"
 #import "SelfAdminModel.h"
+#import "Constants.h"
 
 @implementation SetupController
 
--(SelfAdminModel *) saModel {
+/* -(SelfAdminModel *) saModel {
 	return saModel;
 }
 
@@ -22,6 +23,7 @@
 		saModel = newSaModel;
 	}
 }
+ */
 
 - (IBAction) sessionLengthValueChanged:(id)sender {
 	int myValue = [sender intValue];
@@ -81,7 +83,8 @@
 }
 	
 -(void)prTableSingleClick:(id)sender {
-	int rowIndex = [sender selectedRow];	// or clickedRow?
+	// edit value on single-click
+	int rowIndex = [sender selectedRow];
 	//NSLog(@"Editing row %d", rowIndex);
 	if (rowIndex >= 0) {
 		[sender editColumn:1 row:rowIndex withEvent:nil select:YES];
@@ -90,13 +93,23 @@
 	
 -(IBAction) nextButtonPressed:(id)sender {
 	// validate input fields
-	// (these are enforced by Number Formatters, so I shouldn't really need to check these.)
+	// (also enforced by Number Formatters.)
 	int nTrials = [numberOfTrialsField intValue];
-	if (nTrials < 1 || nTrials > 100)
+	if (nTrials < 1 || nTrials > MaxNumOfTrials)
 		return;
 	int nSessionLength = [sessionLengthField intValue];
-	if (nSessionLength < 1 || nSessionLength > 99999)
+	if (nSessionLength < 1 || nSessionLength > MaxSessionLength)
 		return;
+	// must have a subject ID
+	if ([[subjectIDField stringValue] length] < 1)
+		return;
+	
+	// save to model
+	saModel.label1 = [label1Field stringValue];
+	saModel.label2 = [label2Field stringValue];
+	saModel.subjectID = [subjectIDField stringValue];
+	saModel.sessionLength = nSessionLength;
+	saModel.numberOfTrials = nTrials;
 	
 	// init the array for the PR values
 	aPrValues = [[NSMutableArray alloc] initWithCapacity:nTrials];
@@ -133,9 +146,9 @@
 
 -(IBAction) okButtonPressed:(id)sender {
 	// make sure we save the last cell
-	[setupWindow makeFirstResponder:setupWindow];	// ??
+	[setupWindow makeFirstResponder:setupWindow];
 	
-	// validate PR values, and how warning if not progressive.
+	// validate PR values, and show warning if not progressive.
 	if (![self isPrArrayProgressive]) {
 		if ([self showNonProgressiveWarning] == NO) {
 			return;
@@ -143,20 +156,17 @@
 	}
 	
 	// save values to model.
-	// pass pointer to (or copy of) model object along to TrialController.
+	// pass copy of model object along to TrialController.
 	// close this window & show the trial window.
-	// (the trial controller should actually be showing the trial window...)
+	// (the trial controller (or model) should actually be showing the trial window...)
 	[setupWindow orderOut:self];
 	[trialWindow makeKeyAndOrderFront: self];
 }
 
 - (NSInteger)numberOfRowsInTableView:(NSTableView *)aTableView {
 	if (!aTableView) return 0;
-	// TODO: return 0, maybe, before 'next' is hit.
-	// then, return value from # of trials box.
-	int nTrials = [numberOfTrialsField intValue];
-	return MAX(0, nTrials);
-	//return 100;
+	//int nTrials = [numberOfTrialsField intValue];
+	return MAX(0, saModel.numberOfTrials);
 }
 
 - (id)			tableView:(NSTableView *)aTableView 
@@ -182,9 +192,8 @@ objectValueForTableColumn:(NSTableColumn *)aTableColumn
 		if (![oldData isEqual: aData]) {
 			// update the data source.
 			[aPrValues replaceObjectAtIndex:rowIndex withObject:aData];
-			// * I wonder if I can select the next row here...
+			// select and edit the next row
 			if (rowIndex < [aPrValues count] - 1) {
-				//[aTableView selectRowIndexes:[NSIndexSet indexSetWithIndex:rowIndex+1] byExtendingSelection:NO];
 				[aTableView editColumn:1 row:rowIndex+1 withEvent:nil select:YES];
 			}
 		}
@@ -192,16 +201,22 @@ objectValueForTableColumn:(NSTableColumn *)aTableColumn
 }	
 
 -(void) awakeFromNib {
-	//NSLog(@"wakey wakey!");
+	NSLog(@"wakey wakey!");
 	// not sure if I'm doing this right...
-	self.saModel = [[SelfAdminModel new] autorelease];
+	saModel = [[SelfAdminModel alloc] init];
+	
+	// set default values for setup fields.
+	[subjectIDField setStringValue: DefaultSubjectID];
+	[sessionLengthField setIntValue: DefaultSessionLength];
+	[sessionLengthStepper setIntValue: DefaultSessionLength];
+	[numberOfTrialsField setIntValue: DefaultNumOfTrials];
+	[numberOfTrialsStepper setIntValue: DefaultNumOfTrials];
+
 }
 
-// not sure if I need this...
 -(void) dealloc {
-	// set stuff to nil...
-	[self.saModel release];
-	self.saModel = nil;
+	[saModel release];
+	saModel = nil;
 	[aPrValues release];
 	aPrValues = nil;
 	[super dealloc];

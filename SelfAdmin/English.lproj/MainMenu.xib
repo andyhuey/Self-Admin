@@ -13,8 +13,8 @@
 		<object class="NSMutableArray" key="IBDocument.EditedObjectIDs">
 			<bool key="EncodedWithXMLCoder">YES</bool>
 			<integer value="29"/>
-			<integer value="372"/>
 			<integer value="608"/>
+			<integer value="372"/>
 		</object>
 		<object class="NSArray" key="IBDocument.PluginDependencies">
 			<bool key="EncodedWithXMLCoder">YES</bool>
@@ -1521,7 +1521,7 @@
 											<object class="NSLocale" id="453252943">
 												<string key="NS.identifier"/>
 											</object>
-											<real value="99999"/>
+											<real value="100"/>
 											<real value="0.0"/>
 											<string>-∞</string>
 											<string/>
@@ -1549,7 +1549,7 @@
 										</object>
 									</object>
 									<real value="0.0" key="NS.min"/>
-									<real value="99999" key="NS.max"/>
+									<real value="100" key="NS.max"/>
 									<object class="NSDecimalNumberHandler" key="NS.rounding">
 										<int key="NS.roundingmode">3</int>
 										<bool key="NS.raise.overflow">YES</bool>

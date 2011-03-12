@@ -34,8 +34,8 @@
 	NSMutableArray *aPrValues;
 }
 
--(SelfAdminModel *) saModel;
--(void) setSaModel:(SelfAdminModel *) saModel;
+//-(SelfAdminModel *) saModel;
+//-(void) setSaModel:(SelfAdminModel *) saModel;
 
 -(IBAction) sessionLengthValueChanged:(id)sender;
 -(IBAction) numberOfTrialsValueChanged:(id)sender;
