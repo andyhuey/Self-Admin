@@ -217,8 +217,8 @@ objectValueForTableColumn:(NSTableColumn *)aTableColumn
 -(void) dealloc {
 	[saModel release];
 	saModel = nil;
-	[aPrValues release];
-	aPrValues = nil;
+	//[aPrValues release];
+	//aPrValues = nil;
 	[super dealloc];
 }
 @end

@@ -11,6 +11,7 @@
 		256AC3DA0F4B6AC300CF3369 /* SelfAdminAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 256AC3D90F4B6AC300CF3369 /* SelfAdminAppDelegate.m */; };
 		49518F4F1323D4DF00936068 /* SetupController.m in Sources */ = {isa = PBXBuildFile; fileRef = 49518F4E1323D4DF00936068 /* SetupController.m */; };
 		49518FC31323DFAA00936068 /* SelfAdminModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 49518FC21323DFAA00936068 /* SelfAdminModel.m */; };
+		49C239A6132C1EE600F883E4 /* TrialController.m in Sources */ = {isa = PBXBuildFile; fileRef = 49C239A5132C1EE600F883E4 /* TrialController.m */; };
 		49D840CE132BCB3F00FF4FCB /* Constants.m in Sources */ = {isa = PBXBuildFile; fileRef = 49D840CD132BCB3F00FF4FCB /* Constants.m */; };
 		49D84102132BD4B500FF4FCB /* TrialData.m in Sources */ = {isa = PBXBuildFile; fileRef = 49D84101132BD4B500FF4FCB /* TrialData.m */; };
 		8D11072B0486CEB800E47090 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 089C165CFE840E0CC02AAC07 /* InfoPlist.strings */; };
@@ -33,6 +34,8 @@
 		49518F4E1323D4DF00936068 /* SetupController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SetupController.m; sourceTree = "<group>"; };
 		49518FC11323DFAA00936068 /* SelfAdminModel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SelfAdminModel.h; sourceTree = "<group>"; };
 		49518FC21323DFAA00936068 /* SelfAdminModel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SelfAdminModel.m; sourceTree = "<group>"; };
+		49C239A4132C1EE600F883E4 /* TrialController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TrialController.h; sourceTree = "<group>"; };
+		49C239A5132C1EE600F883E4 /* TrialController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TrialController.m; sourceTree = "<group>"; };
 		49D840CC132BCB3F00FF4FCB /* Constants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Constants.h; sourceTree = "<group>"; };
 		49D840CD132BCB3F00FF4FCB /* Constants.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Constants.m; sourceTree = "<group>"; };
 		49D84100132BD4B500FF4FCB /* TrialData.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TrialData.h; sourceTree = "<group>"; };
@@ -66,6 +69,8 @@
 				49D840CD132BCB3F00FF4FCB /* Constants.m */,
 				49D84100132BD4B500FF4FCB /* TrialData.h */,
 				49D84101132BD4B500FF4FCB /* TrialData.m */,
+				49C239A4132C1EE600F883E4 /* TrialController.h */,
+				49C239A5132C1EE600F883E4 /* TrialController.m */,
 			);
 			name = Classes;
 			sourceTree = "<group>";
@@ -205,6 +210,7 @@
 				49518FC31323DFAA00936068 /* SelfAdminModel.m in Sources */,
 				49D840CE132BCB3F00FF4FCB /* Constants.m in Sources */,
 				49D84102132BD4B500FF4FCB /* TrialData.m in Sources */,
+				49C239A6132C1EE600F883E4 /* TrialController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
