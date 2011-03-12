@@ -90,8 +90,12 @@
 	
 -(IBAction) nextButtonPressed:(id)sender {
 	// validate input fields
+	// (these are enforced by Number Formatters, so I shouldn't really need to check these.)
 	int nTrials = [numberOfTrialsField intValue];
 	if (nTrials < 1 || nTrials > 100)
+		return;
+	int nSessionLength = [sessionLengthField intValue];
+	if (nSessionLength < 1 || nSessionLength > 99999)
 		return;
 	
 	// init the array for the PR values
@@ -113,12 +117,29 @@
 	[self toggleSetupFields:NO]; 
 }
 
+-(BOOL) isPrArrayProgressive {
+	// returns true if array is progressive
+	int iPrevVal = 0;
+	for (int i=0; i< [aPrValues count]; i++) {
+		int iCurrVal = [[aPrValues objectAtIndex: i] intValue];
+		//NSLog(@"iCurrVal = %d", iCurrVal);
+		if (iCurrVal <= iPrevVal) {
+			return NO;
+		}
+		iPrevVal = iCurrVal;
+	}
+	return YES;
+}
+
 -(IBAction) okButtonPressed:(id)sender {
-	// validate PR values
+	// make sure we save the last cell
+	[setupWindow makeFirstResponder:setupWindow];	// ??
 	
-	// show warning if not progressive.
-	if ([self showNonProgressiveWarning] == NO) {
-		return;
+	// validate PR values, and how warning if not progressive.
+	if (![self isPrArrayProgressive]) {
+		if ([self showNonProgressiveWarning] == NO) {
+			return;
+		}
 	}
 	
 	// save values to model.
