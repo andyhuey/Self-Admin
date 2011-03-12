@@ -7,11 +7,12 @@
 //
 
 #import "SelfAdminModel.h"
-
+#import "Constants.h"
+#import "TrialData.h"
 
 @implementation SelfAdminModel
 
-// getters and setters
+// -- getters and setters
 -(NSString *) label1 {
 	return [[label1 retain] autorelease];
 }
@@ -61,9 +62,47 @@
 	numberOfTrials = newNumberOfTrials;
 }
 
+-(NSMutableArray *) trialList {
+	return trialList;
+}
+
+-(void) setTrialList:(NSMutableArray *) newTrialList {
+	if (trialList != newTrialList) {
+        [trialList release];
+        trialList = [newTrialList mutableCopy];
+    }
+}
+
+// -- useful methods...
+-(void) initTrialList {
+	// assume it's already init'd, and that we already have # of trials set.
+	for (int i=0; i < numberOfTrials; i++) {
+		TrialData *td = [[TrialData alloc] initWithIndex: i];
+		[trialList addObject:td];
+		[td release];	// maybe.
+	}
+}
+
+-(BOOL) isPrArrayProgressive {
+	// returns true if array is progressive
+	int iPrevVal = 0;
+	for (int i=0; i< [trialList count]; i++) {
+		TrialData *td = [trialList objectAtIndex: i];
+		int iCurrVal = td.prValue;
+		//NSLog(@"iCurrVal = %d", iCurrVal);
+		if (iCurrVal <= iPrevVal) {
+			return NO;
+		}
+		iPrevVal = iCurrVal;
+	}
+	return YES;
+}
+
+
+// -- init and dealloc
 -(id) init {
 	if (self = [super init]) {
-		// ...
+		trialList = [[NSMutableArray alloc] initWithCapacity: MaxNumOfTrials];
 	}
 	return self;
 }
@@ -75,6 +114,14 @@
 	self.label2 = nil;
 	[self.subjectID release];
 	self.subjectID = nil;
+	
+	// don't need to do this. array does it for you...
+	/*for (int i=0; i < numberOfTrials; i++) {
+		[[trialList objectAtIndex:i] release];
+	}*/	
+	
+	[trialList release];
+	trialList = nil;
 	
 	[super dealloc];
 }

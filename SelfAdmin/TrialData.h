@@ -13,8 +13,26 @@
 	NSInteger index;
 	NSInteger prValue;
 	NSInteger option;
-	NSNumber *rateOfRespose;
 	NSInteger latency;
+	NSNumber *rateOfResponse;
 }
+
+// getters and setters
+-(NSInteger) index;
+-(void) setIndex:(NSInteger) index;
+
+-(NSInteger) prValue;
+-(void) setPrValue:(NSInteger) prValue;
+
+-(NSInteger) option;
+-(void) setOption:(NSInteger) option;
+
+-(NSInteger) latency;
+-(void) setLatency:(NSInteger) latency;
+
+-(NSNumber *) rateOfResponse;
+-(void) setRateOfResponse:(NSNumber *) rateOfResponse;
+
+-(id) initWithIndex: (NSInteger) newIndex;
 
 @end

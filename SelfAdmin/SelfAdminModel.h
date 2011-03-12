@@ -7,7 +7,7 @@
 //
 
 #import <Cocoa/Cocoa.h>
-
+//@class TrialData;
 
 @interface SelfAdminModel : NSObject {
 	//setup variables
@@ -18,6 +18,7 @@
 	NSInteger numberOfTrials;
 	NSMutableArray *trialList;
 }
+
 // getters and setters
 -(NSString *) label1;
 -(void) setLabel1:(NSString *) label1;
@@ -33,5 +34,12 @@
 
 -(NSInteger) numberOfTrials;
 -(void) setNumberOfTrials:(NSInteger) numberOfTrials;
+
+-(NSMutableArray *) trialList;
+-(void) setTrialList:(NSMutableArray *) trialList;
+
+// useful methods
+-(void) initTrialList;
+-(BOOL) isPrArrayProgressive;
 
 @end

@@ -8,6 +8,7 @@
 
 #import "SetupController.h"
 #import "SelfAdminModel.h"
+#import "TrialData.h"
 #import "Constants.h"
 
 @implementation SetupController
@@ -112,10 +113,11 @@
 	saModel.numberOfTrials = nTrials;
 	
 	// init the array for the PR values
-	aPrValues = [[NSMutableArray alloc] initWithCapacity:nTrials];
+	[saModel initTrialList];
+	/*aPrValues = [[NSMutableArray alloc] initWithCapacity:nTrials];
 	for (int i=0; i < nTrials; i++) {
 		[aPrValues addObject:@""];
-	}
+	}*/
 	
 	// populate PR list	
 	[prTableView reloadData];
@@ -130,26 +132,12 @@
 	[self toggleSetupFields:NO]; 
 }
 
--(BOOL) isPrArrayProgressive {
-	// returns true if array is progressive
-	int iPrevVal = 0;
-	for (int i=0; i< [aPrValues count]; i++) {
-		int iCurrVal = [[aPrValues objectAtIndex: i] intValue];
-		//NSLog(@"iCurrVal = %d", iCurrVal);
-		if (iCurrVal <= iPrevVal) {
-			return NO;
-		}
-		iPrevVal = iCurrVal;
-	}
-	return YES;
-}
-
 -(IBAction) okButtonPressed:(id)sender {
 	// make sure we save the last cell
 	[setupWindow makeFirstResponder:setupWindow];
 	
 	// validate PR values, and show warning if not progressive.
-	if (![self isPrArrayProgressive]) {
+	if (![saModel isPrArrayProgressive]) {
 		if ([self showNonProgressiveWarning] == NO) {
 			return;
 		}
@@ -176,7 +164,16 @@ objectValueForTableColumn:(NSTableColumn *)aTableColumn
 	if (aTableColumn == trialNumCol) {
 		return [NSString stringWithFormat:@"%d", rowIndex+1];
 	} else if (aTableColumn == prValCol) {
-		return [aPrValues objectAtIndex: rowIndex];
+		//return [aPrValues objectAtIndex: rowIndex];
+		TrialData *td = [saModel.trialList objectAtIndex: rowIndex];
+		NSInteger prv = td.prValue;
+		//NSLog(@"GET td.prValue= %d", prv);
+		if (prv == -1) {
+			return nil;
+		} else {
+			return [NSNumber numberWithInt: prv];
+			//return [NSString stringWithFormat:@"%d", prv];
+		}
 	} else {
 		return nil;
 	}
@@ -187,13 +184,16 @@ objectValueForTableColumn:(NSTableColumn *)aTableColumn
   forTableColumn:(NSTableColumn *)aTableColumn
 			 row:(NSInteger)rowIndex {
 	if (aTableColumn == prValCol) {
-		NSString *oldData;
-		oldData = [aPrValues objectAtIndex: rowIndex];
-		if (![oldData isEqual: aData]) {
+		TrialData *td = [saModel.trialList objectAtIndex: rowIndex];
+		NSInteger oldPrv = td.prValue;
+		NSInteger newPrv = [aData intValue];
+		if (oldPrv != newPrv) {
 			// update the data source.
-			[aPrValues replaceObjectAtIndex:rowIndex withObject:aData];
+			td.prValue = newPrv;	// * not sure if this really works...
+			//NSLog(@"SET td.prValue= %d", newPrv);
+			//[aPrValues replaceObjectAtIndex:rowIndex withObject:aData];
 			// select and edit the next row
-			if (rowIndex < [aPrValues count] - 1) {
+			if (rowIndex < [saModel.trialList count] - 1) {
 				[aTableView editColumn:1 row:rowIndex+1 withEvent:nil select:YES];
 			}
 		}
