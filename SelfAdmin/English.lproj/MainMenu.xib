@@ -12,8 +12,8 @@
 		</object>
 		<object class="NSMutableArray" key="IBDocument.EditedObjectIDs">
 			<bool key="EncodedWithXMLCoder">YES</bool>
-			<integer value="29"/>
 			<integer value="609"/>
+			<integer value="29"/>
 			<integer value="371"/>
 		</object>
 		<object class="NSArray" key="IBDocument.PluginDependencies">
@@ -3128,6 +3128,22 @@
 					</object>
 					<int key="connectionID">645</int>
 				</object>
+				<object class="IBConnectionRecord">
+					<object class="IBOutletConnection" key="connection">
+						<string key="label">trWinView</string>
+						<reference key="source" ref="792243114"/>
+						<reference key="destination" ref="86109544"/>
+					</object>
+					<int key="connectionID">646</int>
+				</object>
+				<object class="IBConnectionRecord">
+					<object class="IBOutletConnection" key="connection">
+						<string key="label">trialCtrl</string>
+						<reference key="source" ref="86109544"/>
+						<reference key="destination" ref="792243114"/>
+					</object>
+					<int key="connectionID">647</int>
+				</object>
 			</object>
 			<object class="IBMutableOrderedSet" key="objectRecords">
 				<object class="NSArray" key="orderedObjects">
@@ -4924,6 +4940,7 @@
 					<string>608.windowTemplate.hasMinSize</string>
 					<string>608.windowTemplate.maxSize</string>
 					<string>608.windowTemplate.minSize</string>
+					<string>609.CustomClassName</string>
 					<string>609.IBPluginDependency</string>
 					<string>614.IBNumberFormatterBehaviorMetadataKey</string>
 					<string>614.IBNumberFormatterLocalizesFormatMetadataKey</string>
@@ -5300,14 +5317,15 @@
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<integer value="1"/>
-					<string>{{281, 56}, {1000, 700}}</string>
+					<string>{{168, 56}, {1000, 700}}</string>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
-					<string>{{281, 56}, {1000, 700}}</string>
+					<string>{{168, 56}, {1000, 700}}</string>
 					<boolean value="NO"/>
 					<boolean value="YES"/>
 					<boolean value="YES"/>
 					<string>{1000, 700}</string>
 					<string>{1000, 700}</string>
+					<string>TrialWindowView</string>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<integer value="1041"/>
 					<boolean value="YES"/>
@@ -5398,7 +5416,7 @@
 				</object>
 			</object>
 			<nil key="sourceID"/>
-			<int key="maxID">645</int>
+			<int key="maxID">647</int>
 		</object>
 		<object class="IBClassDescriber" key="IBDocument.Classes">
 			<object class="NSMutableArray" key="referencedPartialClassDescriptions">
@@ -5680,6 +5698,7 @@
 							<string>moneyButton</string>
 							<string>moneyImageView</string>
 							<string>timeRemFld</string>
+							<string>trWinView</string>
 							<string>trialWindow</string>
 						</object>
 						<object class="NSMutableArray" key="dict.values">
@@ -5691,6 +5710,7 @@
 							<string>NSButton</string>
 							<string>NSImageView</string>
 							<string>NSTextField</string>
+							<string>TrialWindowView</string>
 							<string>NSWindow</string>
 						</object>
 					</object>
@@ -5705,6 +5725,7 @@
 							<string>moneyButton</string>
 							<string>moneyImageView</string>
 							<string>timeRemFld</string>
+							<string>trWinView</string>
 							<string>trialWindow</string>
 						</object>
 						<object class="NSMutableArray" key="dict.values">
@@ -5738,6 +5759,10 @@
 								<string key="candidateClassName">NSTextField</string>
 							</object>
 							<object class="IBToOneOutletInfo">
+								<string key="name">trWinView</string>
+								<string key="candidateClassName">TrialWindowView</string>
+							</object>
+							<object class="IBToOneOutletInfo">
 								<string key="name">trialWindow</string>
 								<string key="candidateClassName">NSWindow</string>
 							</object>
@@ -5746,6 +5771,25 @@
 					<object class="IBClassDescriptionSource" key="sourceIdentifier">
 						<string key="majorKey">IBProjectSource</string>
 						<string key="minorKey">TrialController.h</string>
+					</object>
+				</object>
+				<object class="IBPartialClassDescription">
+					<string key="className">TrialWindowView</string>
+					<string key="superclassName">NSView</string>
+					<object class="NSMutableDictionary" key="outlets">
+						<string key="NS.key.0">trialCtrl</string>
+						<string key="NS.object.0">TrialController</string>
+					</object>
+					<object class="NSMutableDictionary" key="toOneOutletInfosByName">
+						<string key="NS.key.0">trialCtrl</string>
+						<object class="IBToOneOutletInfo" key="NS.object.0">
+							<string key="name">trialCtrl</string>
+							<string key="candidateClassName">TrialController</string>
+						</object>
+					</object>
+					<object class="IBClassDescriptionSource" key="sourceIdentifier">
+						<string key="majorKey">IBProjectSource</string>
+						<string key="minorKey">TrialWindowView.h</string>
 					</object>
 				</object>
 			</object>

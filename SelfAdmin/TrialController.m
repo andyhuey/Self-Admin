@@ -9,8 +9,11 @@
 #import "TrialController.h"
 #import "Constants.h"
 #import "SelfAdminModel.h"
+#import "TrialData.h"
+#import "TrialWindowView.h"
 
 @implementation TrialController
+
 -(SelfAdminModel *) saModel {
 	return saModel;
 }
@@ -38,11 +41,9 @@
 	[drugButton sizeToFit];
 	[moneyButton sizeToFit];
 	
-	sessionStartTime = [NSDate date];
-	sessionTimeoutTime = [[NSDate alloc] initWithTimeIntervalSinceNow: (saModel.sessionLength * 60)];
 }
 
--(void)ShowBeginScreen:(BOOL)isBegin {
+-(void)showBeginScreen:(BOOL)isBegin {
 	[beginButton setHidden: !isBegin];
 	
 	[drugImageView setHidden:isBegin];
@@ -53,23 +54,116 @@
 	[timeRemFld setHidden:isBegin];
 }
 
--(IBAction) beginButtonPressed:(id)sender {
+-(void)showTrialScreen {
+	[drugImageView setHidden:YES];
+	[moneyImageView setHidden:YES];
+	[drugButton setHidden:YES];
+	[moneyButton setHidden:YES];
+}
+
+-(void) startTrialChoice {
+	// start latency timer for trial
+	NSLog(@"in startTrialChoice");
+	latencyStartTime = [[NSDate date] retain];
+}
+
+-(void) handleMouseClick {
+	NSLog(@"in handleMouseClick");
+}
+
+-(void) endTrialChoice:(int)choice {
+	NSLog(@"in endTrialChoice");
+	// end latency timer for current trial
+	NSTimeInterval timeElapsed = -[latencyStartTime timeIntervalSinceNow];
+	int iSecsElapsed = lroundf(timeElapsed);
+	//NSLog(@"latency: %f", timeElapsed);
+	//NSLog(@"latency int: %d", iSecsElapsed);
+	TrialData *td = [saModel.trialList objectAtIndex:currentTrialNo];
+	td.latency = iSecsElapsed;
+	td.option = choice;
+	
+	[latencyStartTime release];
+	latencyStartTime = nil;
+	
+	// how many clicks?
+	if (choice == OptionDrug) {
+		TrialData *td1 = [saModel.trialList objectAtIndex:drugIndex];
+		currTargetClicks = td1.prValue;
+		drugIndex++;
+	} else {
+		TrialData *td1 = [saModel.trialList objectAtIndex:moneyIndex];
+		currTargetClicks = td1.prValue;
+		moneyIndex++;
+	}
+	
+	// * we need to set a flag here to tell the mouse click handler 
+	// that we care about mouse clicks right now.
+	 
+	// start trial timer
+	trialStartTime = [NSDate date];
+	clickCounter = 0;
+}
+
+-(void) sessionTimerMethod {
+	NSTimeInterval timeLeft = [sessionTimeoutTime timeIntervalSinceNow];
+	//NSLog(@"time left: %f", timeLeft);
+	// is time up?  
+	if (timeLeft <= 0) {
+		// if so, invalidate timer and end session.
+		if (sessionTimer != nil) {
+			[sessionTimer invalidate];
+			sessionTimer = nil;
+		}
+		didSessionTimeout = YES;
+	} else {
+		// update timeRemFld countdown
+		int totSeconds = (int)timeLeft;
+		int seconds = totSeconds % 60;
+		int minutes = totSeconds / 60;
+		NSString *timeRemFldVal = [[NSString alloc] 
+								   initWithFormat: TimeRemMsg, minutes, seconds];
+		timeRemFld.stringValue = timeRemFldVal;
+		[timeRemFldVal release];
+		
+	}
+}
+
+-(void) startSession {
 	// start session timer
-	// start latency timer for first trial
-	[self ShowBeginScreen:NO];
+	didSessionTimeout = NO;
+	sessionStartTime = [NSDate date];
+	sessionTimeoutTime = [[NSDate alloc] initWithTimeIntervalSinceNow: (saModel.sessionLength * 60)];
+	sessionTimer = 
+	[NSTimer scheduledTimerWithTimeInterval: 1
+									   target: self
+									 selector: @selector(sessionTimerMethod)
+									 userInfo: nil
+									  repeats: YES];
+	
+	// first trial
+	currentTrialNo = 0;
+	drugIndex = 0;
+	moneyIndex = 0;
+}	
+
+-(IBAction) beginButtonPressed:(id)sender {
+	[self showBeginScreen:NO];
+	[self startSession];
+	[self startTrialChoice];
 }
 
 -(IBAction) drugButtonPressed:(id)sender {
+	[self endTrialChoice:OptionDrug];
 }
 
 -(IBAction) moneyButtonPressed:(id)sender {
+	[self endTrialChoice:OptionMoney];
 }
-
 
 -(void) awakeFromNib {
 	//NSLog(@"wakey wakey!");
 	//saModel = [[SelfAdminModel alloc] init];
-	[self ShowBeginScreen:YES];
+	[self showBeginScreen:YES];
 }
 
 -(void) dealloc {
@@ -79,6 +173,10 @@
 	sessionStartTime = nil;
 	[sessionTimeoutTime release];
 	sessionTimeoutTime = nil;
+	if (latencyStartTime != nil) {
+		[latencyStartTime release];
+		latencyStartTime = nil;
+	}
 	[super dealloc];
 }
 
