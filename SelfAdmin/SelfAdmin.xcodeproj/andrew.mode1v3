@@ -345,7 +345,7 @@
 							<key>PBXSmartGroupTreeModuleOutlineStateSelectionKey</key>
 							<array>
 								<array>
-									<integer>5</integer>
+									<integer>7</integer>
 									<integer>1</integer>
 									<integer>0</integer>
 								</array>
@@ -398,7 +398,7 @@
 										<key>_historyCapacity</key>
 										<integer>0</integer>
 										<key>bookmark</key>
-										<string>49BF3458132D767700DD0AD3</string>
+										<string>49BF34D9132D894F00DD0AD3</string>
 										<key>history</key>
 										<array>
 											<string>49D84151132BDF3200FF4FCB</string>
@@ -599,7 +599,7 @@
 	<key>StatusbarIsVisible</key>
 	<true/>
 	<key>TimeStamp</key>
-	<real>321746551.52409101</real>
+	<real>321751375.76481998</real>
 	<key>ToolbarConfigUserDefaultsMinorVersion</key>
 	<string>2</string>
 	<key>ToolbarDisplayMode</key>
@@ -616,6 +616,11 @@
 	<integer>5</integer>
 	<key>WindowOrderList</key>
 	<array>
+		<string>49BF3489132D7B7100DD0AD3</string>
+		<string>49BF348A132D7B7100DD0AD3</string>
+		<string>1C78EAAD065D492600B07095</string>
+		<string>1CD10A99069EF8BA00B06720</string>
+		<string>4939C6BF132D1FA80047E6E6</string>
 		<string>49C767F51322C3290032C233</string>
 		<string>/Users/andrew/src/Vonk/SelfAdmin/SelfAdmin.xcodeproj</string>
 	</array>
@@ -641,7 +646,7 @@
 								<key>PBXProjectModuleGUID</key>
 								<string>1CD0528F0623707200166675</string>
 								<key>PBXProjectModuleLabel</key>
-								<string></string>
+								<string>TrialController.m</string>
 								<key>StatusBarVisibility</key>
 								<true/>
 							</dict>
@@ -658,6 +663,8 @@
 							<string>218pt</string>
 						</dict>
 						<dict>
+							<key>BecomeActive</key>
+							<true/>
 							<key>ContentConfiguration</key>
 							<dict>
 								<key>PBXProjectModuleGUID</key>
@@ -819,13 +826,13 @@
 			<key>TableOfContents</key>
 			<array>
 				<string>1CD10A99069EF8BA00B06720</string>
-				<string>49874022132D6108008FB852</string>
+				<string>49BF3481132D7B7100DD0AD3</string>
 				<string>1C162984064C10D400B95A72</string>
-				<string>49874023132D6108008FB852</string>
-				<string>49874024132D6108008FB852</string>
-				<string>49874025132D6108008FB852</string>
-				<string>49874026132D6108008FB852</string>
-				<string>49874027132D6108008FB852</string>
+				<string>49BF3482132D7B7100DD0AD3</string>
+				<string>49BF3483132D7B7100DD0AD3</string>
+				<string>49BF3484132D7B7100DD0AD3</string>
+				<string>49BF3485132D7B7100DD0AD3</string>
+				<string>49BF3486132D7B7100DD0AD3</string>
 			</array>
 			<key>ToolbarConfiguration</key>
 			<string>xcode.toolbar.config.debugV3</string>
@@ -966,7 +973,7 @@
 								<key>Frame</key>
 								<string>{{0, 0}, {650, 209}}</string>
 								<key>RubberWindowFrame</key>
-								<string>3 252 650 250 0 0 1280 778 </string>
+								<string>2 252 650 250 0 0 1280 778 </string>
 							</dict>
 							<key>Module</key>
 							<string>PBXDebugCLIModule</string>
@@ -989,13 +996,13 @@
 			<key>TableOfContents</key>
 			<array>
 				<string>1C78EAAD065D492600B07095</string>
-				<string>49874028132D6108008FB852</string>
+				<string>49BF3487132D7B7100DD0AD3</string>
 				<string>1C78EAAC065D492600B07095</string>
 			</array>
 			<key>ToolbarConfiguration</key>
 			<string>xcode.toolbar.config.consoleV3</string>
 			<key>WindowString</key>
-			<string>3 252 650 250 0 0 1280 778 </string>
+			<string>2 252 650 250 0 0 1280 778 </string>
 			<key>WindowToolGUID</key>
 			<string>1C78EAAD065D492600B07095</string>
 			<key>WindowToolIsVisible</key>
@@ -1520,7 +1527,7 @@
 			<key>TableOfContents</key>
 			<array>
 				<string>4939C6BF132D1FA80047E6E6</string>
-				<string>4939C6C0132D1FA80047E6E6</string>
+				<string>49BF3464132D792B00DD0AD3</string>
 				<string>4939C6BE132D1FA80047E6E6</string>
 			</array>
 			<key>WindowString</key>

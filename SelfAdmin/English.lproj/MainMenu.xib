@@ -12,9 +12,9 @@
 		</object>
 		<object class="NSMutableArray" key="IBDocument.EditedObjectIDs">
 			<bool key="EncodedWithXMLCoder">YES</bool>
-			<integer value="609"/>
-			<integer value="29"/>
 			<integer value="371"/>
+			<integer value="29"/>
+			<integer value="609"/>
 		</object>
 		<object class="NSArray" key="IBDocument.PluginDependencies">
 			<bool key="EncodedWithXMLCoder">YES</bool>
@@ -2145,6 +2145,22 @@
 								<int key="NSPeriodicInterval">75</int>
 							</object>
 						</object>
+						<object class="NSTextField" id="412375711">
+							<reference key="NSNextResponder" ref="86109544"/>
+							<int key="NSvFlags">268</int>
+							<string key="NSFrame">{{429, 547}, {152, 17}}</string>
+							<reference key="NSSuperview" ref="86109544"/>
+							<bool key="NSEnabled">YES</bool>
+							<object class="NSTextFieldCell" key="NSCell" id="709657903">
+								<int key="NSCellFlags">68288064</int>
+								<int key="NSCellFlags2">138413056</int>
+								<string key="NSContents">Trial # 0</string>
+								<reference key="NSSupport" ref="157189449"/>
+								<reference key="NSControlView" ref="412375711"/>
+								<reference key="NSBackgroundColor" ref="940109063"/>
+								<reference key="NSTextColor" ref="945177080"/>
+							</object>
+						</object>
 					</object>
 					<string key="NSFrameSize">{1000, 700}</string>
 					<reference key="NSSuperview"/>
@@ -3143,6 +3159,14 @@
 						<reference key="destination" ref="792243114"/>
 					</object>
 					<int key="connectionID">647</int>
+				</object>
+				<object class="IBConnectionRecord">
+					<object class="IBOutletConnection" key="connection">
+						<string key="label">trialNoFld</string>
+						<reference key="source" ref="792243114"/>
+						<reference key="destination" ref="412375711"/>
+					</object>
+					<int key="connectionID">650</int>
 				</object>
 			</object>
 			<object class="IBMutableOrderedSet" key="objectRecords">
@@ -4522,6 +4546,7 @@
 							<reference ref="561992272"/>
 							<reference ref="498796911"/>
 							<reference ref="2398716"/>
+							<reference ref="412375711"/>
 						</object>
 						<reference key="parent" ref="178768195"/>
 					</object>
@@ -4642,6 +4667,20 @@
 						<int key="objectID">640</int>
 						<reference key="object" ref="351442327"/>
 						<reference key="parent" ref="561992272"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">648</int>
+						<reference key="object" ref="412375711"/>
+						<object class="NSMutableArray" key="children">
+							<bool key="EncodedWithXMLCoder">YES</bool>
+							<reference ref="709657903"/>
+						</object>
+						<reference key="parent" ref="86109544"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">649</int>
+						<reference key="object" ref="709657903"/>
+						<reference key="parent" ref="412375711"/>
 					</object>
 				</object>
 			</object>
@@ -4973,6 +5012,9 @@
 					<string>639.IBPluginDependency</string>
 					<string>639.IBViewBoundsToFrameTransform</string>
 					<string>640.IBPluginDependency</string>
+					<string>648.IBPluginDependency</string>
+					<string>648.IBViewBoundsToFrameTransform</string>
+					<string>649.IBPluginDependency</string>
 					<string>72.IBPluginDependency</string>
 					<string>72.ImportedFromIB2</string>
 					<string>73.IBPluginDependency</string>
@@ -5317,9 +5359,9 @@
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<integer value="1"/>
-					<string>{{168, 56}, {1000, 700}}</string>
+					<string>{{280, 56}, {1000, 700}}</string>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
-					<string>{{168, 56}, {1000, 700}}</string>
+					<string>{{280, 56}, {1000, 700}}</string>
 					<boolean value="NO"/>
 					<boolean value="YES"/>
 					<boolean value="YES"/>
@@ -5363,13 +5405,18 @@
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<object class="NSAffineTransform">
-						<bytes key="NSTransformStruct">P4AAAL+AAABD1oAAwy0AAA</bytes>
+						<bytes key="NSTransformStruct">P4AAAL+AAABD1oAAwxcAAA</bytes>
 					</object>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<object class="NSAffineTransform">
 						<bytes key="NSTransformStruct">P4AAAL+AAABDzAAAw58AAA</bytes>
+					</object>
+					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
+					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
+					<object class="NSAffineTransform">
+						<bytes key="NSTransformStruct">P4AAAL+AAABDVQAAwyoAAA</bytes>
 					</object>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
@@ -5416,7 +5463,7 @@
 				</object>
 			</object>
 			<nil key="sourceID"/>
-			<int key="maxID">647</int>
+			<int key="maxID">650</int>
 		</object>
 		<object class="IBClassDescriber" key="IBDocument.Classes">
 			<object class="NSMutableArray" key="referencedPartialClassDescriptions">
@@ -5699,6 +5746,7 @@
 							<string>moneyImageView</string>
 							<string>timeRemFld</string>
 							<string>trWinView</string>
+							<string>trialNoFld</string>
 							<string>trialWindow</string>
 						</object>
 						<object class="NSMutableArray" key="dict.values">
@@ -5711,6 +5759,7 @@
 							<string>NSImageView</string>
 							<string>NSTextField</string>
 							<string>TrialWindowView</string>
+							<string>NSTextField</string>
 							<string>NSWindow</string>
 						</object>
 					</object>
@@ -5726,6 +5775,7 @@
 							<string>moneyImageView</string>
 							<string>timeRemFld</string>
 							<string>trWinView</string>
+							<string>trialNoFld</string>
 							<string>trialWindow</string>
 						</object>
 						<object class="NSMutableArray" key="dict.values">
@@ -5761,6 +5811,10 @@
 							<object class="IBToOneOutletInfo">
 								<string key="name">trWinView</string>
 								<string key="candidateClassName">TrialWindowView</string>
+							</object>
+							<object class="IBToOneOutletInfo">
+								<string key="name">trialNoFld</string>
+								<string key="candidateClassName">NSTextField</string>
 							</object>
 							<object class="IBToOneOutletInfo">
 								<string key="name">trialWindow</string>

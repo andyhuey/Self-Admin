@@ -25,6 +25,7 @@
 	
 	IBOutlet NSTextField *instructionFld;
 	IBOutlet NSTextField *timeRemFld;
+	IBOutlet NSTextField *trialNoFld;
 	
 	NSDate *sessionStartTime;
 	NSDate *sessionTimeoutTime;

@@ -32,17 +32,15 @@
 	//NSLog(@"label1=%@, label2=%@", saModel.label1, saModel.label2);
 	[trialWindow makeKeyAndOrderFront: self];
 	
-	NSString *instFldVal = [[NSString alloc] initWithFormat: InstructionMsg, saModel.label1, saModel.label2];
-	instructionFld.stringValue = instFldVal;
-	[instFldVal release];
-	
 	[drugButton setTitle: saModel.label1];
 	[moneyButton setTitle: saModel.label2];
 	[drugButton sizeToFit];
 	[moneyButton sizeToFit];	
+	[trialNoFld setHidden:YES];
 }
 
 -(void)showBeginScreen:(BOOL)isBegin {
+	// we only see this screen once, when we first start the process
 	[beginButton setHidden: !isBegin];
 	
 	[drugImageView setHidden:isBegin];
@@ -51,16 +49,42 @@
 	[moneyButton setHidden:isBegin];
 	[instructionFld setHidden:isBegin];
 	[timeRemFld setHidden:isBegin];
+	
+	[trialNoFld setHidden:YES];
 }
 
--(void)showTrialScreen {
+-(void)showTrialScreen:(int)choice {
+	// hide the pictures and buttons
 	[drugImageView setHidden:YES];
 	[moneyImageView setHidden:YES];
 	[drugButton setHidden:YES];
 	[moneyButton setHidden:YES];
+	
+	// show the trial # and instructions
+	[trialNoFld setHidden:NO];
+	NSString *trialFldVal = [[NSString alloc]
+							 initWithFormat:@"Trial # %d", currentTrialNo+1];
+	trialNoFld.stringValue = trialFldVal;
+	[trialFldVal release];
+	
+	NSString *instFldVal;
+	if (choice == OptionDrug) {		
+		instFldVal = [[NSString alloc] 
+					  initWithFormat: TrialInstructionMsg, saModel.label1];
+	} else {
+		instFldVal = [[NSString alloc] 
+					  initWithFormat: TrialInstructionMsg, saModel.label2];
+	}
+	instructionFld.stringValue = instFldVal;
+	[instFldVal release];
 }
 
 -(void) startTrialChoice {
+	NSString *instFldVal = [[NSString alloc] 
+							initWithFormat: ChoiceInstructionMsg, saModel.label1, saModel.label2];
+	instructionFld.stringValue = instFldVal;
+	[instFldVal release];
+
 	// start latency timer for trial
 	NSLog(@"in startTrialChoice");
 	latencyStartTime = [[NSDate date] retain];
@@ -95,25 +119,45 @@
 	countClicks = YES;
 	
 	// start trial timer
-	trialStartTime = [NSDate date];
+	trialStartTime = [[NSDate date] retain];
 	clickCounter = 0;
 	
 	// hide & show appropriate stuff...
+	[self showTrialScreen:choice];
 }
 
 -(void) endCurrentTrial {
-	countClicks = NO;	// stop counting
+	NSLog(@"in endCurrentTrial");
 	// end trial timer
+	NSTimeInterval timeElapsed = -[trialStartTime timeIntervalSinceNow];
+	NSLog(@"trial time: %f", timeElapsed);
+	//int iSecsElapsed = lroundf(timeElapsed);
+	[trialStartTime release];
+	trialStartTime = nil;
 	// save data
+	NSNumber *clickRate = [NSNumber numberWithFloat: clickCounter / timeElapsed];
+	TrialData *td = [saModel.trialList objectAtIndex:currentTrialNo];
+	td.rateOfResponse = clickRate;
+	
 	// reset counters
+	currentTrialNo++;
+	
 	// if this was the last trial, go to summary screen, else start next trial
+	if (currentTrialNo > saModel.numberOfTrials) {
+		// do stuff
+	}
+	
+	// next trial -
+	[self showBeginScreen:NO];
+	[self startTrialChoice];
 }
 
 -(void) handleMouseClick {
 	if (countClicks) {
-		NSLog(@"in handleMouseClick");
 		clickCounter++;
+		NSLog(@"in handleMouseClick - counter=%d", clickCounter);
 		if (clickCounter >= currTargetClicks) {
+			countClicks = NO;	// stop counting
 			[self endCurrentTrial];
 		}
 	}
@@ -193,6 +237,10 @@
 	if (latencyStartTime != nil) {
 		[latencyStartTime release];
 		latencyStartTime = nil;
+	}
+	if (trialStartTime != nil) {
+		[trialStartTime release];
+		trialStartTime = nil;
 	}
 	[super dealloc];
 }

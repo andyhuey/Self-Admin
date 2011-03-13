@@ -17,8 +17,11 @@ int const MaxNumOfTrials = 100;
 int const OptionDrug = 1;
 int const OptionMoney = 2;
 
-NSString * const InstructionMsg = 
+NSString * const ChoiceInstructionMsg = 
 	@"Click on the left of the right option to work for either %@ or %@.";
+
+NSString * const TrialInstructionMsg =
+	@"You have selected the %@ option. Please respond by clicking the mouse.";
 
 NSString * const TimeRemMsg = 
 	@"Time Remaining: %02d:%02d";

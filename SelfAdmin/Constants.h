@@ -17,7 +17,8 @@ extern int const MaxNumOfTrials;
 extern int const OptionDrug;
 extern int const OptionMoney;
 
-extern NSString * const InstructionMsg;
+extern NSString * const ChoiceInstructionMsg;
+extern NSString * const TrialInstructionMsg;
 extern NSString * const TimeRemMsg;
 
 //@interface Constants : NSObject {

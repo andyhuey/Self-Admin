@@ -88,7 +88,7 @@
 	for (int i=0; i< [trialList count]; i++) {
 		TrialData *td = [trialList objectAtIndex: i];
 		int iCurrVal = td.prValue;
-		NSLog(@"iCurrVal = %d", iCurrVal);
+		//NSLog(@"iCurrVal = %d", iCurrVal);
 		if (iCurrVal <= 0 || iCurrVal >= 99999) {
 			return NO;
 		}
