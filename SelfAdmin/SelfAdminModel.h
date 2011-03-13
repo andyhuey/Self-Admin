@@ -40,6 +40,7 @@
 
 // useful methods
 -(void) initTrialList;
+-(BOOL) isPrArrayValid;
 -(BOOL) isPrArrayProgressive;
 
 @end

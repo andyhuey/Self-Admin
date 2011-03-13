@@ -49,6 +49,13 @@
 	[okButton setEnabled: enable];
 }
 
+-(void) showInvalidDataWarning {
+	// show waring about invalid data
+	NSRunAlertPanel(@"Warning", 
+					@"Invalid or mising data in list.",
+					@"OK", nil, nil);
+}
+
 -(BOOL) showNonProgressiveWarning {
 	// return true to continue, false to go back
 	int iResponse = 
@@ -124,6 +131,10 @@
 	[setupWindow makeFirstResponder:setupWindow];
 	
 	// validate PR values, and show warning if not progressive.
+	if (![saModel isPrArrayValid]) {
+		[self showInvalidDataWarning];
+		return;
+	}	
 	if (![saModel isPrArrayProgressive]) {
 		if ([self showNonProgressiveWarning] == NO) {
 			return;

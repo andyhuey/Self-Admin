@@ -34,6 +34,7 @@
 	int currentTrialNo;			// this is incremented with every trial
 	int drugIndex;				// these two are incremented with every drug or money trial
 	int moneyIndex;
+	BOOL countClicks;
 	int currTargetClicks;		// this is the target # of clicks for the current trial
 	int clickCounter;			// this is the counter for the current trial
 	

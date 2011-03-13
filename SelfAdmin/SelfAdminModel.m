@@ -83,6 +83,19 @@
 	}
 }
 
+-(BOOL) isPrArrayValid {
+	// returns true if array contains valid values
+	for (int i=0; i< [trialList count]; i++) {
+		TrialData *td = [trialList objectAtIndex: i];
+		int iCurrVal = td.prValue;
+		NSLog(@"iCurrVal = %d", iCurrVal);
+		if (iCurrVal <= 0 || iCurrVal >= 99999) {
+			return NO;
+		}
+	}
+	return YES;
+}
+
 -(BOOL) isPrArrayProgressive {
 	// returns true if array is progressive
 	int iPrevVal = 0;

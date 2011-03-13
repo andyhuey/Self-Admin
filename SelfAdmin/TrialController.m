@@ -39,8 +39,7 @@
 	[drugButton setTitle: saModel.label1];
 	[moneyButton setTitle: saModel.label2];
 	[drugButton sizeToFit];
-	[moneyButton sizeToFit];
-	
+	[moneyButton sizeToFit];	
 }
 
 -(void)showBeginScreen:(BOOL)isBegin {
@@ -65,10 +64,6 @@
 	// start latency timer for trial
 	NSLog(@"in startTrialChoice");
 	latencyStartTime = [[NSDate date] retain];
-}
-
--(void) handleMouseClick {
-	NSLog(@"in handleMouseClick");
 }
 
 -(void) endTrialChoice:(int)choice {
@@ -96,12 +91,32 @@
 		moneyIndex++;
 	}
 	
-	// * we need to set a flag here to tell the mouse click handler 
-	// that we care about mouse clicks right now.
-	 
+	// tell the mouse click handler that we care about mouse clicks right now.
+	countClicks = YES;
+	
 	// start trial timer
 	trialStartTime = [NSDate date];
 	clickCounter = 0;
+	
+	// hide & show appropriate stuff...
+}
+
+-(void) endCurrentTrial {
+	countClicks = NO;	// stop counting
+	// end trial timer
+	// save data
+	// reset counters
+	// if this was the last trial, go to summary screen, else start next trial
+}
+
+-(void) handleMouseClick {
+	if (countClicks) {
+		NSLog(@"in handleMouseClick");
+		clickCounter++;
+		if (clickCounter >= currTargetClicks) {
+			[self endCurrentTrial];
+		}
+	}
 }
 
 -(void) sessionTimerMethod {
@@ -144,6 +159,7 @@
 	currentTrialNo = 0;
 	drugIndex = 0;
 	moneyIndex = 0;
+	countClicks = NO;
 }	
 
 -(IBAction) beginButtonPressed:(id)sender {
@@ -164,6 +180,7 @@
 	//NSLog(@"wakey wakey!");
 	//saModel = [[SelfAdminModel alloc] init];
 	[self showBeginScreen:YES];
+	countClicks = NO;
 }
 
 -(void) dealloc {
