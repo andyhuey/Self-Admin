@@ -7,24 +7,12 @@
 //
 
 #import "SetupController.h"
+#import "TrialController.h"
 #import "SelfAdminModel.h"
 #import "TrialData.h"
 #import "Constants.h"
 
 @implementation SetupController
-
-/* -(SelfAdminModel *) saModel {
-	return saModel;
-}
-
--(void) setSaModel:(SelfAdminModel *) newSaModel {
-	if (saModel != newSaModel) {
-		[newSaModel retain];
-		[saModel release];
-		saModel = newSaModel;
-	}
-}
- */
 
 - (IBAction) sessionLengthValueChanged:(id)sender {
 	int myValue = [sender intValue];
@@ -42,7 +30,6 @@
 
 -(IBAction) cancelButtonPressed:(id)sender {
 	// close the window and the app.
-	// http://bit.ly/hQmPpR -- could just hook this up in IB.
 	[NSApp terminate: nil];
 }
 
@@ -143,12 +130,12 @@
 		}
 	}
 	
-	// save values to model.
 	// pass copy of model object along to TrialController.
+	trialCtrl.saModel = saModel;
+	
 	// close this window & show the trial window.
-	// (the trial controller (or model) should actually be showing the trial window...)
+	[trialCtrl showTrialWindow];
 	[setupWindow orderOut:self];
-	[trialWindow makeKeyAndOrderFront: self];
 }
 
 - (NSInteger)numberOfRowsInTableView:(NSTableView *)aTableView {

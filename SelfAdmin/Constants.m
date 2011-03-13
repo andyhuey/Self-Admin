@@ -14,5 +14,7 @@ int const DefaultNumOfTrials = 10;
 int const MaxSessionLength = 100;
 int const MaxNumOfTrials = 100;
 
+NSString * const InstructionMsg = 
+	@"Click on the left of the right option to work for either %@ or %@.";
 //@implementation Constants
 //@end

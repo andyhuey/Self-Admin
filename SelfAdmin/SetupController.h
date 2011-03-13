@@ -8,12 +8,15 @@
 
 #import <Cocoa/Cocoa.h>
 @class SelfAdminModel;
+@class TrialController;
 
 @interface SetupController : NSObject {
 	SelfAdminModel *saModel;
 	
+	IBOutlet TrialController *trialCtrl;
+	
 	IBOutlet NSWindow *setupWindow;
-	IBOutlet NSWindow *trialWindow;
+	//IBOutlet NSWindow *trialWindow;
 	
 	IBOutlet NSTextField *label1Field;	// drug
 	IBOutlet NSTextField *label2Field;	// money
@@ -30,12 +33,7 @@
 	IBOutlet NSTableView *prTableView;
 	IBOutlet NSTableColumn *trialNumCol;
 	IBOutlet NSTableColumn *prValCol;
-	
-	//NSMutableArray *aPrValues;
 }
-
-//-(SelfAdminModel *) saModel;
-//-(void) setSaModel:(SelfAdminModel *) saModel;
 
 -(IBAction) sessionLengthValueChanged:(id)sender;
 -(IBAction) numberOfTrialsValueChanged:(id)sender;

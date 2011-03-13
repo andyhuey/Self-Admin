@@ -14,6 +14,8 @@ extern int const DefaultNumOfTrials;
 extern int const MaxSessionLength;
 extern int const MaxNumOfTrials;
 
+extern NSString * const InstructionMsg;
+
 //@interface Constants : NSObject {
 //}
 //@end

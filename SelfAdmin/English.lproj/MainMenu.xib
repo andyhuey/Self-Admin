@@ -12,9 +12,9 @@
 		</object>
 		<object class="NSMutableArray" key="IBDocument.EditedObjectIDs">
 			<bool key="EncodedWithXMLCoder">YES</bool>
+			<integer value="29"/>
 			<integer value="609"/>
 			<integer value="371"/>
-			<integer value="29"/>
 		</object>
 		<object class="NSArray" key="IBDocument.PluginDependencies">
 			<bool key="EncodedWithXMLCoder">YES</bool>
@@ -1985,7 +1985,7 @@
 			<object class="NSWindowTemplate" id="178768195">
 				<int key="NSWindowStyleMask">15</int>
 				<int key="NSWindowBacking">2</int>
-				<string key="NSWindowRect">{{156, 78}, {1000, 700}}</string>
+				<string key="NSWindowRect">{{124, 78}, {1000, 700}}</string>
 				<int key="NSWTFlags">611844096</int>
 				<string key="NSWindowTitle">Trial</string>
 				<string key="NSWindowClass">NSWindow</string>
@@ -2096,7 +2096,7 @@
 						<object class="NSTextField" id="2398716">
 							<reference key="NSNextResponder" ref="86109544"/>
 							<int key="NSvFlags">268</int>
-							<string key="NSFrame">{{387, 210}, {236, 40}}</string>
+							<string key="NSFrame">{{387, 183}, {236, 67}}</string>
 							<reference key="NSSuperview" ref="86109544"/>
 							<bool key="NSEnabled">YES</bool>
 							<object class="NSTextFieldCell" key="NSCell" id="290706031">
@@ -2112,7 +2112,7 @@
 						<object class="NSTextField" id="498796911">
 							<reference key="NSNextResponder" ref="86109544"/>
 							<int key="NSvFlags">268</int>
-							<string key="NSFrame">{{429, 158}, {152, 17}}</string>
+							<string key="NSFrame">{{429, 136}, {152, 17}}</string>
 							<reference key="NSSuperview" ref="86109544"/>
 							<bool key="NSEnabled">YES</bool>
 							<object class="NSTextFieldCell" key="NSCell" id="61779750">
@@ -3018,14 +3018,6 @@
 				</object>
 				<object class="IBConnectionRecord">
 					<object class="IBOutletConnection" key="connection">
-						<string key="label">trialWindow</string>
-						<reference key="source" ref="1041789918"/>
-						<reference key="destination" ref="178768195"/>
-					</object>
-					<int key="connectionID">611</int>
-				</object>
-				<object class="IBConnectionRecord">
-					<object class="IBOutletConnection" key="connection">
 						<string key="label">trialNumCol</string>
 						<reference key="source" ref="1041789918"/>
 						<reference key="destination" ref="160719053"/>
@@ -3127,6 +3119,14 @@
 						<reference key="destination" ref="794155567"/>
 					</object>
 					<int key="connectionID">644</int>
+				</object>
+				<object class="IBConnectionRecord">
+					<object class="IBOutletConnection" key="connection">
+						<string key="label">trialCtrl</string>
+						<reference key="source" ref="1041789918"/>
+						<reference key="destination" ref="792243114"/>
+					</object>
+					<int key="connectionID">645</int>
 				</object>
 			</object>
 			<object class="IBMutableOrderedSet" key="objectRecords">
@@ -4503,9 +4503,9 @@
 							<reference ref="216053482"/>
 							<reference ref="1067130206"/>
 							<reference ref="794155567"/>
-							<reference ref="2398716"/>
-							<reference ref="498796911"/>
 							<reference ref="561992272"/>
+							<reference ref="498796911"/>
+							<reference ref="2398716"/>
 						</object>
 						<reference key="parent" ref="178768195"/>
 					</object>
@@ -5114,9 +5114,9 @@
 					<integer value="1"/>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<integer value="1"/>
-					<string>{{326, 314}, {486, 426}}</string>
+					<string>{{368, 314}, {486, 426}}</string>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
-					<string>{{326, 314}, {486, 426}}</string>
+					<string>{{368, 314}, {486, 426}}</string>
 					<integer value="1"/>
 					<string>{{33, 99}, {480, 360}}</string>
 					<boolean value="YES"/>
@@ -5300,9 +5300,9 @@
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<integer value="1"/>
-					<string>{{156, 56}, {1000, 700}}</string>
+					<string>{{281, 56}, {1000, 700}}</string>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
-					<string>{{156, 56}, {1000, 700}}</string>
+					<string>{{281, 56}, {1000, 700}}</string>
 					<boolean value="NO"/>
 					<boolean value="YES"/>
 					<boolean value="YES"/>
@@ -5340,12 +5340,12 @@
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<object class="NSAffineTransform">
-						<bytes key="NSTransformStruct">P4AAAL+AAABDx4AAw18AAA</bytes>
+						<bytes key="NSTransformStruct">P4AAAL+AAABDwYAAw3gAAA</bytes>
 					</object>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<object class="NSAffineTransform">
-						<bytes key="NSTransformStruct">P4AAAL+AAABD8IAAwycAAA</bytes>
+						<bytes key="NSTransformStruct">P4AAAL+AAABD1oAAwy0AAA</bytes>
 					</object>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
@@ -5398,7 +5398,7 @@
 				</object>
 			</object>
 			<nil key="sourceID"/>
-			<int key="maxID">644</int>
+			<int key="maxID">645</int>
 		</object>
 		<object class="IBClassDescriber" key="IBDocument.Classes">
 			<object class="NSMutableArray" key="referencedPartialClassDescriptions">
@@ -5516,8 +5516,8 @@
 							<string>sessionLengthStepper</string>
 							<string>setupWindow</string>
 							<string>subjectIDField</string>
+							<string>trialCtrl</string>
 							<string>trialNumCol</string>
-							<string>trialWindow</string>
 						</object>
 						<object class="NSMutableArray" key="dict.values">
 							<bool key="EncodedWithXMLCoder">YES</bool>
@@ -5534,8 +5534,8 @@
 							<string>NSStepper</string>
 							<string>NSWindow</string>
 							<string>NSTextField</string>
+							<string>TrialController</string>
 							<string>NSTableColumn</string>
-							<string>NSWindow</string>
 						</object>
 					</object>
 					<object class="NSMutableDictionary" key="toOneOutletInfosByName">
@@ -5555,8 +5555,8 @@
 							<string>sessionLengthStepper</string>
 							<string>setupWindow</string>
 							<string>subjectIDField</string>
+							<string>trialCtrl</string>
 							<string>trialNumCol</string>
-							<string>trialWindow</string>
 						</object>
 						<object class="NSMutableArray" key="dict.values">
 							<bool key="EncodedWithXMLCoder">YES</bool>
@@ -5613,12 +5613,12 @@
 								<string key="candidateClassName">NSTextField</string>
 							</object>
 							<object class="IBToOneOutletInfo">
-								<string key="name">trialNumCol</string>
-								<string key="candidateClassName">NSTableColumn</string>
+								<string key="name">trialCtrl</string>
+								<string key="candidateClassName">TrialController</string>
 							</object>
 							<object class="IBToOneOutletInfo">
-								<string key="name">trialWindow</string>
-								<string key="candidateClassName">NSWindow</string>
+								<string key="name">trialNumCol</string>
+								<string key="candidateClassName">NSTableColumn</string>
 							</object>
 						</object>
 					</object>

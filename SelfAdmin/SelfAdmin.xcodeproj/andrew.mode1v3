@@ -347,7 +347,7 @@
 							<key>PBXSmartGroupTreeModuleOutlineStateSelectionKey</key>
 							<array>
 								<array>
-									<integer>4</integer>
+									<integer>6</integer>
 									<integer>1</integer>
 									<integer>0</integer>
 								</array>
@@ -372,7 +372,7 @@
 							<real>186</real>
 						</array>
 						<key>RubberWindowFrame</key>
-						<string>229 189 805 546 0 0 1280 778 </string>
+						<string>252 194 805 546 0 0 1280 778 </string>
 					</dict>
 					<key>Module</key>
 					<string>PBXSmartGroupTreeModule</string>
@@ -388,7 +388,7 @@
 								<key>PBXProjectModuleGUID</key>
 								<string>1CE0B20306471E060097A5F4</string>
 								<key>PBXProjectModuleLabel</key>
-								<string>SetupController.h</string>
+								<string>SelfAdminModel.h</string>
 								<key>PBXSplitModuleInNavigatorKey</key>
 								<dict>
 									<key>Split0</key>
@@ -396,11 +396,11 @@
 										<key>PBXProjectModuleGUID</key>
 										<string>1CE0B20406471E060097A5F4</string>
 										<key>PBXProjectModuleLabel</key>
-										<string>SetupController.h</string>
+										<string>SelfAdminModel.h</string>
 										<key>_historyCapacity</key>
 										<integer>0</integer>
 										<key>bookmark</key>
-										<string>49C239D2132C27D600F883E4</string>
+										<string>4934B1F9132C745F0072B76C</string>
 										<key>history</key>
 										<array>
 											<string>49D84151132BDF3200FF4FCB</string>
@@ -411,11 +411,12 @@
 											<string>49C239CA132C27D600F883E4</string>
 											<string>49C239CB132C27D600F883E4</string>
 											<string>49C239CC132C27D600F883E4</string>
-											<string>49C239CD132C27D600F883E4</string>
 											<string>49C239CE132C27D600F883E4</string>
-											<string>49C239CF132C27D600F883E4</string>
-											<string>49C239D0132C27D600F883E4</string>
-											<string>49C239D1132C27D600F883E4</string>
+											<string>4921462D132C4F5700B46CC6</string>
+											<string>4921462E132C4F5700B46CC6</string>
+											<string>4934B1DD132C73250072B76C</string>
+											<string>4934B1DE132C73250072B76C</string>
+											<string>4934B1DF132C73250072B76C</string>
 										</array>
 									</dict>
 									<key>SplitCount</key>
@@ -427,14 +428,14 @@
 							<key>GeometryConfiguration</key>
 							<dict>
 								<key>Frame</key>
-								<string>{{0, 0}, {597, 150}}</string>
+								<string>{{0, 0}, {597, 120}}</string>
 								<key>RubberWindowFrame</key>
-								<string>229 189 805 546 0 0 1280 778 </string>
+								<string>252 194 805 546 0 0 1280 778 </string>
 							</dict>
 							<key>Module</key>
 							<string>PBXNavigatorGroup</string>
 							<key>Proportion</key>
-							<string>150pt</string>
+							<string>120pt</string>
 						</dict>
 						<dict>
 							<key>ContentConfiguration</key>
@@ -447,14 +448,14 @@
 							<key>GeometryConfiguration</key>
 							<dict>
 								<key>Frame</key>
-								<string>{{0, 155}, {597, 350}}</string>
+								<string>{{0, 125}, {597, 380}}</string>
 								<key>RubberWindowFrame</key>
-								<string>229 189 805 546 0 0 1280 778 </string>
+								<string>252 194 805 546 0 0 1280 778 </string>
 							</dict>
 							<key>Module</key>
 							<string>XCDetailModule</string>
 							<key>Proportion</key>
-							<string>350pt</string>
+							<string>380pt</string>
 						</dict>
 					</array>
 					<key>Proportion</key>
@@ -473,9 +474,9 @@
 			</array>
 			<key>TableOfContents</key>
 			<array>
-				<string>49C239D3132C27D600F883E4</string>
+				<string>4934B1E1132C73250072B76C</string>
 				<string>1CE0B1FE06471DED0097A5F4</string>
-				<string>49C239D4132C27D600F883E4</string>
+				<string>4934B1E2132C73250072B76C</string>
 				<string>1CE0B20306471E060097A5F4</string>
 				<string>1CE0B20506471E060097A5F4</string>
 			</array>
@@ -596,7 +597,7 @@
 	<key>StatusbarIsVisible</key>
 	<true/>
 	<key>TimeStamp</key>
-	<real>321660886.12366003</real>
+	<real>321680479.63928401</real>
 	<key>ToolbarConfigUserDefaultsMinorVersion</key>
 	<string>2</string>
 	<key>ToolbarDisplayMode</key>
@@ -613,15 +614,17 @@
 	<integer>5</integer>
 	<key>WindowOrderList</key>
 	<array>
-		<string>49C239D5132C27D600F883E4</string>
-		<string>49C239D6132C27D600F883E4</string>
+		<string>4934B1E3132C73250072B76C</string>
+		<string>4934B1E6132C73250072B76C</string>
+		<string>4934B1E9132C73250072B76C</string>
+		<string>4934B1EA132C73250072B76C</string>
 		<string>1C78EAAD065D492600B07095</string>
 		<string>1CD10A99069EF8BA00B06720</string>
 		<string>49C767F51322C3290032C233</string>
 		<string>/Users/andrew/src/Vonk/SelfAdmin/SelfAdmin.xcodeproj</string>
 	</array>
 	<key>WindowString</key>
-	<string>229 189 805 546 0 0 1280 778 </string>
+	<string>252 194 805 546 0 0 1280 778 </string>
 	<key>WindowToolsV3</key>
 	<array>
 		<dict>
@@ -642,7 +645,7 @@
 								<key>PBXProjectModuleGUID</key>
 								<string>1CD0528F0623707200166675</string>
 								<key>PBXProjectModuleLabel</key>
-								<string></string>
+								<string>TrialController.m</string>
 								<key>StatusBarVisibility</key>
 								<true/>
 							</dict>
@@ -700,7 +703,7 @@
 			<key>TableOfContents</key>
 			<array>
 				<string>49C767F51322C3290032C233</string>
-				<string>49C23988132C174100F883E4</string>
+				<string>4934B1BA132C6E770072B76C</string>
 				<string>1CD0528F0623707200166675</string>
 				<string>XCMainBuildResultsModuleGUID</string>
 			</array>
@@ -822,13 +825,13 @@
 			<key>TableOfContents</key>
 			<array>
 				<string>1CD10A99069EF8BA00B06720</string>
-				<string>49C2399D132C1E5600F883E4</string>
+				<string>4934B1BB132C6E770072B76C</string>
 				<string>1C162984064C10D400B95A72</string>
-				<string>49C2399E132C1E5600F883E4</string>
-				<string>49C2399F132C1E5600F883E4</string>
-				<string>49C239A0132C1E5600F883E4</string>
-				<string>49C239A1132C1E5600F883E4</string>
-				<string>49C239A2132C1E5600F883E4</string>
+				<string>4934B1BC132C6E770072B76C</string>
+				<string>4934B1BD132C6E770072B76C</string>
+				<string>4934B1BE132C6E770072B76C</string>
+				<string>4934B1BF132C6E770072B76C</string>
+				<string>4934B1C0132C6E770072B76C</string>
 			</array>
 			<key>ToolbarConfiguration</key>
 			<string>xcode.toolbar.config.debugV3</string>
@@ -992,7 +995,7 @@
 			<key>TableOfContents</key>
 			<array>
 				<string>1C78EAAD065D492600B07095</string>
-				<string>49C239A3132C1E5600F883E4</string>
+				<string>4934B1C1132C6E770072B76C</string>
 				<string>1C78EAAC065D492600B07095</string>
 			</array>
 			<key>ToolbarConfiguration</key>

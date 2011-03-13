@@ -23,7 +23,15 @@
 	
 	IBOutlet NSTextField *instructionFld;
 	IBOutlet NSTextField *timeRemFld;
+	
+	NSDate *sessionStartTime;
+	NSDate *sessionTimeoutTime;
 }
+
+-(SelfAdminModel *) saModel;
+-(void) setSaModel:(SelfAdminModel *) saModel;
+
+-(void) showTrialWindow;
 
 -(IBAction) beginButtonPressed:(id)sender;
 -(IBAction) drugButtonPressed:(id)sender;
