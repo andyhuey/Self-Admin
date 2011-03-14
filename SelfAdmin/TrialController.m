@@ -84,7 +84,18 @@
 							initWithFormat: ChoiceInstructionMsg, saModel.label1, saModel.label2];
 	instructionFld.stringValue = instFldVal;
 	[instFldVal release];
+	
+	// show the images
+	NSImage *image1 = [[NSImage alloc] initWithContentsOfFile: 
+	 [saModel getImageFilePathForTrial: OptionDrug: drugIndex]];
+	[drugImageView setImage: image1];
+	[image1 release];
 
+	NSImage *image2 = [[NSImage alloc] initWithContentsOfFile: 
+					   [saModel getImageFilePathForTrial: OptionMoney: moneyIndex]];
+	[moneyImageView setImage: image2];
+	[image2 release];
+	
 	// start latency timer for trial
 	NSLog(@"in startTrialChoice");
 	latencyStartTime = [[NSDate date] retain];

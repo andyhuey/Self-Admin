@@ -42,5 +42,6 @@
 -(void) initTrialList;
 -(BOOL) isPrArrayValid;
 -(BOOL) isPrArrayProgressive;
+-(NSString *)getImageFilePathForTrial: (int)option: (int)index;
 
 @end

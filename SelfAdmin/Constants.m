@@ -13,6 +13,7 @@ int const DefaultSessionLength = 30;
 int const DefaultNumOfTrials = 10;
 int const MaxSessionLength = 100;
 int const MaxNumOfTrials = 100;
+int const NumberOfImages = 11;		// 0 thru 10
 
 int const OptionDrug = 1;
 int const OptionMoney = 2;

@@ -111,6 +111,21 @@
 	return YES;
 }
 
+-(NSString *)getImageFilePathForTrial: (int)option: (int)index {
+	if (index >= NumberOfImages)
+		index = NumberOfImages - 1;
+	NSBundle* bundle = [NSBundle mainBundle];
+	NSString* path = [[bundle bundlePath] stringByDeletingLastPathComponent];
+	NSLog(@"path=%@",path);
+	if (option == OptionDrug) {
+		//NSLog(@"%@",[NSString stringWithFormat: @"%@/images/drug%d.png", path, index]);
+		return [NSString stringWithFormat: @"%@/images/drug%d.png", path, index];
+	} else if (option == OptionMoney) {
+		return [NSString stringWithFormat: @"%@/images/money%d.png", path, index];
+	} else {
+		return nil;
+	}
+}
 
 // -- init and dealloc
 -(id) init {
