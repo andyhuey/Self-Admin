@@ -345,13 +345,11 @@
 							<key>PBXSmartGroupTreeModuleOutlineStateSelectionKey</key>
 							<array>
 								<array>
-									<integer>12</integer>
-									<integer>1</integer>
 									<integer>0</integer>
 								</array>
 							</array>
 							<key>PBXSmartGroupTreeModuleOutlineStateVisibleRectKey</key>
-							<string>{{0, 0}, {186, 487}}</string>
+							<string>{{0, 0}, {186, 566}}</string>
 						</dict>
 						<key>PBXTopSmartGroupGIDs</key>
 						<array/>
@@ -363,14 +361,14 @@
 					<key>GeometryConfiguration</key>
 					<dict>
 						<key>Frame</key>
-						<string>{{0, 0}, {203, 505}}</string>
+						<string>{{0, 0}, {203, 584}}</string>
 						<key>GroupTreeTableConfiguration</key>
 						<array>
 							<string>MainColumn</string>
 							<real>186</real>
 						</array>
 						<key>RubberWindowFrame</key>
-						<string>252 196 805 546 0 0 1280 778 </string>
+						<string>252 117 805 625 0 0 1280 778 </string>
 					</dict>
 					<key>Module</key>
 					<string>PBXSmartGroupTreeModule</string>
@@ -398,7 +396,7 @@
 										<key>_historyCapacity</key>
 										<integer>0</integer>
 										<key>bookmark</key>
-										<string>49F587CC132DAE4A001D5ABD</string>
+										<string>4972A7E413305667008C330C</string>
 										<key>history</key>
 										<array>
 											<string>49D84151132BDF3200FF4FCB</string>
@@ -416,7 +414,7 @@
 											<string>4939C79D132D4F050047E6E6</string>
 											<string>49F58776132DA888001D5ABD</string>
 											<string>49F58797132DAA10001D5ABD</string>
-											<string>49F58798132DAA10001D5ABD</string>
+											<string>4914C08A132EFC7E0062DDEB</string>
 										</array>
 									</dict>
 									<key>SplitCount</key>
@@ -428,14 +426,14 @@
 							<key>GeometryConfiguration</key>
 							<dict>
 								<key>Frame</key>
-								<string>{{0, 0}, {597, 52}}</string>
+								<string>{{0, 0}, {597, 141}}</string>
 								<key>RubberWindowFrame</key>
-								<string>252 196 805 546 0 0 1280 778 </string>
+								<string>252 117 805 625 0 0 1280 778 </string>
 							</dict>
 							<key>Module</key>
 							<string>PBXNavigatorGroup</string>
 							<key>Proportion</key>
-							<string>52pt</string>
+							<string>141pt</string>
 						</dict>
 						<dict>
 							<key>BecomeActive</key>
@@ -450,14 +448,14 @@
 							<key>GeometryConfiguration</key>
 							<dict>
 								<key>Frame</key>
-								<string>{{0, 57}, {597, 448}}</string>
+								<string>{{0, 146}, {597, 438}}</string>
 								<key>RubberWindowFrame</key>
-								<string>252 196 805 546 0 0 1280 778 </string>
+								<string>252 117 805 625 0 0 1280 778 </string>
 							</dict>
 							<key>Module</key>
 							<string>XCDetailModule</string>
 							<key>Proportion</key>
-							<string>448pt</string>
+							<string>438pt</string>
 						</dict>
 					</array>
 					<key>Proportion</key>
@@ -476,9 +474,9 @@
 			</array>
 			<key>TableOfContents</key>
 			<array>
-				<string>49F5874B132D9BD0001D5ABD</string>
+				<string>4972A7E513305667008C330C</string>
 				<string>1CE0B1FE06471DED0097A5F4</string>
-				<string>49F5874C132D9BD0001D5ABD</string>
+				<string>4972A7E613305667008C330C</string>
 				<string>1CE0B20306471E060097A5F4</string>
 				<string>1CE0B20506471E060097A5F4</string>
 			</array>
@@ -599,7 +597,7 @@
 	<key>StatusbarIsVisible</key>
 	<true/>
 	<key>TimeStamp</key>
-	<real>321760842.13510799</real>
+	<real>321934951.55326498</real>
 	<key>ToolbarConfigUserDefaultsMinorVersion</key>
 	<string>2</string>
 	<key>ToolbarDisplayMode</key>
@@ -616,15 +614,15 @@
 	<integer>5</integer>
 	<key>WindowOrderList</key>
 	<array>
-		<string>49F58780132DA888001D5ABD</string>
-		<string>49F58781132DA888001D5ABD</string>
+		<string>4972A7E713305667008C330C</string>
+		<string>4972A7E813305667008C330C</string>
 		<string>1C78EAAD065D492600B07095</string>
 		<string>1CD10A99069EF8BA00B06720</string>
 		<string>49C767F51322C3290032C233</string>
 		<string>/Users/andrew/src/Vonk/SelfAdmin/SelfAdmin.xcodeproj</string>
 	</array>
 	<key>WindowString</key>
-	<string>252 196 805 546 0 0 1280 778 </string>
+	<string>252 117 805 625 0 0 1280 778 </string>
 	<key>WindowToolsV3</key>
 	<array>
 		<dict>
@@ -645,7 +643,7 @@
 								<key>PBXProjectModuleGUID</key>
 								<string>1CD0528F0623707200166675</string>
 								<key>PBXProjectModuleLabel</key>
-								<string>SelfAdminModel.m</string>
+								<string></string>
 								<key>StatusBarVisibility</key>
 								<true/>
 							</dict>
@@ -662,8 +660,6 @@
 							<string>218pt</string>
 						</dict>
 						<dict>
-							<key>BecomeActive</key>
-							<true/>
 							<key>ContentConfiguration</key>
 							<dict>
 								<key>PBXProjectModuleGUID</key>
@@ -703,7 +699,7 @@
 			<key>TableOfContents</key>
 			<array>
 				<string>49C767F51322C3290032C233</string>
-				<string>49F5874D132D9BD0001D5ABD</string>
+				<string>4972A7CB1330513E008C330C</string>
 				<string>1CD0528F0623707200166675</string>
 				<string>XCMainBuildResultsModuleGUID</string>
 			</array>
@@ -825,13 +821,13 @@
 			<key>TableOfContents</key>
 			<array>
 				<string>1CD10A99069EF8BA00B06720</string>
-				<string>49F5876C132DA86D001D5ABD</string>
+				<string>4972A7CC1330513E008C330C</string>
 				<string>1C162984064C10D400B95A72</string>
-				<string>49F5876D132DA86D001D5ABD</string>
-				<string>49F5876E132DA86D001D5ABD</string>
-				<string>49F5876F132DA86D001D5ABD</string>
-				<string>49F58770132DA86D001D5ABD</string>
-				<string>49F58771132DA86D001D5ABD</string>
+				<string>4972A7CD1330513E008C330C</string>
+				<string>4972A7CE1330513E008C330C</string>
+				<string>4972A7CF1330513E008C330C</string>
+				<string>4972A7D01330513E008C330C</string>
+				<string>4972A7D11330513E008C330C</string>
 			</array>
 			<key>ToolbarConfiguration</key>
 			<string>xcode.toolbar.config.debugV3</string>
@@ -995,7 +991,7 @@
 			<key>TableOfContents</key>
 			<array>
 				<string>1C78EAAD065D492600B07095</string>
-				<string>49F58772132DA86D001D5ABD</string>
+				<string>4972A7D21330513E008C330C</string>
 				<string>1C78EAAC065D492600B07095</string>
 			</array>
 			<key>ToolbarConfiguration</key>

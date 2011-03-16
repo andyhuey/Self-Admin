@@ -137,6 +137,26 @@
 	[self showTrialScreen:choice];
 }
 
+-(void) endOfSession {
+	// ** TODO **
+	NSTimeInterval timeLeft;
+	if (sessionTimer != nil) {
+		[sessionTimer invalidate];
+		sessionTimer = nil;
+	}
+	NSString *instFldVal;
+	if (didSessionTimeout) {
+		instFldVal = [[NSString alloc] initWithString:@"Session timed out."];
+		timeLeft = 0;
+	} else {
+		instFldVal = [[NSString alloc] initWithString:@"Session complete."];
+		timeLeft = MAX([sessionTimeoutTime timeIntervalSinceNow], 0);
+	}
+	instructionFld.stringValue = instFldVal;
+	[instFldVal release];
+	NSLog(@"endOfSession: timeLeft=%f", timeLeft);	
+}
+
 -(void) endCurrentTrial {
 	NSLog(@"in endCurrentTrial");
 	// end trial timer
@@ -154,13 +174,13 @@
 	currentTrialNo++;
 	
 	// if this was the last trial, go to summary screen, else start next trial
-	if (currentTrialNo > saModel.numberOfTrials) {
-		// do stuff
+	if (currentTrialNo >= saModel.numberOfTrials) {
+		[self endOfSession];
+	} else {
+		// next trial -
+		[self showBeginScreen:NO];
+		[self startTrialChoice];
 	}
-	
-	// next trial -
-	[self showBeginScreen:NO];
-	[self startTrialChoice];
 }
 
 -(void) handleMouseClick {
@@ -185,6 +205,7 @@
 			sessionTimer = nil;
 		}
 		didSessionTimeout = YES;
+		[self endOfSession];
 	} else {
 		// update timeRemFld countdown
 		int totSeconds = (int)timeLeft;
