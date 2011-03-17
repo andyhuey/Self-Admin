@@ -160,7 +160,8 @@
 	saModel.sessionEndTime = sessionEndTime;
 	[sessionEndTime release];
 	//NSLog(@"mark 2 - %@", saModel.sessionEndTime);
-	[saModel writeResultsToFile];
+	NSString *fileName = [saModel writeResultsToFile];
+	NSLog(@"filename=%@", fileName);
 }
 
 -(void) endCurrentTrial {
@@ -194,6 +195,7 @@
 	if (countClicks) {
 		clickCounter++;
 		NSLog(@"in handleMouseClick - counter=%d", clickCounter);
+		NSBeep();
 		if (clickCounter >= currTargetClicks) {
 			countClicks = NO;	// stop counting
 			[self endCurrentTrial];

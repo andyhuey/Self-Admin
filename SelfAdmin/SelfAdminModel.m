@@ -138,7 +138,7 @@
 		index = NumberOfImages - 1;
 	NSBundle* bundle = [NSBundle mainBundle];
 	NSString* path = [[bundle bundlePath] stringByDeletingLastPathComponent];
-	NSLog(@"path=%@",path);
+	//NSLog(@"path=%@",path);
 	if (option == OptionDrug) {
 		//NSLog(@"%@",[NSString stringWithFormat: @"%@/images/drug%d.png", path, index]);
 		return [NSString stringWithFormat: @"%@/images/drug%d.png", path, index];
@@ -149,7 +149,7 @@
 	}
 }
 
--(void) writeResultsToFile {
+-(NSString *) writeResultsToFile {
 	NSMutableString* rptData = [[NSMutableString alloc] init];
 	[rptData appendFormat:@"Data Summary for subject ID %@\n", subjectID];
 	[rptData appendFormat:@"Session start: %@\n", sessionStartTime];
@@ -177,13 +177,24 @@
 	[rptData appendFormat:@"[1] %@ break point: %d\n", label1, 0];
 	[rptData appendFormat:@"[2] %@ break point: %d\n", label2, 0];
 	 
-	NSLog(@"rptData=%@", rptData);
+	NSMutableString *fileName = [[NSMutableString alloc] init];
+	NSDateFormatter *fmtFN = [[NSDateFormatter alloc] init];
+	[fmtFN setDateFormat:@"MMddyyyy"];
+	[fileName appendFormat:@"%@.", subjectID];
+	[fileName appendString: [fmtFN stringFromDate: sessionStartTime]];
+	[fileName appendFormat:@".SA"];
+	
+	//NSLog(@"rptData=%@", rptData);
 	NSError *error;
-	[rptData writeToFile: @"output.txt" 
+	[rptData writeToFile: fileName
 			  atomically:YES 
 				encoding:NSUnicodeStringEncoding 
 				   error:&error];
 	[rptData release];
+	[fmtFN release];
+	NSString *rv = [NSString stringWithString: fileName];
+	[fileName release];
+	return rv; 
 }
 
 // -- init and dealloc

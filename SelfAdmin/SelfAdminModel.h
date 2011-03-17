@@ -52,6 +52,6 @@
 -(BOOL) isPrArrayValid;
 -(BOOL) isPrArrayProgressive;
 -(NSString *)getImageFilePathForTrial: (int)option: (int)index;
--(void) writeResultsToFile;
+-(NSString *) writeResultsToFile;
 
 @end
