@@ -10,13 +10,16 @@
 //@class TrialData;
 
 @interface SelfAdminModel : NSObject {
-	//setup variables
+	// setup variables
 	NSString *label1;	// drug
 	NSString *label2;	// money
 	NSString *subjectID;
 	NSInteger sessionLength;
 	NSInteger numberOfTrials;
 	NSMutableArray *trialList;
+	// trial results
+	NSDate *sessionStartTime;
+	NSDate *sessionEndTime;
 }
 
 // getters and setters
@@ -38,10 +41,17 @@
 -(NSMutableArray *) trialList;
 -(void) setTrialList:(NSMutableArray *) trialList;
 
+-(NSDate *) sessionStartTime;
+-(void) setSessionStartTime:(NSDate *) sessionStartTime;
+
+-(NSDate *) sessionEndTime;
+-(void) setSessionEndTime:(NSDate *) sessionEndTime;
+
 // useful methods
 -(void) initTrialList;
 -(BOOL) isPrArrayValid;
 -(BOOL) isPrArrayProgressive;
 -(NSString *)getImageFilePathForTrial: (int)option: (int)index;
+-(void) writeResultsToFile;
 
 @end

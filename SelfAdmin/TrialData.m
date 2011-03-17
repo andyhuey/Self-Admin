@@ -38,6 +38,14 @@
 }
 -(void) setLatency:(NSInteger) newLatency {
 	latency = newLatency;
+	//NSLog(@"set latency to %d", latency);
+}
+
+-(NSInteger) clickCount {
+	return clickCount;
+}
+-(void) setClickCount:(NSInteger) newClickCount {
+	clickCount = newClickCount;
 }
 
 -(NSNumber *) rateOfResponse {
@@ -59,6 +67,7 @@
 		prValue = -1;
 		option = -1;
 		latency = -1;
+		clickCount = -1;
 		rateOfResponse = [[NSNumber alloc] initWithInt: -1];
 	}
 	return self;

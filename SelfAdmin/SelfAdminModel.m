@@ -73,6 +73,28 @@
     }
 }
 
+-(NSDate *) sessionStartTime {
+	return sessionStartTime;
+}
+
+-(void) setSessionStartTime:(NSDate *) newSessionStartTime {
+	if (sessionStartTime != newSessionStartTime) {
+		[sessionStartTime release];
+		sessionStartTime = [newSessionStartTime copy];
+	}
+}
+
+-(NSDate *) sessionEndTime {
+	return sessionEndTime;
+}
+
+-(void) setSessionEndTime:(NSDate *) newSessionEndTime {
+	if (sessionEndTime != newSessionEndTime) {
+		[sessionEndTime release];
+		sessionEndTime = [newSessionEndTime copy];
+	}
+}
+
 // -- useful methods...
 -(void) initTrialList {
 	// assume it's already init'd, and that we already have # of trials set.
@@ -127,10 +149,49 @@
 	}
 }
 
+-(void) writeResultsToFile {
+	NSMutableString* rptData = [[NSMutableString alloc] init];
+	[rptData appendFormat:@"Data Summary for subject ID %@\n", subjectID];
+	[rptData appendFormat:@"Session start: %@\n", sessionStartTime];
+	[rptData appendFormat:@"Session end:   %@\n\n", sessionEndTime];
+	
+	[rptData appendString:@"Trial #   Choice    PR Value   Rate      Latency\n"];
+	[rptData appendString:@"-------   ------    --------   ----      -------\n"];
+	
+	NSNumberFormatter *fmtRate = [[NSNumberFormatter alloc] init];
+	[fmtRate setNumberStyle:NSNumberFormatterDecimalStyle];
+	[fmtRate setFormat:@"##0.00"];
+	
+	for (int i=0; i< [trialList count]; i++) {
+		TrialData *td = [trialList objectAtIndex: i];
+		[rptData appendFormat:@"%5d %7d %9d", i+1, td.option, td.clickCount];
+		[rptData appendFormat:@"        %@", [fmtRate stringFromNumber: td.rateOfResponse]];
+		[rptData appendFormat:@" %9d\n", td.latency];
+		//NSLog(@"latency = %d", td.latency);
+	}
+	[rptData appendString:@"\n"];
+	[fmtRate release];
+	
+	[rptData appendFormat:@"Average rate of response: %1.2f\n", 0];
+	[rptData appendFormat:@"Average latency to choose: %d\n", 0];
+	[rptData appendFormat:@"[1] %@ break point: %d\n", label1, 0];
+	[rptData appendFormat:@"[2] %@ break point: %d\n", label2, 0];
+	 
+	NSLog(@"rptData=%@", rptData);
+	NSError *error;
+	[rptData writeToFile: @"output.txt" 
+			  atomically:YES 
+				encoding:NSUnicodeStringEncoding 
+				   error:&error];
+	[rptData release];
+}
+
 // -- init and dealloc
 -(id) init {
 	if (self = [super init]) {
 		trialList = [[NSMutableArray alloc] initWithCapacity: MaxNumOfTrials];
+		//sessionStartTime = [[NSDate alloc] init];
+		//sessionEndTime = [[NSDate alloc] init];
 	}
 	return self;
 }
@@ -142,6 +203,9 @@
 	self.label2 = nil;
 	[self.subjectID release];
 	self.subjectID = nil;
+	
+	[self.sessionStartTime release];
+	[self.sessionEndTime release];
 	
 	// don't need to do this. array does it for you...
 	/*for (int i=0; i < numberOfTrials; i++) {

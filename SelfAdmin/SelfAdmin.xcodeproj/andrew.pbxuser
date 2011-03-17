@@ -10,9 +10,9 @@
 	};
 	256AC3D80F4B6AC300CF3369 /* SelfAdminAppDelegate.h */ = {
 		uiCtxt = {
-			sepNavIntBoundsRect = "{{0, 0}, {556, 352}}";
+			sepNavIntBoundsRect = "{{0, 0}, {691, 588}}";
 			sepNavSelRange = "{344, 0}";
-			sepNavVisRange = "{182, 141}";
+			sepNavVisRange = "{0, 463}";
 			sepNavWindowFrame = "{{15, 62}, {750, 716}}";
 		};
 	};
@@ -39,7 +39,6 @@
 			8D1107260486CEB800E47090 /* SelfAdmin */,
 		);
 		breakpoints = (
-			49D84169132BE05200FF4FCB /* SetupController.m:92 */,
 		);
 		codeSenseManager = 49C767F81322C3290032C233 /* Code sense */;
 		executables = (
@@ -194,61 +193,31 @@
 					PBXFileDataSource_Warnings_ColumnID,
 				);
 			};
-			PBXPerProjectTemplateStateSaveDate = 321932764;
-			PBXWorkspaceStateSaveDate = 321932764;
+			PBXPerProjectTemplateStateSaveDate = 322023911;
+			PBXWorkspaceStateSaveDate = 322023911;
 		};
 		perUserProjectItems = {
-			4914C08A132EFC7E0062DDEB /* PBXTextBookmark */ = 4914C08A132EFC7E0062DDEB /* PBXTextBookmark */;
-			4939C6CE132D20420047E6E6 /* PBXTextBookmark */ = 4939C6CE132D20420047E6E6 /* PBXTextBookmark */;
-			4939C6CF132D20420047E6E6 /* PBXTextBookmark */ = 4939C6CF132D20420047E6E6 /* PBXTextBookmark */;
 			4939C6D1132D20420047E6E6 /* PBXTextBookmark */ = 4939C6D1132D20420047E6E6 /* PBXTextBookmark */;
-			4939C6D2132D20420047E6E6 /* PBXTextBookmark */ = 4939C6D2132D20420047E6E6 /* PBXTextBookmark */;
-			4939C6D3132D20420047E6E6 /* PBXTextBookmark */ = 4939C6D3132D20420047E6E6 /* PBXTextBookmark */;
-			4939C6D4132D20420047E6E6 /* PBXTextBookmark */ = 4939C6D4132D20420047E6E6 /* PBXTextBookmark */;
 			4939C6D6132D20420047E6E6 /* PBXTextBookmark */ = 4939C6D6132D20420047E6E6 /* PBXTextBookmark */;
-			4939C790132D4DF10047E6E6 /* PBXTextBookmark */ = 4939C790132D4DF10047E6E6 /* PBXTextBookmark */;
-			4939C791132D4DF10047E6E6 /* PBXTextBookmark */ = 4939C791132D4DF10047E6E6 /* PBXTextBookmark */;
-			4939C79D132D4F050047E6E6 /* PBXTextBookmark */ = 4939C79D132D4F050047E6E6 /* PBXTextBookmark */;
-			4972A7E413305667008C330C /* PBXTextBookmark */ = 4972A7E413305667008C330C /* PBXTextBookmark */;
+			49B9DAF01331B70700A4035A /* PBXTextBookmark */ = 49B9DAF01331B70700A4035A /* PBXTextBookmark */;
+			49B9DAF11331B70700A4035A /* PBXTextBookmark */ = 49B9DAF11331B70700A4035A /* PBXTextBookmark */;
+			49B9DB071331B7B000A4035A /* PBXTextBookmark */ = 49B9DB071331B7B000A4035A /* PBXTextBookmark */;
 			49C239CA132C27D600F883E4 /* PBXTextBookmark */ = 49C239CA132C27D600F883E4 /* PBXTextBookmark */;
 			49C239CC132C27D600F883E4 /* PBXTextBookmark */ = 49C239CC132C27D600F883E4 /* PBXTextBookmark */;
+			49D6289413319FEE006858CB /* PBXTextBookmark */ = 49D6289413319FEE006858CB /* PBXTextBookmark */;
+			49D6289513319FEE006858CB /* PBXTextBookmark */ = 49D6289513319FEE006858CB /* PBXTextBookmark */;
+			49D6289713319FEE006858CB /* PBXTextBookmark */ = 49D6289713319FEE006858CB /* PBXTextBookmark */;
+			49D6289813319FEE006858CB /* PBXTextBookmark */ = 49D6289813319FEE006858CB /* PBXTextBookmark */;
+			49D6289913319FEE006858CB /* PBXTextBookmark */ = 49D6289913319FEE006858CB /* PBXTextBookmark */;
+			49D6289A13319FEE006858CB /* PBXTextBookmark */ = 49D6289A13319FEE006858CB /* PBXTextBookmark */;
+			49D6289B13319FEE006858CB /* PBXTextBookmark */ = 49D6289B13319FEE006858CB /* PBXTextBookmark */;
+			49D628C41331A20F006858CB /* PBXTextBookmark */ = 49D628C41331A20F006858CB /* PBXTextBookmark */;
+			49D628D31331A245006858CB /* PBXTextBookmark */ = 49D628D31331A245006858CB /* PBXTextBookmark */;
 			49D84151132BDF3200FF4FCB /* PBXTextBookmark */ = 49D84151132BDF3200FF4FCB /* PBXTextBookmark */;
-			49F58776132DA888001D5ABD /* PBXTextBookmark */ = 49F58776132DA888001D5ABD /* PBXTextBookmark */;
-			49F58797132DAA10001D5ABD /* PBXTextBookmark */ = 49F58797132DAA10001D5ABD /* PBXTextBookmark */;
 		};
 		sourceControlManager = 49C767F71322C3290032C233 /* Source Control */;
 		userBuildSettings = {
 		};
-	};
-	4914C08A132EFC7E0062DDEB /* PBXTextBookmark */ = {
-		isa = PBXTextBookmark;
-		fRef = 49518FC21323DFAA00936068 /* SelfAdminModel.m */;
-		name = "SelfAdminModel.m: 121";
-		rLen = 0;
-		rLoc = 2621;
-		rType = 0;
-		vrLen = 21;
-		vrLoc = 3;
-	};
-	4939C6CE132D20420047E6E6 /* PBXTextBookmark */ = {
-		isa = PBXTextBookmark;
-		fRef = 49518FC11323DFAA00936068 /* SelfAdminModel.h */;
-		name = "SelfAdminModel.h: 1";
-		rLen = 0;
-		rLoc = 0;
-		rType = 0;
-		vrLen = 106;
-		vrLoc = 152;
-	};
-	4939C6CF132D20420047E6E6 /* PBXTextBookmark */ = {
-		isa = PBXTextBookmark;
-		fRef = 49D840CC132BCB3F00FF4FCB /* Constants.h */;
-		name = "Constants.h: 1";
-		rLen = 0;
-		rLoc = 0;
-		rType = 0;
-		vrLen = 112;
-		vrLoc = 36;
 	};
 	4939C6D1132D20420047E6E6 /* PBXTextBookmark */ = {
 		isa = PBXTextBookmark;
@@ -259,36 +228,6 @@
 		rType = 0;
 		vrLen = 93;
 		vrLoc = 176;
-	};
-	4939C6D2132D20420047E6E6 /* PBXTextBookmark */ = {
-		isa = PBXTextBookmark;
-		fRef = 49518F4E1323D4DF00936068 /* SetupController.m */;
-		name = "SetupController.m: 96";
-		rLen = 0;
-		rLoc = 2816;
-		rType = 0;
-		vrLen = 166;
-		vrLoc = 2868;
-	};
-	4939C6D3132D20420047E6E6 /* PBXTextBookmark */ = {
-		isa = PBXTextBookmark;
-		fRef = 49C239A5132C1EE600F883E4 /* TrialController.m */;
-		name = "TrialController.m: 42";
-		rLen = 0;
-		rLoc = 896;
-		rType = 0;
-		vrLen = 193;
-		vrLoc = 446;
-	};
-	4939C6D4132D20420047E6E6 /* PBXTextBookmark */ = {
-		isa = PBXTextBookmark;
-		fRef = 49D84101132BD4B500FF4FCB /* TrialData.m */;
-		name = "TrialData.m: 67";
-		rLen = 0;
-		rLoc = 1111;
-		rType = 0;
-		vrLen = 79;
-		vrLoc = 200;
 	};
 	4939C6D6132D20420047E6E6 /* PBXTextBookmark */ = {
 		isa = PBXTextBookmark;
@@ -302,105 +241,95 @@
 	};
 	4939C74A132D42C50047E6E6 /* TrialWindowView.h */ = {
 		uiCtxt = {
-			sepNavIntBoundsRect = "{{0, 0}, {822, 588}}";
-			sepNavSelRange = "{177, 0}";
+			sepNavIntBoundsRect = "{{0, 0}, {536, 280}}";
+			sepNavSelRange = "{0, 0}";
 			sepNavVisRange = "{0, 263}";
 			sepNavWindowFrame = "{{15, 62}, {881, 716}}";
 		};
 	};
 	4939C74B132D42C50047E6E6 /* TrialWindowView.m */ = {
 		uiCtxt = {
-			sepNavIntBoundsRect = "{{0, 0}, {536, 592}}";
+			sepNavIntBoundsRect = "{{0, 0}, {536, 560}}";
 			sepNavSelRange = "{389, 0}";
-			sepNavVisRange = "{391, 37}";
+			sepNavVisRange = "{219, 365}";
 			sepNavWindowFrame = "{{15, 62}, {881, 716}}";
 		};
-	};
-	4939C790132D4DF10047E6E6 /* PBXTextBookmark */ = {
-		isa = PBXTextBookmark;
-		fRef = 4939C74A132D42C50047E6E6 /* TrialWindowView.h */;
-		name = "TrialWindowView.h: 1";
-		rLen = 0;
-		rLoc = 0;
-		rType = 0;
-		vrLen = 81;
-		vrLoc = 0;
-	};
-	4939C791132D4DF10047E6E6 /* PBXTextBookmark */ = {
-		isa = PBXTextBookmark;
-		fRef = 49D84100132BD4B500FF4FCB /* TrialData.h */;
-		name = "TrialData.h: 1";
-		rLen = 0;
-		rLoc = 0;
-		rType = 0;
-		vrLen = 112;
-		vrLoc = 36;
-	};
-	4939C79D132D4F050047E6E6 /* PBXTextBookmark */ = {
-		isa = PBXTextBookmark;
-		fRef = 49C239A4132C1EE600F883E4 /* TrialController.h */;
-		name = "TrialController.h: 1";
-		rLen = 0;
-		rLoc = 0;
-		rType = 0;
-		vrLen = 104;
-		vrLoc = 25;
 	};
 	49518F4D1323D4DF00936068 /* SetupController.h */ = {
 		uiCtxt = {
 			sepNavIntBoundsRect = "{{0, 0}, {691, 736}}";
-			sepNavSelRange = "{682, 0}";
-			sepNavVisRange = "{0, 893}";
+			sepNavSelRange = "{593, 0}";
+			sepNavVisRange = "{129, 998}";
 			sepNavWindowFrame = "{{62, 62}, {750, 716}}";
 		};
 	};
 	49518F4E1323D4DF00936068 /* SetupController.m */ = {
 		uiCtxt = {
-			sepNavIntBoundsRect = "{{0, 0}, {822, 3632}}";
-			sepNavSelRange = "{1229, 0}";
-			sepNavVisRange = "{3, 943}";
+			sepNavIntBoundsRect = "{{0, 0}, {596, 3600}}";
+			sepNavSelRange = "{2483, 47}";
+			sepNavVisRange = "{2241, 545}";
 			sepNavWindowFrame = "{{27, 63}, {881, 715}}";
 		};
 	};
 	49518FC11323DFAA00936068 /* SelfAdminModel.h */ = {
 		uiCtxt = {
-			sepNavIntBoundsRect = "{{0, 0}, {691, 768}}";
-			sepNavSelRange = "{1017, 0}";
-			sepNavVisRange = "{172, 851}";
-			sepNavWindowFrame = "{{281, 62}, {750, 716}}";
+			sepNavIntBoundsRect = "{{0, 0}, {536, 1008}}";
+			sepNavSelRange = "{0, 0}";
+			sepNavVisRange = "{24, 366}";
+			sepNavWindowFrame = "{{463, 62}, {750, 716}}";
 		};
 	};
 	49518FC21323DFAA00936068 /* SelfAdminModel.m */ = {
 		uiCtxt = {
-			sepNavIntBoundsRect = "{{0, 0}, {724, 2512}}";
-			sepNavSelRange = "{2621, 0}";
-			sepNavVisRange = "{0, 127}";
-			sepNavWindowFrame = "{{103, 62}, {750, 716}}";
+			sepNavIntBoundsRect = "{{0, 0}, {748, 3264}}";
+			sepNavSelRange = "{4368, 0}";
+			sepNavVisRange = "{4069, 607}";
+			sepNavWindowFrame = "{{53, 62}, {830, 716}}";
 		};
 	};
-	4972A7E413305667008C330C /* PBXTextBookmark */ = {
+	49B9DAF01331B70700A4035A /* PBXTextBookmark */ = {
 		isa = PBXTextBookmark;
-		fRef = 49518FC21323DFAA00936068 /* SelfAdminModel.m */;
-		name = "SelfAdminModel.m: 121";
-		rLen = 0;
-		rLoc = 2621;
+		fRef = 49518F4E1323D4DF00936068 /* SetupController.m */;
+		name = "SetupController.m: 92";
+		rLen = 47;
+		rLoc = 2483;
 		rType = 0;
-		vrLen = 127;
-		vrLoc = 0;
+		vrLen = 545;
+		vrLoc = 2241;
+	};
+	49B9DAF11331B70700A4035A /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 49518FC11323DFAA00936068 /* SelfAdminModel.h */;
+		name = "SelfAdminModel.h: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 366;
+		vrLoc = 24;
+	};
+	49B9DB071331B7B000A4035A /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 49C239A5132C1EE600F883E4 /* TrialController.m */;
+		name = "TrialController.m: 156";
+		rLen = 49;
+		rLoc = 4289;
+		rType = 0;
+		vrLen = 665;
+		vrLoc = 3962;
 	};
 	49C239A4132C1EE600F883E4 /* TrialController.h */ = {
 		uiCtxt = {
 			sepNavIntBoundsRect = "{{0, 0}, {822, 912}}";
-			sepNavSelRange = "{737, 0}";
-			sepNavVisRange = "{341, 1038}";
+			sepNavSelRange = "{1384, 0}";
+			sepNavVisRange = "{420, 964}";
 			sepNavWindowFrame = "{{73, 62}, {881, 716}}";
 		};
 	};
 	49C239A5132C1EE600F883E4 /* TrialController.m */ = {
 		uiCtxt = {
-			sepNavIntBoundsRect = "{{0, 0}, {822, 4448}}";
-			sepNavSelRange = "{4209, 0}";
-			sepNavVisRange = "{3705, 1097}";
+			sepNavIntBoundsRect = "{{0, 0}, {636, 4608}}";
+			sepNavSelRange = "{4289, 49}";
+			sepNavVisRange = "{3962, 665}";
 			sepNavWindowFrame = "{{109, 62}, {881, 716}}";
 		};
 	};
@@ -431,7 +360,7 @@
 		argumentStrings = (
 		);
 		autoAttachOnCrash = 1;
-		breakpointsEnabled = 0;
+		breakpointsEnabled = 1;
 		configStateDict = {
 		};
 		customDataFormattersEnabled = 1;
@@ -470,36 +399,126 @@
 		isa = PBXCodeSenseManager;
 		indexTemplatePath = "";
 	};
+	49D6289413319FEE006858CB /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 4939C74B132D42C50047E6E6 /* TrialWindowView.m */;
+		name = "TrialWindowView.m: 21";
+		rLen = 0;
+		rLoc = 389;
+		rType = 0;
+		vrLen = 365;
+		vrLoc = 219;
+	};
+	49D6289513319FEE006858CB /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 4939C74A132D42C50047E6E6 /* TrialWindowView.h */;
+		name = "TrialWindowView.h: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 263;
+		vrLoc = 0;
+	};
+	49D6289713319FEE006858CB /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 49C239A4132C1EE600F883E4 /* TrialController.h */;
+		name = "TrialController.h: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 343;
+		vrLoc = 0;
+	};
+	49D6289813319FEE006858CB /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 49D84101132BD4B500FF4FCB /* TrialData.m */;
+		name = "TrialData.m: 75";
+		rLen = 0;
+		rLoc = 1301;
+		rType = 0;
+		vrLen = 264;
+		vrLoc = 123;
+	};
+	49D6289913319FEE006858CB /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 49D84100132BD4B500FF4FCB /* TrialData.h */;
+		name = "TrialData.h: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 321;
+		vrLoc = 36;
+	};
+	49D6289A13319FEE006858CB /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 49D840CD132BCB3F00FF4FCB /* Constants.m */;
+		name = "Constants.m: 16";
+		rLen = 0;
+		rLoc = 353;
+		rType = 0;
+		vrLen = 401;
+		vrLoc = 0;
+	};
+	49D6289B13319FEE006858CB /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 49D840CC132BCB3F00FF4FCB /* Constants.h */;
+		name = "Constants.h: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 398;
+		vrLoc = 0;
+	};
+	49D628C41331A20F006858CB /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 49518FC21323DFAA00936068 /* SelfAdminModel.m */;
+		name = "SelfAdminModel.m: 143";
+		rLen = 0;
+		rLoc = 3111;
+		rType = 0;
+		vrLen = 320;
+		vrLoc = 0;
+	};
+	49D628D31331A245006858CB /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 49C239A5132C1EE600F883E4 /* TrialController.m */;
+		name = "TrialController.m: 156";
+		rLen = 49;
+		rLoc = 4289;
+		rType = 0;
+		vrLen = 646;
+		vrLoc = 3959;
+	};
 	49D840CC132BCB3F00FF4FCB /* Constants.h */ = {
 		uiCtxt = {
-			sepNavIntBoundsRect = "{{0, 0}, {822, 588}}";
-			sepNavSelRange = "{352, 14}";
-			sepNavVisRange = "{0, 604}";
+			sepNavIntBoundsRect = "{{0, 0}, {536, 464}}";
+			sepNavSelRange = "{0, 0}";
+			sepNavVisRange = "{0, 398}";
 			sepNavWindowFrame = "{{15, 62}, {881, 716}}";
 		};
 	};
 	49D840CD132BCB3F00FF4FCB /* Constants.m */ = {
 		uiCtxt = {
-			sepNavIntBoundsRect = "{{0, 0}, {822, 588}}";
-			sepNavSelRange = "{373, 0}";
-			sepNavVisRange = "{0, 757}";
+			sepNavIntBoundsRect = "{{0, 0}, {536, 544}}";
+			sepNavSelRange = "{353, 0}";
+			sepNavVisRange = "{0, 401}";
 			sepNavWindowFrame = "{{15, 62}, {881, 716}}";
 		};
 	};
 	49D84100132BD4B500FF4FCB /* TrialData.h */ = {
 		uiCtxt = {
-			sepNavIntBoundsRect = "{{0, 0}, {822, 624}}";
-			sepNavSelRange = "{289, 0}";
-			sepNavVisRange = "{0, 687}";
-			sepNavWindowFrame = "{{76, 62}, {881, 716}}";
+			sepNavIntBoundsRect = "{{0, 0}, {822, 688}}";
+			sepNavSelRange = "{183, 0}";
+			sepNavVisRange = "{0, 682}";
+			sepNavWindowFrame = "{{399, 62}, {881, 716}}";
 		};
 	};
 	49D84101132BD4B500FF4FCB /* TrialData.m */ = {
 		uiCtxt = {
-			sepNavIntBoundsRect = "{{0, 0}, {822, 1264}}";
-			sepNavSelRange = "{199, 0}";
-			sepNavVisRange = "{519, 709}";
-			sepNavWindowFrame = "{{321, 62}, {881, 716}}";
+			sepNavIntBoundsRect = "{{0, 0}, {822, 1408}}";
+			sepNavSelRange = "{631, 0}";
+			sepNavVisRange = "{0, 559}";
+			sepNavWindowFrame = "{{343, 62}, {881, 716}}";
 		};
 	};
 	49D84151132BDF3200FF4FCB /* PBXTextBookmark */ = {
@@ -510,44 +529,6 @@
 		rLoc = 0;
 		rType = 0;
 		vrLen = 45;
-		vrLoc = 0;
-	};
-	49D84169132BE05200FF4FCB /* SetupController.m:92 */ = {
-		isa = PBXFileBreakpoint;
-		actions = (
-		);
-		breakpointStyle = 0;
-		continueAfterActions = 0;
-		countType = 0;
-		delayBeforeContinue = 0;
-		fileReference = 49518F4E1323D4DF00936068 /* SetupController.m */;
-		functionName = "-nextButtonPressed:";
-		hitCount = 1;
-		ignoreCount = 0;
-		lineNumber = 92;
-		location = SelfAdmin;
-		modificationTime = 321642947.4945951;
-		originalNumberOfMultipleMatches = 1;
-		state = 1;
-	};
-	49F58776132DA888001D5ABD /* PBXTextBookmark */ = {
-		isa = PBXTextBookmark;
-		fRef = 4939C74B132D42C50047E6E6 /* TrialWindowView.m */;
-		name = "TrialWindowView.m: 21";
-		rLen = 0;
-		rLoc = 389;
-		rType = 0;
-		vrLen = 37;
-		vrLoc = 391;
-	};
-	49F58797132DAA10001D5ABD /* PBXTextBookmark */ = {
-		isa = PBXTextBookmark;
-		fRef = 49D840CD132BCB3F00FF4FCB /* Constants.m */;
-		name = "Constants.m: 15";
-		rLen = 0;
-		rLoc = 353;
-		rType = 0;
-		vrLen = 19;
 		vrLoc = 0;
 	};
 	8D1107260486CEB800E47090 /* SelfAdmin */ = {

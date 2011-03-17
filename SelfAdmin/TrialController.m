@@ -107,7 +107,7 @@
 	NSTimeInterval timeElapsed = -[latencyStartTime timeIntervalSinceNow];
 	int iSecsElapsed = lroundf(timeElapsed);
 	//NSLog(@"latency: %f", timeElapsed);
-	//NSLog(@"latency int: %d", iSecsElapsed);
+	NSLog(@"latency int: %d for trial # %d", iSecsElapsed, currentTrialNo);
 	TrialData *td = [saModel.trialList objectAtIndex:currentTrialNo];
 	td.latency = iSecsElapsed;
 	td.option = choice;
@@ -138,7 +138,6 @@
 }
 
 -(void) endOfSession {
-	// ** TODO **
 	NSTimeInterval timeLeft;
 	if (sessionTimer != nil) {
 		[sessionTimer invalidate];
@@ -155,6 +154,13 @@
 	instructionFld.stringValue = instFldVal;
 	[instFldVal release];
 	NSLog(@"endOfSession: timeLeft=%f", timeLeft);	
+	saModel.sessionStartTime = sessionStartTime;
+	//NSLog(@"mark 1 - %@", sessionStartTime);
+	NSDate *sessionEndTime = [[NSDate alloc] init];
+	saModel.sessionEndTime = sessionEndTime;
+	[sessionEndTime release];
+	//NSLog(@"mark 2 - %@", saModel.sessionEndTime);
+	[saModel writeResultsToFile];
 }
 
 -(void) endCurrentTrial {
@@ -169,6 +175,7 @@
 	NSNumber *clickRate = [NSNumber numberWithFloat: clickCounter / timeElapsed];
 	TrialData *td = [saModel.trialList objectAtIndex:currentTrialNo];
 	td.rateOfResponse = clickRate;
+	td.clickCount = clickCounter;
 	
 	// reset counters
 	currentTrialNo++;
@@ -222,7 +229,7 @@
 -(void) startSession {
 	// start session timer
 	didSessionTimeout = NO;
-	sessionStartTime = [NSDate date];
+	sessionStartTime = [[NSDate alloc] init];	// ajh 2011-03-16
 	sessionTimeoutTime = [[NSDate alloc] initWithTimeIntervalSinceNow: (saModel.sessionLength * 60)];
 	sessionTimer = 
 	[NSTimer scheduledTimerWithTimeInterval: 1

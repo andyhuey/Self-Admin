@@ -14,6 +14,7 @@
 	NSInteger prValue;
 	NSInteger option;
 	NSInteger latency;
+	NSInteger clickCount;
 	NSNumber *rateOfResponse;
 }
 
@@ -29,6 +30,9 @@
 
 -(NSInteger) latency;
 -(void) setLatency:(NSInteger) latency;
+
+-(NSInteger) clickCount;
+-(void) setClickCount:(NSInteger) clickCount;
 
 -(NSNumber *) rateOfResponse;
 -(void) setRateOfResponse:(NSNumber *) rateOfResponse;
