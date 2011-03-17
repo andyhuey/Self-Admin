@@ -151,8 +151,7 @@
 		instFldVal = [[NSString alloc] initWithString:@"Session complete."];
 		timeLeft = MAX([sessionTimeoutTime timeIntervalSinceNow], 0);
 	}
-	instructionFld.stringValue = instFldVal;
-	[instFldVal release];
+	//instructionFld.stringValue = instFldVal;
 	NSLog(@"endOfSession: timeLeft=%f", timeLeft);	
 	saModel.sessionStartTime = sessionStartTime;
 	//NSLog(@"mark 1 - %@", sessionStartTime);
@@ -162,6 +161,9 @@
 	//NSLog(@"mark 2 - %@", saModel.sessionEndTime);
 	NSString *fileName = [saModel writeResultsToFile];
 	NSLog(@"filename=%@", fileName);
+	instructionFld.stringValue = 
+	[NSString stringWithFormat:@"%@\nData written to %@", instFldVal, fileName];
+	[instFldVal release];
 }
 
 -(void) endCurrentTrial {

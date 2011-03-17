@@ -161,21 +161,39 @@
 	NSNumberFormatter *fmtRate = [[NSNumberFormatter alloc] init];
 	[fmtRate setNumberStyle:NSNumberFormatterDecimalStyle];
 	[fmtRate setFormat:@"##0.00"];
-	
+
+	int breakPt1 = 0;
+	int breakPt2 = 0;
+	int nValidTrials = 0;
+	int nTotLatency = 0;
+	float nTotRate = 0;
 	for (int i=0; i< [trialList count]; i++) {
 		TrialData *td = [trialList objectAtIndex: i];
+		if (td.clickCount <= 0) {
+			continue;
+		}
 		[rptData appendFormat:@"%5d %7d %9d", i+1, td.option, td.clickCount];
 		[rptData appendFormat:@"        %@", [fmtRate stringFromNumber: td.rateOfResponse]];
 		[rptData appendFormat:@" %9d\n", td.latency];
 		//NSLog(@"latency = %d", td.latency);
+		if (td.option == 1) {
+			breakPt1 = MAX(breakPt1, td.clickCount);
+		} else {
+			breakPt2 = MAX(breakPt2, td.clickCount);
+		}
+		nValidTrials++;
+		nTotLatency += td.latency;
+		nTotRate += [td.rateOfResponse floatValue]; 
 	}
 	[rptData appendString:@"\n"];
 	[fmtRate release];
 	
-	[rptData appendFormat:@"Average rate of response: %1.2f\n", 0];
-	[rptData appendFormat:@"Average latency to choose: %d\n", 0];
-	[rptData appendFormat:@"[1] %@ break point: %d\n", label1, 0];
-	[rptData appendFormat:@"[2] %@ break point: %d\n", label2, 0];
+	if (nValidTrials > 0) {
+		[rptData appendFormat:@"Average rate of response: %1.2f\n", nTotRate / nValidTrials];
+		[rptData appendFormat:@"Average latency to choose: %d\n", nTotLatency / nValidTrials];
+	}
+	[rptData appendFormat:@"[1] %@ break point: %d\n", label1, breakPt1];
+	[rptData appendFormat:@"[2] %@ break point: %d\n", label2, breakPt2];
 	 
 	NSMutableString *fileName = [[NSMutableString alloc] init];
 	NSDateFormatter *fmtFN = [[NSDateFormatter alloc] init];
