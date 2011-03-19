@@ -194,13 +194,18 @@
 	}
 	[rptData appendFormat:@"[1] %@ break point: %d\n", label1, breakPt1];
 	[rptData appendFormat:@"[2] %@ break point: %d\n", label2, breakPt2];
-	 
+
+	NSBundle* bundle = [NSBundle mainBundle];
+	NSString* path = [[bundle bundlePath] stringByDeletingLastPathComponent];
+	
 	NSMutableString *fileName = [[NSMutableString alloc] init];
 	NSDateFormatter *fmtFN = [[NSDateFormatter alloc] init];
 	[fmtFN setDateFormat:@"MMddyyyy"];
-	[fileName appendFormat:@"%@.", subjectID];
+	
+	[fileName appendString: path];
+	[fileName appendFormat: @"/%@.", subjectID];
 	[fileName appendString: [fmtFN stringFromDate: sessionStartTime]];
-	[fileName appendFormat:@".SA"];
+	[fileName appendFormat: @".SA"];
 	
 	//NSLog(@"rptData=%@", rptData);
 	NSError *error;
