@@ -20,6 +20,8 @@
 	// trial results
 	NSDate *sessionStartTime;
 	NSDate *sessionEndTime;
+	NSInteger breakPt1;
+	NSInteger breakPt2;
 }
 
 // getters and setters
@@ -46,6 +48,12 @@
 
 -(NSDate *) sessionEndTime;
 -(void) setSessionEndTime:(NSDate *) sessionEndTime;
+
+-(NSInteger) breakPt1;
+-(void) setBreakPt1:(NSInteger) breakPt1;
+
+-(NSInteger) breakPt2;
+-(void) setBreakPt2:(NSInteger) breakPt2;
 
 // useful methods
 -(void) initTrialList;

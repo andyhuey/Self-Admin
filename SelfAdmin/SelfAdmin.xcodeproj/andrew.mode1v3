@@ -270,48 +270,7 @@
 		</dict>
 	</array>
 	<key>OpenEditors</key>
-	<array>
-		<dict>
-			<key>Content</key>
-			<dict>
-				<key>PBXProjectModuleGUID</key>
-				<string>491D3A2213343FD000E0EC88</string>
-				<key>PBXProjectModuleLabel</key>
-				<string>SelfAdminModel.m</string>
-				<key>PBXSplitModuleInNavigatorKey</key>
-				<dict>
-					<key>Split0</key>
-					<dict>
-						<key>PBXProjectModuleGUID</key>
-						<string>491D3A2313343FD000E0EC88</string>
-						<key>PBXProjectModuleLabel</key>
-						<string>SelfAdminModel.m</string>
-						<key>_historyCapacity</key>
-						<integer>0</integer>
-						<key>bookmark</key>
-						<string>491D3A311334402900E0EC88</string>
-						<key>history</key>
-						<array>
-							<string>491D3A2713343FF800E0EC88</string>
-						</array>
-					</dict>
-					<key>SplitCount</key>
-					<string>1</string>
-				</dict>
-				<key>StatusBarVisibility</key>
-				<true/>
-			</dict>
-			<key>Geometry</key>
-			<dict>
-				<key>Frame</key>
-				<string>{{0, 20}, {830, 619}}</string>
-				<key>PBXModuleWindowStatusBarHidden2</key>
-				<false/>
-				<key>RubberWindowFrame</key>
-				<string>53 118 830 660 0 0 1280 778 </string>
-			</dict>
-		</dict>
-	</array>
+	<array/>
 	<key>PerspectiveWidths</key>
 	<array>
 		<integer>-1</integer>
@@ -343,6 +302,8 @@
 			<key>Layout</key>
 			<array>
 				<dict>
+					<key>BecomeActive</key>
+					<true/>
 					<key>ContentConfiguration</key>
 					<dict>
 						<key>PBXBottomSmartGroupGIDs</key>
@@ -386,7 +347,7 @@
 							<key>PBXSmartGroupTreeModuleOutlineStateSelectionKey</key>
 							<array>
 								<array>
-									<integer>7</integer>
+									<integer>13</integer>
 									<integer>1</integer>
 									<integer>0</integer>
 								</array>
@@ -427,7 +388,7 @@
 								<key>PBXProjectModuleGUID</key>
 								<string>1CE0B20306471E060097A5F4</string>
 								<key>PBXProjectModuleLabel</key>
-								<string>SelfAdminModel.m</string>
+								<string>TrialController.m</string>
 								<key>PBXSplitModuleInNavigatorKey</key>
 								<dict>
 									<key>Split0</key>
@@ -435,29 +396,29 @@
 										<key>PBXProjectModuleGUID</key>
 										<string>1CE0B20406471E060097A5F4</string>
 										<key>PBXProjectModuleLabel</key>
-										<string>SelfAdminModel.m</string>
+										<string>TrialController.m</string>
 										<key>_historyCapacity</key>
 										<integer>0</integer>
 										<key>bookmark</key>
-										<string>491D3A301334402900E0EC88</string>
+										<string>49DF6345133F79CC0048FDA9</string>
 										<key>history</key>
 										<array>
 											<string>49D84151132BDF3200FF4FCB</string>
 											<string>49C239CA132C27D600F883E4</string>
 											<string>49C239CC132C27D600F883E4</string>
-											<string>4939C6D1132D20420047E6E6</string>
 											<string>4939C6D6132D20420047E6E6</string>
 											<string>49B9DAF01331B70700A4035A</string>
 											<string>49B9DAF11331B70700A4035A</string>
-											<string>499E1FD41332296100E21C5D</string>
 											<string>499E1FD51332296100E21C5D</string>
-											<string>499E1FD61332296100E21C5D</string>
 											<string>499E1FD71332296100E21C5D</string>
 											<string>499E1FD81332296100E21C5D</string>
 											<string>499E1FD91332296100E21C5D</string>
 											<string>499E1FDA1332296100E21C5D</string>
 											<string>499E1FDB1332296100E21C5D</string>
-											<string>491D3A1E13343FD000E0EC88</string>
+											<string>49DF6342133F79CC0048FDA9</string>
+											<string>49DF6343133F79CC0048FDA9</string>
+											<string>49DF6344133F79CC0048FDA9</string>
+											<string>499E1FD61332296100E21C5D</string>
 										</array>
 									</dict>
 									<key>SplitCount</key>
@@ -469,18 +430,16 @@
 							<key>GeometryConfiguration</key>
 							<dict>
 								<key>Frame</key>
-								<string>{{0, 0}, {597, 248}}</string>
+								<string>{{0, 0}, {597, 224}}</string>
 								<key>RubberWindowFrame</key>
 								<string>252 117 805 625 0 0 1280 778 </string>
 							</dict>
 							<key>Module</key>
 							<string>PBXNavigatorGroup</string>
 							<key>Proportion</key>
-							<string>248pt</string>
+							<string>224pt</string>
 						</dict>
 						<dict>
-							<key>BecomeActive</key>
-							<true/>
 							<key>ContentConfiguration</key>
 							<dict>
 								<key>PBXProjectModuleGUID</key>
@@ -491,14 +450,14 @@
 							<key>GeometryConfiguration</key>
 							<dict>
 								<key>Frame</key>
-								<string>{{0, 253}, {597, 331}}</string>
+								<string>{{0, 229}, {597, 355}}</string>
 								<key>RubberWindowFrame</key>
 								<string>252 117 805 625 0 0 1280 778 </string>
 							</dict>
 							<key>Module</key>
 							<string>XCDetailModule</string>
 							<key>Proportion</key>
-							<string>331pt</string>
+							<string>355pt</string>
 						</dict>
 					</array>
 					<key>Proportion</key>
@@ -517,9 +476,9 @@
 			</array>
 			<key>TableOfContents</key>
 			<array>
-				<string>491D3A2013343FD000E0EC88</string>
+				<string>49DF6346133F79CC0048FDA9</string>
 				<string>1CE0B1FE06471DED0097A5F4</string>
-				<string>491D3A2113343FD000E0EC88</string>
+				<string>49DF6347133F79CC0048FDA9</string>
 				<string>1CE0B20306471E060097A5F4</string>
 				<string>1CE0B20506471E060097A5F4</string>
 			</array>
@@ -640,7 +599,7 @@
 	<key>StatusbarIsVisible</key>
 	<true/>
 	<key>TimeStamp</key>
-	<real>322191401.85945803</real>
+	<real>322927052.70848</real>
 	<key>ToolbarConfigUserDefaultsMinorVersion</key>
 	<string>2</string>
 	<key>ToolbarDisplayMode</key>
@@ -657,9 +616,12 @@
 	<integer>5</integer>
 	<key>WindowOrderList</key>
 	<array>
+		<string>49DF6348133F79CC0048FDA9</string>
+		<string>49DF6349133F79CC0048FDA9</string>
+		<string>1C78EAAD065D492600B07095</string>
+		<string>1CD10A99069EF8BA00B06720</string>
 		<string>49C767F51322C3290032C233</string>
 		<string>/Users/andrew/src/Vonk/SelfAdmin/SelfAdmin.xcodeproj</string>
-		<string>491D3A2213343FD000E0EC88</string>
 	</array>
 	<key>WindowString</key>
 	<string>252 117 805 625 0 0 1280 778 </string>
@@ -683,7 +645,7 @@
 								<key>PBXProjectModuleGUID</key>
 								<string>1CD0528F0623707200166675</string>
 								<key>PBXProjectModuleLabel</key>
-								<string>SelfAdminModel.m</string>
+								<string></string>
 								<key>StatusBarVisibility</key>
 								<true/>
 							</dict>
@@ -741,7 +703,7 @@
 			<key>TableOfContents</key>
 			<array>
 				<string>49C767F51322C3290032C233</string>
-				<string>491D3A1D13343FBB00E0EC88</string>
+				<string>49DF632E133F73E90048FDA9</string>
 				<string>1CD0528F0623707200166675</string>
 				<string>XCMainBuildResultsModuleGUID</string>
 			</array>
@@ -863,13 +825,13 @@
 			<key>TableOfContents</key>
 			<array>
 				<string>1CD10A99069EF8BA00B06720</string>
-				<string>494C2EB113343BC200E24711</string>
+				<string>49DF633B133F79C00048FDA9</string>
 				<string>1C162984064C10D400B95A72</string>
-				<string>494C2EB213343BC200E24711</string>
-				<string>494C2EB313343BC200E24711</string>
-				<string>494C2EB413343BC200E24711</string>
-				<string>494C2EB513343BC200E24711</string>
-				<string>494C2EB613343BC200E24711</string>
+				<string>49DF633C133F79C00048FDA9</string>
+				<string>49DF633D133F79C00048FDA9</string>
+				<string>49DF633E133F79C00048FDA9</string>
+				<string>49DF633F133F79C00048FDA9</string>
+				<string>49DF6340133F79C00048FDA9</string>
 			</array>
 			<key>ToolbarConfiguration</key>
 			<string>xcode.toolbar.config.debugV3</string>
@@ -1033,7 +995,7 @@
 			<key>TableOfContents</key>
 			<array>
 				<string>1C78EAAD065D492600B07095</string>
-				<string>494C2EB713343BC200E24711</string>
+				<string>49DF6341133F79C00048FDA9</string>
 				<string>1C78EAAC065D492600B07095</string>
 			</array>
 			<key>ToolbarConfiguration</key>
@@ -1043,7 +1005,7 @@
 			<key>WindowToolGUID</key>
 			<string>1C78EAAD065D492600B07095</string>
 			<key>WindowToolIsVisible</key>
-			<true/>
+			<false/>
 		</dict>
 		<dict>
 			<key>FirstTimeWindowDisplayed</key>

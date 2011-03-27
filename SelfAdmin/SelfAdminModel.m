@@ -95,6 +95,22 @@
 	}
 }
 
+-(NSInteger) breakPt1 {
+	return breakPt1;
+}
+
+-(void) setBreakPt1:(NSInteger) newBreakPt1 {
+	breakPt1 = newBreakPt1;
+}
+
+-(NSInteger) breakPt2 {
+	return breakPt2;
+}
+
+-(void) setBreakPt2:(NSInteger) newBreakPt2 {
+	breakPt2 = newBreakPt2;
+}
+
 // -- useful methods...
 -(void) initTrialList {
 	// assume it's already init'd, and that we already have # of trials set.
@@ -162,8 +178,8 @@
 	[fmtRate setNumberStyle:NSNumberFormatterDecimalStyle];
 	[fmtRate setFormat:@"##0.00"];
 
-	int breakPt1 = 0;
-	int breakPt2 = 0;
+	self.breakPt1 = 0;
+	self.breakPt2 = 0;
 	int nValidTrials = 0;
 	int nTotLatency = 0;
 	float nTotRate = 0;
@@ -177,9 +193,9 @@
 		[rptData appendFormat:@" %9d\n", td.latency];
 		//NSLog(@"latency = %d", td.latency);
 		if (td.option == 1) {
-			breakPt1 = MAX(breakPt1, td.clickCount);
+			self.breakPt1 = MAX(self.breakPt1, td.clickCount);
 		} else {
-			breakPt2 = MAX(breakPt2, td.clickCount);
+			self.breakPt2 = MAX(self.breakPt2, td.clickCount);
 		}
 		nValidTrials++;
 		nTotLatency += td.latency;
@@ -192,8 +208,8 @@
 		[rptData appendFormat:@"Average rate of response: %1.2f\n", nTotRate / nValidTrials];
 		[rptData appendFormat:@"Average latency to choose: %d\n", nTotLatency / nValidTrials];
 	}
-	[rptData appendFormat:@"[1] %@ break point: %d\n", label1, breakPt1];
-	[rptData appendFormat:@"[2] %@ break point: %d\n", label2, breakPt2];
+	[rptData appendFormat:@"[1] %@ break point: %d\n", label1, self.breakPt1];
+	[rptData appendFormat:@"[2] %@ break point: %d\n", label2, self.breakPt2];
 
 	NSBundle* bundle = [NSBundle mainBundle];
 	NSString* path = [[bundle bundlePath] stringByDeletingLastPathComponent];
@@ -205,7 +221,7 @@
 	[fileName appendString: path];
 	[fileName appendFormat: @"/%@.", subjectID];
 	[fileName appendString: [fmtFN stringFromDate: sessionStartTime]];
-	[fileName appendFormat: @".SA"];
+	[fileName appendFormat: @".TXT"];
 	
 	//NSLog(@"rptData=%@", rptData);
 	NSError *error;

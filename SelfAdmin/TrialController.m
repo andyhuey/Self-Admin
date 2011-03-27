@@ -159,11 +159,27 @@
 	saModel.sessionEndTime = sessionEndTime;
 	[sessionEndTime release];
 	//NSLog(@"mark 2 - %@", saModel.sessionEndTime);
+	
 	NSString *fileName = [saModel writeResultsToFile];
 	NSLog(@"filename=%@", fileName);
 	instructionFld.stringValue = 
 	[NSString stringWithFormat:@"%@\nData written to %@", instFldVal, fileName];
 	[instFldVal release];
+	
+	// show the final images
+	NSImage *image1 = [[NSImage alloc] initWithContentsOfFile: 
+					   [saModel getImageFilePathForTrial: OptionDrug: saModel.breakPt1]];
+	[drugImageView setImage: image1];
+	[drugImageView setHidden:NO];
+	[image1 release];
+	
+	NSImage *image2 = [[NSImage alloc] initWithContentsOfFile: 
+					   [saModel getImageFilePathForTrial: OptionMoney: saModel.breakPt2]];
+	[moneyImageView setImage: image2];
+	[moneyImageView setHidden:NO];
+	[image2 release];
+	
+	[trialNoFld setHidden:YES];
 }
 
 -(void) endCurrentTrial {
