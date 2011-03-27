@@ -9,6 +9,7 @@
 #import "SelfAdminModel.h"
 #import "Constants.h"
 #import "TrialData.h"
+#import "PrintView.h"
 
 @implementation SelfAdminModel
 
@@ -111,6 +112,17 @@
 	breakPt2 = newBreakPt2;
 }
 
+-(NSMutableString *) rptData {
+	return [[rptData retain] autorelease];
+}
+
+-(void) setRptData:(NSMutableString *) newRptData {
+	if (rptData != newRptData) {
+		[rptData release];
+		rptData = [newRptData copy];
+	}
+}
+
 // -- useful methods...
 -(void) initTrialList {
 	// assume it's already init'd, and that we already have # of trials set.
@@ -166,7 +178,8 @@
 }
 
 -(NSString *) writeResultsToFile {
-	NSMutableString* rptData = [[NSMutableString alloc] init];
+	//NSMutableString* 
+	//rptData = [[NSMutableString alloc] init];
 	[rptData appendFormat:@"Data Summary for subject ID %@\n", subjectID];
 	[rptData appendFormat:@"Session start: %@\n", sessionStartTime];
 	[rptData appendFormat:@"Session end:   %@\n\n", sessionEndTime];
@@ -229,7 +242,7 @@
 			  atomically:YES 
 				encoding:NSUnicodeStringEncoding 
 				   error:&error];
-	[rptData release];
+	
 	[fmtFN release];
 	NSString *rv = [NSString stringWithString: fileName];
 	[fileName release];
@@ -240,6 +253,7 @@
 -(id) init {
 	if (self = [super init]) {
 		trialList = [[NSMutableArray alloc] initWithCapacity: MaxNumOfTrials];
+		rptData = [[NSMutableString alloc] init];
 		//sessionStartTime = [[NSDate alloc] init];
 		//sessionEndTime = [[NSDate alloc] init];
 	}
@@ -256,6 +270,9 @@
 	
 	[self.sessionStartTime release];
 	[self.sessionEndTime release];
+	
+	[self.rptData release];
+	self.rptData = nil;
 	
 	// don't need to do this. array does it for you...
 	/*for (int i=0; i < numberOfTrials; i++) {

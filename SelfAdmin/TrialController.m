@@ -11,6 +11,7 @@
 #import "SelfAdminModel.h"
 #import "TrialData.h"
 #import "TrialWindowView.h"
+#import "PrintView.h"
 
 @implementation TrialController
 
@@ -180,6 +181,11 @@
 	[image2 release];
 	
 	[trialNoFld setHidden:YES];
+	
+	PrintView* prView = [[PrintView alloc] init];
+	[prView printResults: [saModel rptData]];
+	[prView release];
+		
 }
 
 -(void) endCurrentTrial {

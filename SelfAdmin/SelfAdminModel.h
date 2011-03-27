@@ -22,6 +22,7 @@
 	NSDate *sessionEndTime;
 	NSInteger breakPt1;
 	NSInteger breakPt2;
+	NSMutableString* rptData;
 }
 
 // getters and setters
@@ -54,6 +55,9 @@
 
 -(NSInteger) breakPt2;
 -(void) setBreakPt2:(NSInteger) breakPt2;
+
+-(NSMutableString *) rptData;
+-(void) setRptData:(NSMutableString *) rptData;
 
 // useful methods
 -(void) initTrialList;
