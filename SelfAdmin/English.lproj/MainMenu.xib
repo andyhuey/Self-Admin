@@ -2,19 +2,19 @@
 <archive type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="7.10">
 	<data>
 		<int key="IBDocument.SystemTarget">1060</int>
-		<string key="IBDocument.SystemVersion">10J567</string>
-		<string key="IBDocument.InterfaceBuilderVersion">823</string>
+		<string key="IBDocument.SystemVersion">10J869</string>
+		<string key="IBDocument.InterfaceBuilderVersion">851</string>
 		<string key="IBDocument.AppKitVersion">1038.35</string>
-		<string key="IBDocument.HIToolboxVersion">462.00</string>
+		<string key="IBDocument.HIToolboxVersion">461.00</string>
 		<object class="NSMutableDictionary" key="IBDocument.PluginVersions">
 			<string key="NS.key.0">com.apple.InterfaceBuilder.CocoaPlugin</string>
-			<string key="NS.object.0">823</string>
+			<string key="NS.object.0">851</string>
 		</object>
 		<object class="NSMutableArray" key="IBDocument.EditedObjectIDs">
 			<bool key="EncodedWithXMLCoder">YES</bool>
-			<integer value="371"/>
 			<integer value="29"/>
 			<integer value="609"/>
+			<integer value="570"/>
 		</object>
 		<object class="NSArray" key="IBDocument.PluginDependencies">
 			<bool key="EncodedWithXMLCoder">YES</bool>
@@ -1743,6 +1743,7 @@
 											<int key="NSvFlags">256</int>
 											<string key="NSFrameSize">{146, 328}</string>
 											<reference key="NSSuperview" ref="887116691"/>
+											<bool key="NSEnabled">YES</bool>
 											<object class="NSTableHeaderView" key="NSHeaderView" id="566661885">
 												<reference key="NSNextResponder" ref="268011597"/>
 												<int key="NSvFlags">256</int>
@@ -1763,7 +1764,7 @@
 													<double key="NSMinWidth">40</double>
 													<double key="NSMaxWidth">1000</double>
 													<object class="NSTableHeaderCell" key="NSHeaderCell">
-														<int key="NSCellFlags">612499008</int>
+														<int key="NSCellFlags">75628096</int>
 														<int key="NSCellFlags2">2048</int>
 														<string key="NSContents">Trial #</string>
 														<object class="NSFont" key="NSSupport" id="26">
@@ -1783,7 +1784,7 @@
 														</object>
 													</object>
 													<object class="NSTextFieldCell" key="NSDataCell" id="65135013">
-														<int key="NSCellFlags">874643008</int>
+														<int key="NSCellFlags">337772096</int>
 														<int key="NSCellFlags2">2048</int>
 														<string key="NSContents">Text Cell</string>
 														<reference key="NSSupport" ref="157189449"/>
@@ -1805,7 +1806,7 @@
 													<double key="NSMinWidth">40</double>
 													<double key="NSMaxWidth">1000</double>
 													<object class="NSTableHeaderCell" key="NSHeaderCell">
-														<int key="NSCellFlags">612499008</int>
+														<int key="NSCellFlags">75628096</int>
 														<int key="NSCellFlags2">2048</int>
 														<string key="NSContents">Ratio Value</string>
 														<reference key="NSSupport" ref="26"/>
@@ -1813,35 +1814,33 @@
 														<reference key="NSTextColor" ref="467466902"/>
 													</object>
 													<object class="NSTextFieldCell" key="NSDataCell" id="97828705">
-														<int key="NSCellFlags">874643008</int>
+														<int key="NSCellFlags">337772096</int>
 														<int key="NSCellFlags2">-2147481600</int>
 														<string key="NSContents">Text Cell</string>
 														<reference key="NSSupport" ref="157189449"/>
-														<object class="NSNumberFormatter" key="NSFormatter" id="272361197">
+														<object class="NSNumberFormatter" key="NSFormatter" id="691859395">
 															<object class="NSMutableDictionary" key="NS.attributes">
 																<bool key="EncodedWithXMLCoder">YES</bool>
 																<object class="NSArray" key="dict.sortedKeys">
 																	<bool key="EncodedWithXMLCoder">YES</bool>
 																	<string>allowsFloats</string>
 																	<string>formatterBehavior</string>
-																	<string>lenient</string>
+																	<string>locale</string>
 																	<string>maximum</string>
 																	<string>minimum</string>
 																	<string>negativeInfinitySymbol</string>
 																	<string>nilSymbol</string>
-																	<string>numberStyle</string>
 																	<string>positiveInfinitySymbol</string>
 																</object>
 																<object class="NSMutableArray" key="dict.values">
 																	<bool key="EncodedWithXMLCoder">YES</bool>
 																	<boolean value="YES"/>
 																	<integer value="1040"/>
-																	<boolean value="NO"/>
+																	<reference ref="453252943"/>
 																	<real value="99999"/>
 																	<real value="0.0"/>
 																	<string>-∞</string>
 																	<string/>
-																	<integer value="0"/>
 																	<string>+∞</string>
 																</object>
 															</object>
@@ -1868,7 +1867,7 @@
 															<string key="NS.decimal">.</string>
 															<string key="NS.thousand">,</string>
 															<bool key="NS.hasthousands">NO</bool>
-															<bool key="NS.localized">YES</bool>
+															<bool key="NS.localized">NO</bool>
 															<bool key="NS.allowsfloats">YES</bool>
 														</object>
 														<reference key="NSControlView" ref="1010853474"/>
@@ -4511,7 +4510,7 @@
 						<reference key="object" ref="97828705"/>
 						<object class="NSMutableArray" key="children">
 							<bool key="EncodedWithXMLCoder">YES</bool>
-							<reference ref="272361197"/>
+							<reference ref="691859395"/>
 						</object>
 						<reference key="parent" ref="341233135"/>
 					</object>
@@ -4549,11 +4548,6 @@
 							<reference ref="412375711"/>
 						</object>
 						<reference key="parent" ref="178768195"/>
-					</object>
-					<object class="IBObjectRecord">
-						<int key="objectID">614</int>
-						<reference key="object" ref="272361197"/>
-						<reference key="parent" ref="97828705"/>
 					</object>
 					<object class="IBObjectRecord">
 						<int key="objectID">615</int>
@@ -4681,6 +4675,11 @@
 						<int key="objectID">649</int>
 						<reference key="object" ref="709657903"/>
 						<reference key="parent" ref="412375711"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">651</int>
+						<reference key="object" ref="691859395"/>
+						<reference key="parent" ref="97828705"/>
 					</object>
 				</object>
 			</object>
@@ -4960,6 +4959,10 @@
 					<string>57.editorWindowContentRectSynchronizationRect</string>
 					<string>570.IBPluginDependency</string>
 					<string>570.IBViewBoundsToFrameTransform</string>
+					<string>570.IBViewIntegration.shadowBlurRadius</string>
+					<string>570.IBViewIntegration.shadowColor</string>
+					<string>570.IBViewIntegration.shadowOffsetHeight</string>
+					<string>570.IBViewIntegration.shadowOffsetWidth</string>
 					<string>571.IBPluginDependency</string>
 					<string>572.IBPluginDependency</string>
 					<string>573.IBPluginDependency</string>
@@ -4981,9 +4984,6 @@
 					<string>608.windowTemplate.minSize</string>
 					<string>609.CustomClassName</string>
 					<string>609.IBPluginDependency</string>
-					<string>614.IBNumberFormatterBehaviorMetadataKey</string>
-					<string>614.IBNumberFormatterLocalizesFormatMetadataKey</string>
-					<string>614.IBPluginDependency</string>
 					<string>615.IBNumberFormatterBehaviorMetadataKey</string>
 					<string>615.IBNumberFormatterLocalizesFormatMetadataKey</string>
 					<string>615.IBPluginDependency</string>
@@ -5015,6 +5015,9 @@
 					<string>648.IBPluginDependency</string>
 					<string>648.IBViewBoundsToFrameTransform</string>
 					<string>649.IBPluginDependency</string>
+					<string>651.IBNumberFormatterBehaviorMetadataKey</string>
+					<string>651.IBNumberFormatterLocalizesFormatMetadataKey</string>
+					<string>651.IBPluginDependency</string>
 					<string>72.IBPluginDependency</string>
 					<string>72.ImportedFromIB2</string>
 					<string>73.IBPluginDependency</string>
@@ -5348,6 +5351,10 @@
 					<object class="NSAffineTransform">
 						<bytes key="NSTransformStruct">P4AAAL+AAABDnwAAw9sAAA</bytes>
 					</object>
+					<real value="0.0"/>
+					<reference ref="187535511"/>
+					<real value="0.0"/>
+					<real value="0.0"/>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
@@ -5368,9 +5375,6 @@
 					<string>{1000, 700}</string>
 					<string>{1000, 700}</string>
 					<string>TrialWindowView</string>
-					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
-					<integer value="1041"/>
-					<boolean value="YES"/>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<integer value="1041"/>
 					<boolean value="YES"/>
@@ -5419,6 +5423,9 @@
 						<bytes key="NSTransformStruct">P4AAAL+AAABDVQAAwyoAAA</bytes>
 					</object>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
+					<integer value="1041"/>
+					<boolean value="YES"/>
+					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
 					<integer value="1"/>
 					<string>com.apple.InterfaceBuilder.CocoaPlugin</string>
@@ -5463,7 +5470,7 @@
 				</object>
 			</object>
 			<nil key="sourceID"/>
-			<int key="maxID">650</int>
+			<int key="maxID">651</int>
 		</object>
 		<object class="IBClassDescriber" key="IBDocument.Classes">
 			<object class="NSMutableArray" key="referencedPartialClassDescriptions">

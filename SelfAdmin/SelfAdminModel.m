@@ -181,10 +181,21 @@
 	//NSMutableString* 
 	//rptData = [[NSMutableString alloc] init];
 	[rptData appendFormat:@"Data Summary for subject ID %@\n", subjectID];
-	[rptData appendFormat:@"Session start: %@\n", sessionStartTime];
-	[rptData appendFormat:@"Session end:   %@\n\n", sessionEndTime];
 	
-	[rptData appendString:@"Trial #   Choice    PR Value   Rate      Latency\n"];
+	// ajh 2011-04-26: fancier date handling...
+	NSDateFormatter *fmtDT = [[NSDateFormatter alloc] init];
+	[fmtDT setFormatterBehavior:NSDateFormatterBehavior10_4];
+	[fmtDT setDateFormat:@"MM/dd/yyyy hh:mm:ss a"];	
+	
+	[rptData appendString:@"Session start: "];
+	[rptData appendString: [fmtDT stringFromDate: sessionStartTime]];
+	[rptData appendString:@"\nSession end:   "];
+	[rptData appendString: [fmtDT stringFromDate: sessionEndTime]];
+	
+	//[rptData appendFormat:@"Session start: %@\n", sessionStartTime];
+	//[rptData appendFormat:@"Session end:   %@\n\n", sessionEndTime];
+	
+	[rptData appendString:@"\n\nTrial #   Choice    PR Value   Rate      Latency\n"];
 	[rptData appendString:@"-------   ------    --------   ----      -------\n"];
 	
 	NSNumberFormatter *fmtRate = [[NSNumberFormatter alloc] init];
@@ -229,6 +240,7 @@
 	
 	NSMutableString *fileName = [[NSMutableString alloc] init];
 	NSDateFormatter *fmtFN = [[NSDateFormatter alloc] init];
+	[fmtFN setFormatterBehavior:NSDateFormatterBehavior10_4];	// 2011-04-26
 	[fmtFN setDateFormat:@"MMddyyyy"];
 	
 	[fileName appendString: path];

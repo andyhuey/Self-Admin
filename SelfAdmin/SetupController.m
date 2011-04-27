@@ -14,6 +14,12 @@
 
 @implementation SetupController
 
+-(BOOL) isThisLeopard {
+	SInt32 version = 0;
+	Gestalt( gestaltSystemVersion, &version );
+	return ( version >= 0x1050 );
+}
+
 - (IBAction) sessionLengthValueChanged:(id)sender {
 	int myValue = [sender intValue];
 	//NSLog(@"myValue = %d ", myValue);
@@ -80,7 +86,7 @@
 -(void)prTableSingleClick:(id)sender {
 	// edit value on single-click
 	int rowIndex = [sender selectedRow];
-	//NSLog(@"Editing row %d", rowIndex);
+	NSLog(@"Editing row %d", rowIndex);
 	if (rowIndex >= 0) {
 		[sender editColumn:1 row:rowIndex withEvent:nil select:YES];
 	}
@@ -117,7 +123,8 @@
 	[prTableView reloadData];
 	// set up click handling
 	[prTableView setTarget:self];
-	[prTableView setAction:@selector(prTableSingleClick:)];
+	[prTableView setAction:@selector(prTableSingleClick:)];	
+	//[setupWindow makeFirstResponder:prTableView];	// 2011-04-20
 	
 	// enable PR list and OK button
 	[self toggleProgRatioList:YES];
@@ -187,22 +194,27 @@ objectValueForTableColumn:(NSTableColumn *)aTableColumn
 		NSInteger newPrv = [aData intValue];
 		if (oldPrv != newPrv) {
 			// update the data source.
-			td.prValue = newPrv;	// * not sure if this really works...
-			//NSLog(@"SET td.prValue= %d", newPrv);
+			td.prValue = newPrv;
+			NSLog(@"SET td.prValue= %d", newPrv);
 			//[aPrValues replaceObjectAtIndex:rowIndex withObject:aData];
 			// select and edit the next row
-			if (rowIndex < [saModel.trialList count] - 1) {
-				[aTableView editColumn:1 row:rowIndex+1 withEvent:nil select:YES];
+			if ([self isThisLeopard]) {
+				if (rowIndex < [saModel.trialList count] - 1) {
+					[aTableView editColumn:1 row:rowIndex+1 withEvent:nil select:YES];
+				}
 			}
 		}
 	}
 }	
 
 -(void) awakeFromNib {
-	NSLog(@"wakey wakey!");
+	NSLog(@"setupControler awakeFromNib");
 	// not sure if I'm doing this right...
 	saModel = [[SelfAdminModel alloc] init];
 	
+	// diable PR list and OK button
+	[self toggleProgRatioList:NO];
+
 	// set default values for setup fields.
 	[subjectIDField setStringValue: DefaultSubjectID];
 	[sessionLengthField setIntValue: DefaultSessionLength];

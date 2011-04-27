@@ -369,7 +369,7 @@
 							<real>186</real>
 						</array>
 						<key>RubberWindowFrame</key>
-						<string>251 117 805 625 0 0 1280 778 </string>
+						<string>251 141 805 625 0 0 1280 778 </string>
 					</dict>
 					<key>Module</key>
 					<string>PBXSmartGroupTreeModule</string>
@@ -385,7 +385,7 @@
 								<key>PBXProjectModuleGUID</key>
 								<string>1CE0B20306471E060097A5F4</string>
 								<key>PBXProjectModuleLabel</key>
-								<string>InfoPlist.strings</string>
+								<string>SetupController.m</string>
 								<key>PBXSplitModuleInNavigatorKey</key>
 								<dict>
 									<key>Split0</key>
@@ -393,31 +393,30 @@
 										<key>PBXProjectModuleGUID</key>
 										<string>1CE0B20406471E060097A5F4</string>
 										<key>PBXProjectModuleLabel</key>
-										<string>InfoPlist.strings</string>
+										<string>SetupController.m</string>
 										<key>_historyCapacity</key>
 										<integer>0</integer>
 										<key>bookmark</key>
-										<string>49A0DB62134563EC002566FB</string>
+										<string>495D64591367982D007FD765</string>
 										<key>history</key>
 										<array>
 											<string>49C239CA132C27D600F883E4</string>
 											<string>49C239CC132C27D600F883E4</string>
 											<string>4939C6D6132D20420047E6E6</string>
-											<string>49B9DAF01331B70700A4035A</string>
-											<string>49B9DAF11331B70700A4035A</string>
 											<string>499E1FD81332296100E21C5D</string>
 											<string>499E1FD91332296100E21C5D</string>
 											<string>499E1FDA1332296100E21C5D</string>
 											<string>499E1FDB1332296100E21C5D</string>
-											<string>49DF6343133F79CC0048FDA9</string>
 											<string>49DF6344133F79CC0048FDA9</string>
 											<string>492D25F4133F96F7008878ED</string>
-											<string>492D261F133F9CB8008878ED</string>
 											<string>492D2620133F9CB8008878ED</string>
 											<string>492D264D133F9F4E008878ED</string>
 											<string>49258206133FEF890015D47C</string>
 											<string>49A0DB5113456322002566FB</string>
-											<string>49D84151132BDF3200FF4FCB</string>
+											<string>49B30EA4135FB66C00C6FECD</string>
+											<string>496D0E64136794CA00B2162B</string>
+											<string>495D64581367982D007FD765</string>
+											<string>496D0E63136794CA00B2162B</string>
 										</array>
 									</dict>
 									<key>SplitCount</key>
@@ -429,14 +428,14 @@
 							<key>GeometryConfiguration</key>
 							<dict>
 								<key>Frame</key>
-								<string>{{0, 0}, {597, 140}}</string>
+								<string>{{0, 0}, {597, 59}}</string>
 								<key>RubberWindowFrame</key>
-								<string>251 117 805 625 0 0 1280 778 </string>
+								<string>251 141 805 625 0 0 1280 778 </string>
 							</dict>
 							<key>Module</key>
 							<string>PBXNavigatorGroup</string>
 							<key>Proportion</key>
-							<string>140pt</string>
+							<string>59pt</string>
 						</dict>
 						<dict>
 							<key>BecomeActive</key>
@@ -451,14 +450,14 @@
 							<key>GeometryConfiguration</key>
 							<dict>
 								<key>Frame</key>
-								<string>{{0, 145}, {597, 439}}</string>
+								<string>{{0, 64}, {597, 520}}</string>
 								<key>RubberWindowFrame</key>
-								<string>251 117 805 625 0 0 1280 778 </string>
+								<string>251 141 805 625 0 0 1280 778 </string>
 							</dict>
 							<key>Module</key>
 							<string>XCDetailModule</string>
 							<key>Proportion</key>
-							<string>439pt</string>
+							<string>520pt</string>
 						</dict>
 					</array>
 					<key>Proportion</key>
@@ -477,9 +476,9 @@
 			</array>
 			<key>TableOfContents</key>
 			<array>
-				<string>49A0DB5313456322002566FB</string>
+				<string>495D645A1367982D007FD765</string>
 				<string>1CE0B1FE06471DED0097A5F4</string>
-				<string>49A0DB5413456322002566FB</string>
+				<string>495D645B1367982D007FD765</string>
 				<string>1CE0B20306471E060097A5F4</string>
 				<string>1CE0B20506471E060097A5F4</string>
 			</array>
@@ -600,7 +599,7 @@
 	<key>StatusbarIsVisible</key>
 	<true/>
 	<key>TimeStamp</key>
-	<real>323314668.01735699</real>
+	<real>325556269.23250097</real>
 	<key>ToolbarConfigUserDefaultsMinorVersion</key>
 	<string>2</string>
 	<key>ToolbarDisplayMode</key>
@@ -617,12 +616,11 @@
 	<integer>5</integer>
 	<key>WindowOrderList</key>
 	<array>
-		<string>1CD10A99069EF8BA00B06720</string>
 		<string>49C767F51322C3290032C233</string>
 		<string>/Users/andrew/src/Vonk/SelfAdmin/SelfAdmin.xcodeproj</string>
 	</array>
 	<key>WindowString</key>
-	<string>251 117 805 625 0 0 1280 778 </string>
+	<string>251 141 805 625 0 0 1280 778 </string>
 	<key>WindowToolsV3</key>
 	<array>
 		<dict>
@@ -660,8 +658,6 @@
 							<string>218pt</string>
 						</dict>
 						<dict>
-							<key>BecomeActive</key>
-							<true/>
 							<key>ContentConfiguration</key>
 							<dict>
 								<key>PBXProjectModuleGUID</key>
@@ -701,7 +697,7 @@
 			<key>TableOfContents</key>
 			<array>
 				<string>49C767F51322C3290032C233</string>
-				<string>49A0DB5513456322002566FB</string>
+				<string>495D645C1367982D007FD765</string>
 				<string>1CD0528F0623707200166675</string>
 				<string>XCMainBuildResultsModuleGUID</string>
 			</array>
@@ -823,13 +819,13 @@
 			<key>TableOfContents</key>
 			<array>
 				<string>1CD10A99069EF8BA00B06720</string>
-				<string>49A0DB5613456322002566FB</string>
+				<string>496D0E6E136794CA00B2162B</string>
 				<string>1C162984064C10D400B95A72</string>
-				<string>49A0DB5713456322002566FB</string>
-				<string>49A0DB5813456322002566FB</string>
-				<string>49A0DB5913456322002566FB</string>
-				<string>49A0DB5A13456322002566FB</string>
-				<string>49A0DB5B13456322002566FB</string>
+				<string>496D0E6F136794CA00B2162B</string>
+				<string>496D0E70136794CA00B2162B</string>
+				<string>496D0E71136794CA00B2162B</string>
+				<string>496D0E72136794CA00B2162B</string>
+				<string>496D0E73136794CA00B2162B</string>
 			</array>
 			<key>ToolbarConfiguration</key>
 			<string>xcode.toolbar.config.debugV3</string>
@@ -993,7 +989,7 @@
 			<key>TableOfContents</key>
 			<array>
 				<string>1C78EAAD065D492600B07095</string>
-				<string>4922C5D5134159DA002D09C5</string>
+				<string>496D0E74136794CA00B2162B</string>
 				<string>1C78EAAC065D492600B07095</string>
 			</array>
 			<key>ToolbarConfiguration</key>
