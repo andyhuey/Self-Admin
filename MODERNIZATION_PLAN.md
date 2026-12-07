@@ -1,0 +1,73 @@
+# Plan: Modernize SelfAdmin for current Macs
+
+Status: proposed, not started (written 2026-12-07).
+
+## Context
+
+SelfAdmin is a 2011 Objective-C/Cocoa app (~1,400 lines) built for PPC + Mac OS X 10.4. It cannot be built with current Xcode as configured (PPC/i386 archs, 10.6 SDK, GCC 4.0), uses manual retain/release, and a code review found data-integrity bugs (see "Review findings" below). Goal: a new version that builds in current Xcode and runs on current macOS, fixes those bugs and has unit tests, then a gradual move to Swift.
+
+Decisions:
+- **Leave the old version untouched in `SelfAdmin/`.** The new version lives in a new folder, **`SelfAdmin2/`**.
+- Drop old Macs for the new version; require a recent macOS (deployment target macOS 13).
+- Staged language path: modernize in Objective-C first, write tests in Swift, then port class by class.
+- The results file format may be improved.
+
+Verified: Xcode 27 reads the existing project (`xcodebuild -list` works) and compiles the 2011 `MainMenu.xib` cleanly, so the UI can be reused.
+
+## Phase 1: Create SelfAdmin2 and get it building (no behaviour change)
+- Create a fresh macOS App project (Objective-C, xib-based, no SwiftUI) in `SelfAdmin2/` with current Xcode, rather than upgrading the 2011 project file. Copy in the `.h`/`.m` sources, `Constants`, and `English.lproj/MainMenu.xib` from `SelfAdmin/`.
+- Settings: standard archs (arm64 + x86_64), macOS SDK, deployment target 13.0, ARC on.
+- `.gitignore`: add `SelfAdmin2/build/`, `xcuserdata/`, `DerivedData/`.
+- Fix ARC conversion issues. ARC removes the `dealloc` over-release bugs in `SelfAdminModel.m` and the leaks in `PrintView.m`/`SelfAdminModel.m`.
+- Replace hand-written accessors with `@property` (`SelfAdminModel`, `TrialData`, `TrialController`, `SelfAdminAppDelegate`).
+- Replace deprecated APIs: `NSRunAlertPanel` → `NSAlert` (`SetupController`); drop `isThisLeopard`/`Gestalt`; `NSCenterTextAlignment` → `NSTextAlignmentCenter`; `NSFitPagination` → `NSPrintingPaginationModeFit`; fix `%d`/`NSInteger` format warnings.
+- Rename `getImageFilePathForTrial::` → `imagePathForOption:index:`; options 1/2 → an `NS_ENUM`.
+- Goal: zero warnings, app launches and runs one session the same way the old one did.
+
+## Phase 2: Architecture: extract a UI-free session engine
+- New `SessionEngine` class owning the trial progression now spread across `TrialController` (`startSession`, `endTrialChoice:`, `handleMouseClick`, `endCurrentTrial`, `sessionTimerMethod`, `endOfSession`). Explicit states: `notStarted → choosing → responding → finished`; every input (choose, click, tick) is ignored once `finished`. Injectable clock so tests don't need real time. Reports state changes via a delegate.
+- `TrialController` becomes a thin view controller: forwards button/click/timer events to the engine and shows its state.
+- Move report generation out of `SelfAdminModel writeResultsToFile` into a `ReportWriter` that returns the text; file I/O kept separate.
+- Keep `SetupController`, the xib and the two-window flow.
+
+## Phase 3: Unit tests (XCTest, in Swift)
+- Add a `SelfAdmin2Tests` target with a bridging header to the ObjC classes.
+- Cover: progressive-ratio list validation; per-option PR indexing (each option climbs the same list independently); click counting and trial completion; timeout while choosing and while clicking ends the session and ignores later input; break-point calculation; report contents; file naming and collision handling.
+- Run: `xcodebuild test -project SelfAdmin2/SelfAdmin2.xcodeproj -scheme SelfAdmin2 -destination 'platform=macOS'` (prefix with `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer` unless `xcode-select` points at Xcode).
+
+## Phase 4: Fix the review findings (test-first, on top of the engine)
+1. Session stops at timeout: engine `finished` state; UI hides the buttons and stops counting.
+2. and 3. Results files: save to a chosen, remembered folder (default `~/Documents/SelfAdmin Results/`); never overwrite (add the time to the name, e.g. `ID_2026-12-07_1430`); check write errors and show an alert on failure; make the subject ID safe for file names.
+4. Printing: `monospacedSystemFontOfSize:` instead of Menlo; use `NSPrintInfo.sharedPrintInfo` and drop the `NSDocument` subclass.
+5. Quit mid-session: confirm in `applicationShouldTerminate:`; write partial results on quit.
+6. Final images: confirm the intended index (choices earned vs. click count), then fix.
+7. and 8. Latency precision and typos (`Constants.m` "left of the right option", `SetupController.m` "mising").
+- Format improvements: UTF-8; latency in milliseconds or decimal seconds; option labels instead of 1/2; also write a CSV of per-trial rows alongside the text report.
+- Images: bundle them in the app as resources, with an optional override folder.
+
+## Phase 5: Gradual Swift port (later, optional)
+- Port leaf classes first (`TrialData`, `ReportWriter`, `SessionEngine`), then the controllers, keeping the xib. The Phase 3 tests stay unchanged and must pass after each class.
+
+## Open questions
+- Where are the `drug0–10.png` / `money0–10.png` images? They aren't in the repo.
+- What should the final images show (review finding 6)?
+- Distribution: only this Mac, or other lab Macs (then signing and notarization)?
+- Update `CLAUDE.md` once `SelfAdmin2/` exists to describe both folders.
+
+## Review findings (2026-12-07, against the 2011 code)
+1. Session doesn't stop at timeout; can continue and write/print a duplicated report.
+2. Same subject ID on the same day silently overwrites the results file (default ID `XXX`).
+3. Write errors ignored; "Data written to…" shown even on failure; file saved next to the app.
+4. Printing throws on 10.4/10.5 (Menlo font missing).
+5. Quitting mid-session loses all data.
+6. Final images indexed by click count rather than choices, so they nearly always show image 10.
+7. Latency rounded to whole seconds; average uses integer division.
+8. Subject-facing typo "left of the right option"; "mising".
+9. Latent over-release in `SelfAdminModel dealloc`; `setRptData:` makes the buffer immutable.
+10. Minor leaks (`PrintView` global, `fmtDT`, `saModel`).
+11. `%d` used with `NSInteger`.
+12. Clicks on the instruction text may not be counted (untested).
+
+## Verification
+- Each phase: clean `xcodebuild build` with zero warnings; `xcodebuild test` passing from Phase 3 on.
+- Manual run of a short session (1-minute length, 3 trials, small PR values) covering normal completion, timeout while choosing, timeout while clicking, quit mid-session, two sessions with the same ID on the same day, and an unwritable output folder; check the report, CSV and printout.
