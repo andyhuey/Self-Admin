@@ -803,8 +803,37 @@
                             </menu>
                         </popUpButtonCell>
                     </popUpButton>
+                    <textField verticalHuggingPriority="750" id="Rfd-Lb-001">
+                        <rect key="frame" x="17" y="229" width="110" height="17"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Results folder:" id="Rfd-Lc-001">
+                            <font key="font" metaFont="system"/>
+                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                        </textFieldCell>
+                    </textField>
+                    <textField verticalHuggingPriority="750" id="Rfd-Tf-001">
+                        <rect key="frame" x="17" y="207" width="270" height="17"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                        <textFieldCell key="cell" lineBreakMode="truncatingMiddle" selectable="YES" sendsActionOnEndEditing="YES" title="~/Documents/SelfAdmin Results" id="Rfd-Tc-001">
+                            <font key="font" metaFont="smallSystem"/>
+                            <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
+                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                        </textFieldCell>
+                    </textField>
+                    <button imageHugsTitle="YES" verticalHuggingPriority="750" id="Rfd-Bt-001">
+                        <rect key="frame" x="14" y="171" width="110" height="32"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                        <buttonCell key="cell" type="push" title="Choose…" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="Rfd-Bc-001">
+                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" metaFont="system"/>
+                        </buttonCell>
+                        <connections>
+                            <action selector="chooseResultsFolder:" target="579" id="Rfd-Ac-001"/>
+                        </connections>
+                    </button>
                     <button imageHugsTitle="YES" verticalHuggingPriority="750" id="561">
-                        <rect key="frame" x="183" y="211" width="96" height="32"/>
+                        <rect key="frame" x="183" y="120" width="96" height="32"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <buttonCell key="cell" type="push" title="Next &gt;&gt;" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="562">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -815,7 +844,7 @@
                         </connections>
                     </button>
                     <button imageHugsTitle="YES" verticalHuggingPriority="750" id="563">
-                        <rect key="frame" x="14" y="211" width="96" height="32"/>
+                        <rect key="frame" x="14" y="120" width="96" height="32"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <buttonCell key="cell" type="push" title="Cancel" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="564">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -912,6 +941,7 @@ DQ
         <customObject id="494" customClass="SelfAdminAppDelegate">
             <connections>
                 <outlet property="setupCtrl" destination="579" id="597"/>
+                <outlet property="trialCtrl" destination="629" id="Rfd-Oc-003"/>
                 <outlet property="window" destination="371" id="532"/>
             </connections>
         </customObject>
@@ -926,6 +956,7 @@ DQ
                 <outlet property="numberOfTrialsField" destination="555" id="584"/>
                 <outlet property="numberOfTrialsStepper" destination="551" id="591"/>
                 <outlet property="clickCounterPopup" destination="Ckc-Pp-001" id="Ckc-Oc-001"/>
+                <outlet property="resultsFolderField" destination="Rfd-Tf-001" id="Rfd-Oc-001"/>
                 <outlet property="okButton" destination="565" id="596"/>
                 <outlet property="prTableView" destination="573" id="601"/>
                 <outlet property="prValCol" destination="576" id="613"/>
@@ -938,7 +969,7 @@ DQ
             </connections>
         </customObject>
         <window title="Trial" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="608">
-            <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES"/>
+            <windowStyleMask key="styleMask" titled="YES" closable="YES" resizable="YES"/>
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
             <rect key="contentRect" x="124" y="78" width="1000" height="700"/>
             <rect key="screenRect" x="0.0" y="0.0" width="1280" height="778"/>

@@ -46,7 +46,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, readonly) SASessionState state;
 @property (nonatomic, readonly, getter=isRunning) BOOL running;	// Choosing or Responding
-@property (nonatomic, readonly) BOOL didTimeOut;
+@property (nonatomic, readonly) BOOL didTimeOut;				// endReason == TimedOut
+@property (nonatomic, readonly) SASessionEndReason endReason;
 
 // The trial in progress, counting from 0. Equals numberOfTrials once all are done.
 @property (nonatomic, readonly) NSInteger currentTrialIndex;
@@ -68,6 +69,7 @@ NS_ASSUME_NONNULL_BEGIN
 -(void) choose: (SAOption)option;		// Choosing -> Responding
 -(void) click;							// Responding -> Choosing, or Finished after the last trial
 -(void) tick;							// any running state -> Finished once the deadline has passed
+-(void) stop;							// any running state -> Finished now (the operator quit)
 
 @end
 

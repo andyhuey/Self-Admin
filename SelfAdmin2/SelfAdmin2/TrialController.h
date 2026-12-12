@@ -16,6 +16,11 @@
 -(void) showTrialWindow;
 -(void) handleMouseClick;
 
+// A session is under way (started and not finished).
+@property (nonatomic, readonly, getter=isSessionRunning) BOOL sessionRunning;
+// Ends a running session early and saves the results so far (used when quitting).
+-(void) stopSession;
+
 -(IBAction) beginButtonPressed:(id)sender;
 -(IBAction) drugButtonPressed:(id)sender;
 -(IBAction) moneyButtonPressed:(id)sender;

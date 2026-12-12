@@ -1,6 +1,6 @@
 # Plan: Modernize SelfAdmin for current Macs
 
-Status (2026-12-12; plan written 2026-12-07): Phases 1, 2 and 3 done. Some Phase 4 fixes were pulled forward and are done (see Phase 4). Next: the rest of Phase 4, test-first.
+Status (2026-12-12; plan written 2026-12-07): Phases 1–4 done. Next: Phase 5 (optional Swift port), or the manual test run under Verification.
 
 ## Context
 
@@ -56,12 +56,14 @@ Done (2026-12-12; covered by the Phase 3 tests):
 - **#9, #10, #11.** Gone with ARC and the Phase 1 clean-up.
 - Images: the repo's `images/` are bundled in the app, and an `images/` folder next to the app overrides them (done in Phase 1).
 
-To do:
-- **#5.** Quit mid-session: confirm in `applicationShouldTerminate:`; write partial results on quit.
-- **#7.** Latency precision: milliseconds or decimal seconds, and no integer division in the average.
-- **#13.** Keyboard exits during a session: block ⌘W (or make the trial window non-closable) while a session runs, and cover ⌘Q with #5. Also quit the app when the setup window is closed (`applicationShouldTerminateAfterLastWindowClosed:` or the close button doing what Cancel does).
-- Results folder: let the operator choose it, remembered between launches (default stays `~/Documents/SelfAdmin Results/`).
-- Format improvements: UTF-8; option labels instead of 1/2; also write a CSV of per-trial rows alongside the text report.
+Done later on 2026-12-12 (test-first; 60 tests):
+- **#5.** Quit mid-session: `applicationShouldTerminate:` asks (Continue Session / End Session and Quit); ending stops the engine (`SessionEngine stop`, end reason `Stopped`), saves partial results and quits.
+- **#7.** Latency kept unrounded (`TrialData.latency` is an `NSTimeInterval`); report and CSV show two decimals; the average is a true mean.
+- **#13.** The trial window refuses to close while a session runs (`windowShouldClose:`) and can't be minimized; the app quits when its last window closes (so closing the setup window quits).
+- Results folder: chosen on the setup screen (Choose…), remembered (user defaults `ResultsFolder`), checked at OK; a chosen folder is never created.
+- Format: report and CSV in UTF-8; the report's Choice column shows labels, and a new `Ended by:` line says how the session ended; a per-trial CSV is written next to the report with the same name and number.
+
+Phase 4 is complete.
 
 ## Phase 5: Gradual Swift port (later, optional)
 - Port leaf classes first (`TrialData`, `ReportWriter`, `SessionEngine`), then the controllers, keeping the xib. The Phase 3 tests stay unchanged and must pass after each class.
@@ -76,9 +78,9 @@ To do:
 2. Same subject ID on the same day silently overwrites the results file (default ID `XXX`). Fixed in SelfAdmin2.
 3. Write errors ignored; "Data written to…" shown even on failure; file saved next to the app. Fixed in SelfAdmin2.
 4. Printing throws on 10.4/10.5 (Menlo font missing). Moot in SelfAdmin2: printing removed.
-5. Quitting mid-session loses all data.
+5. Quitting mid-session loses all data. Fixed in SelfAdmin2.
 6. Final images indexed by click count rather than choices, so they nearly always show image 10. Fixed in SelfAdmin2.
-7. Latency rounded to whole seconds; average uses integer division.
+7. Latency rounded to whole seconds; average uses integer division. Fixed in SelfAdmin2.
 8. Subject-facing typo "left of the right option"; "mising". Fixed in SelfAdmin2.
 9. Latent over-release in `SelfAdminModel dealloc`; `setRptData:` makes the buffer immutable. Gone in SelfAdmin2 (ARC).
 10. Minor leaks (`PrintView` global, `fmtDT`, `saModel`). Gone in SelfAdmin2 (ARC; `PrintView` removed).
@@ -87,8 +89,8 @@ To do:
 
 Added 2026-12-12 (found reviewing SelfAdmin2):
 
-13. The subject can leave a running session from the keyboard: ⌘W closes the trial window with no way back while the timer keeps running; ⌘Q quits and loses the data (see 5). Closing the setup window with its close button leaves the app running with no windows.
+13. The subject can leave a running session from the keyboard: ⌘W closes the trial window with no way back while the timer keeps running; ⌘Q quits and loses the data (see 5). Closing the setup window with its close button leaves the app running with no windows. Fixed in SelfAdmin2.
 
 ## Verification
 - Each phase: clean `xcodebuild build` with zero warnings; `xcodebuild test` passing from Phase 3 on.
-- Manual run of a short session (1-minute length, 3 trials, small PR values) covering normal completion, timeout while choosing, timeout while clicking, quit mid-session, ⌘W during a session, two sessions with the same ID in the same minute, an awkward subject ID (e.g. `a/b:c`), and an unwritable output folder; check the report and CSV, and that the results file opens.
+- Manual run of a short session (1-minute length, 3 trials, small PR values) covering normal completion, timeout while choosing, timeout while clicking, quit mid-session, ⌘W during a session, two sessions with the same ID in the same minute, an awkward subject ID (e.g. `a/b:c`), and an unwritable output folder; check the report and CSV, that the results file opens, choosing a results folder (and one that's been removed), ⌘Q during a session (both buttons), and that the trial window can't be closed or minimized mid-session.

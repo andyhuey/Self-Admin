@@ -15,6 +15,7 @@
 -(IBAction) numberOfTrialsValueChanged:(id)sender;
 
 -(IBAction) cancelButtonPressed:(id)sender;
+-(IBAction) chooseResultsFolder:(id)sender;
 -(IBAction) nextButtonPressed:(id)sender;
 -(IBAction) okButtonPressed:(id)sender;
 

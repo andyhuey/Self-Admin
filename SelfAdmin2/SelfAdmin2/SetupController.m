@@ -11,6 +11,7 @@
 #import "TrialData.h"
 #import "Constants.h"
 #import "PRSchedule.h"
+#import "ResultsStore.h"
 
 static NSString * const LastClickCounterKey = @"LastClickCounter";
 
@@ -29,6 +30,8 @@ static NSString * const LastClickCounterKey = @"LastClickCounter";
 @property (nonatomic, weak) IBOutlet NSStepper *sessionLengthStepper;
 @property (nonatomic, weak) IBOutlet NSStepper *numberOfTrialsStepper;
 @property (nonatomic, weak) IBOutlet NSPopUpButton *clickCounterPopup;
+@property (nonatomic, weak) IBOutlet NSTextField *resultsFolderField;
+@property (nonatomic, copy) NSURL *resultsFolder;
 
 @property (nonatomic, weak) IBOutlet NSButton *cancelButton;
 @property (nonatomic, weak) IBOutlet NSButton *nextButton;
@@ -63,6 +66,34 @@ static NSString * const LastClickCounterKey = @"LastClickCounter";
 		counter = [saved integerValue];
 	}
 	[self.clickCounterPopup selectItemWithTag:counter];
+
+	// results folder: the one chosen last time, or ~/Documents/SelfAdmin Results
+	self.resultsFolder = [ResultsStore folderURLInDefaults:[NSUserDefaults standardUserDefaults]];
+}
+
+-(void) setResultsFolder:(NSURL *)folder {
+	_resultsFolder = [folder copy];
+	NSString *path = folder.path;
+	self.resultsFolderField.stringValue = [path stringByAbbreviatingWithTildeInPath] ?: @"";
+	self.resultsFolderField.toolTip = path;
+}
+
+-(IBAction) chooseResultsFolder:(id)sender {
+	NSOpenPanel *panel = [NSOpenPanel openPanel];
+	panel.canChooseDirectories = YES;
+	panel.canChooseFiles = NO;
+	panel.canCreateDirectories = YES;
+	panel.allowsMultipleSelection = NO;
+	panel.prompt = @"Choose";
+	panel.message = @"Choose the folder for results files.";
+	panel.directoryURL = self.resultsFolder;
+	[panel beginSheetModalForWindow:self.setupWindow completionHandler:^(NSModalResponse result) {
+		if (result == NSModalResponseOK && panel.URL != nil) {
+			self.resultsFolder = panel.URL;
+			// remembered right away, even if this session never starts
+			[ResultsStore saveFolderURL:panel.URL toDefaults:[NSUserDefaults standardUserDefaults]];
+		}
+	}];
 }
 
 - (IBAction) sessionLengthValueChanged:(id)sender {
@@ -180,6 +211,19 @@ static NSString * const LastClickCounterKey = @"LastClickCounter";
 			return;
 		}
 	}
+
+	// the results folder must be there before the subject starts
+	NSError *folderError = nil;
+	if (![ResultsStore prepareFolder:self.resultsFolder error:&folderError]) {
+		NSAlert *alert = [[NSAlert alloc] init];
+		alert.alertStyle = NSAlertStyleWarning;
+		alert.messageText = @"The results folder isn't available.";
+		alert.informativeText = folderError.localizedDescription ?: @"";
+		[alert addButtonWithTitle:@"OK"];
+		[alert runModal];
+		return;
+	}
+	self.saModel.resultsFolder = self.resultsFolder;
 
 	// start with this list next time
 	[PRSchedule saveLastUsedValues:self.saModel.prValues];

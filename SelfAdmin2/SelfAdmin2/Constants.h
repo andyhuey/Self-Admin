@@ -16,6 +16,14 @@ typedef NS_ENUM(NSInteger, SAOption) {
 	SAOptionMoney = 2,
 };
 
+// Why a session ended.
+typedef NS_ENUM(NSInteger, SASessionEndReason) {
+	SASessionEndReasonNone = 0,			// not ended yet
+	SASessionEndReasonCompleted,		// all trials done
+	SASessionEndReasonTimedOut,			// the session length ran out
+	SASessionEndReasonStopped,			// ended early by the operator (quitting the app)
+};
+
 // What the trial window shows while the subject clicks (a setup option).
 // The values are stored in user defaults and match the popup's item tags.
 typedef NS_ENUM(NSInteger, SAClickCounter) {

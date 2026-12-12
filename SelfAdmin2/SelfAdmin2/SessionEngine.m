@@ -67,7 +67,7 @@
 	drugIndex = 0;
 	moneyIndex = 0;
 	if (self.model.numberOfTrials < 1) {
-		[self finishTimedOut:NO];
+		[self finishWithReason:SASessionEndReasonCompleted];
 		return;
 	}
 	[self beginChoice];
@@ -80,9 +80,9 @@
 	}
 	NSDate *now = clock();
 
-	// latency: whole seconds from the choice screen to the choice
+	// latency: seconds from the choice screen to the choice
 	TrialData *td = self.model.trialList[self.currentTrialIndex];
-	td.latency = lround([now timeIntervalSinceDate:choiceStartTime]);
+	td.latency = [now timeIntervalSinceDate:choiceStartTime];
 	td.option = option;
 	choiceStartTime = nil;
 
@@ -121,7 +121,7 @@
 
 	_currentTrialIndex++;
 	if (self.currentTrialIndex >= self.model.numberOfTrials) {
-		[self finishTimedOut:NO];
+		[self finishWithReason:SASessionEndReasonCompleted];
 	} else {
 		[self beginChoice];
 	}
@@ -132,8 +132,15 @@
 		return;
 	}
 	if ([deadline timeIntervalSinceDate:clock()] <= 0) {
-		[self finishTimedOut:YES];
+		[self finishWithReason:SASessionEndReasonTimedOut];
 	}
+}
+
+-(void) stop {
+	if (!self.isRunning) {
+		return;
+	}
+	[self finishWithReason:SASessionEndReasonStopped];
 }
 
 // -- transitions
@@ -146,8 +153,13 @@
 	self.state = SASessionStateChoosing;
 }
 
--(void) finishTimedOut: (BOOL)timedOut {
-	_didTimeOut = timedOut;
+-(BOOL) didTimeOut {
+	return self.endReason == SASessionEndReasonTimedOut;
+}
+
+-(void) finishWithReason: (SASessionEndReason)reason {
+	_endReason = reason;
+	self.model.endReason = reason;
 	self.model.sessionEndTime = clock();
 	choiceStartTime = nil;
 	trialStartTime = nil;

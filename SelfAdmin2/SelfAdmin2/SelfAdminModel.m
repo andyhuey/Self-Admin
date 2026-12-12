@@ -87,6 +87,14 @@
 	return [[NSBundle mainBundle] pathForResource:name ofType:nil inDirectory:@"images"];
 }
 
+-(NSString *) displayLabelForOption: (SAOption)option {
+	NSString *label = (option == SAOptionDrug) ? self.label1 : self.label2;
+	if (label.length > 0) {
+		return label;
+	}
+	return [NSString stringWithFormat:@"%ld", (long)option];
+}
+
 // -- results
 
 -(NSInteger) breakPointForOption: (SAOption)option {

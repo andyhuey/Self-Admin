@@ -17,7 +17,7 @@
 #import "ResultsStore.h"
 #import "TrialWindowView.h"
 
-@interface TrialController () <SessionEngineDelegate>
+@interface TrialController () <SessionEngineDelegate, NSWindowDelegate>
 
 @property (nonatomic, strong) IBOutlet NSWindow *trialWindow;
 @property (nonatomic, weak) IBOutlet TrialWindowView *trWinView;
@@ -44,6 +44,20 @@
 
 -(void) awakeFromNib {
 	[self showBeginScreen:YES];
+	self.trialWindow.delegate = self;
+}
+
+-(BOOL) isSessionRunning {
+	return self.engine.isRunning;
+}
+
+-(void) stopSession {
+	[self.engine stop];
+}
+
+// The subject can't close the window (close button or Command-W) mid-session.
+-(BOOL) windowShouldClose:(NSWindow *)sender {
+	return !self.isSessionRunning;
 }
 
 -(void) dealloc {
@@ -202,7 +216,12 @@
 	[self.trialNoFld setHidden:YES];
 	[self.clickCountFld setHidden:YES];
 
-	NSString *instFldVal = self.engine.didTimeOut ? @"Session timed out." : @"Session complete.";
+	NSString *instFldVal;
+	switch (self.engine.endReason) {
+		case SASessionEndReasonTimedOut:	instFldVal = @"Session timed out."; break;
+		case SASessionEndReasonStopped:		instFldVal = @"Session stopped early."; break;
+		default:							instFldVal = @"Session complete."; break;
+	}
 	NSString *fileName = [self saveResults];
 	if (fileName != nil) {
 		self.instructionFld.stringValue =
@@ -231,29 +250,30 @@
 
 // -- saving
 
-// Writes the report to the results folder. Returns the path written, or nil
-// if it couldn't be saved anywhere.
+// Writes the report and CSV to the results folder. Returns the report's
+// path, or nil if it couldn't be saved anywhere.
 -(NSString *) saveResults {
 	NSString *report = [ReportWriter reportForModel:self.saModel];
+	NSString *csv = [ReportWriter csvForModel:self.saModel];
 
+	NSURL *folder = self.saModel.resultsFolder ?: [ResultsStore defaultFolderURL];
 	NSError *error = nil;
-	NSURL *folder = [ResultsStore defaultFolderURL:&error];
 	NSString *path = nil;
-	if (folder != nil) {
+	if ([ResultsStore prepareFolder:folder error:&error]) {
 		NSString *baseName = [ResultsStore baseNameForSubjectID:self.saModel.subjectID
 													  startTime:self.saModel.sessionStartTime];
-		path = [ResultsStore writeReport:report toFolder:folder baseName:baseName error:&error];
+		path = [ResultsStore writeReport:report csv:csv toFolder:folder baseName:baseName error:&error];
 	}
 	if (path == nil) {
-		path = [self saveReport:report afterError:error];
+		path = [self saveReport:report csv:csv afterError:error];
 	}
 	return path;
 }
 
-// The results file couldn't be written: say why and let the operator pick
-// another place, until it's saved or they choose not to save.
+// The results couldn't be written: say why and let the operator pick
+// another place (the CSV goes next to the chosen report file), until it's saved or they choose not to save.
 // Returns the path written, or nil if they gave up.
--(NSString *) saveReport:(NSString *)report afterError:(NSError *)error {
+-(NSString *) saveReport:(NSString *)report csv:(NSString *)csv afterError:(NSError *)error {
 	while (YES) {
 		NSAlert *alert = [[NSAlert alloc] init];
 		alert.alertStyle = NSAlertStyleCritical;
@@ -275,7 +295,7 @@
 		}
 		NSString *path = panel.URL.path;
 		NSError *saveError = nil;
-		if ([ResultsStore writeReport:report toPath:path error:&saveError]) {
+		if ([ResultsStore writeReport:report csv:csv toPath:path error:&saveError]) {
 			return path;
 		}
 		error = saveError;

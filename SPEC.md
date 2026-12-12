@@ -22,10 +22,11 @@ At launch the app shows only the **SelfAdmin Setup** window. The trial window is
 | Session length (min) | 30 | 1–100, with a stepper |
 | Number of trials | 10 | 1–100, with a stepper |
 | Click counter (SelfAdmin2 only) | Count, or the last setting used | None, Count, Count and target (section 2.5) |
+| Results folder (SelfAdmin2 only) | `~/Documents/SelfAdmin Results`, or the last folder chosen | any existing folder, picked with **Choose…** (section 3.2) |
 
 The PR table and the **OK** button start out disabled.
 
-**Cancel** quits the app at any point during setup.
+**Cancel** quits the app at any point during setup. In SelfAdmin2, so does closing the setup window.
 
 **Next >>** checks the fields. If the number of trials or the session length is out of range, or the subject ID is empty, nothing happens and no message is shown. Otherwise:
 
@@ -147,11 +148,12 @@ The session ends when the last trial is done ("Session complete.") or the deadli
 
 There is no way to start a new session after this. To run another subject, quit and relaunch the app.
 
-## 3. Results file
+## 3. Results files
 
-- **Location**: the folder containing `SelfAdmin.app`. SelfAdmin2: `~/Documents/SelfAdmin Results/`, created if needed.
+### 3.1 The 2011 app
+
+- **Location**: the folder containing `SelfAdmin.app`.
 - **Name**: `‹SubjectID›.‹MMddyyyy›.TXT`, using the session start date. An existing file with the same name is overwritten.
-- **SelfAdmin2 name**: `‹SubjectID›.‹MMddyyyy›.‹HHmm›.TXT`, using the session start time on a 24-hour clock, for example `XXX.12122026.1430.TXT`. If that name is taken, `.1`, `.2`, … (up to `.999`) is added before `.TXT`; an existing file is never overwritten. In the file name only, the subject ID is cleaned up: `/`, `:`, tabs, newlines and other control characters become `_`; spaces at either end and leading dots are removed; it's cut to 100 characters; and an ID left empty becomes `XXX`. The report inside the file shows the ID exactly as typed. **Save As…** after a write error suggests the name without a suffix, and the save panel asks before replacing a file.
 - **Encoding**: UTF-16 with a byte-order mark (`NSUnicodeStringEncoding`).
 
 Contents:
@@ -160,7 +162,6 @@ Contents:
 Data Summary for subject ID ‹SubjectID›
 Session start: MM/dd/yyyy hh:mm:ss AM
 Session end:   MM/dd/yyyy hh:mm:ss PM
-Click counter: count only                (SelfAdmin2 only)
 
 Trial #   Choice    PR Value   Rate      Latency
 -------   ------    --------   ----      -------
@@ -173,11 +174,77 @@ Average latency to choose: 2
 [2] ‹Label 2› break point: ‹b2›
 ```
 
-- One row per **completed** trial (click count > 0). A trial cut short by a timeout is left out, even if its choice was made.
-- The `Click counter:` line (SelfAdmin2 only) records what the subject saw while clicking: `none`, `count only` or `count and target`.
-- Columns: trial number (from 1), choice (`1` or `2`), click count (labelled "PR Value", equal to the target), rate (two decimals), latency (whole seconds). Column widths are `%5d %7d %9d`, 8 spaces, rate, `%9d`.
-- The two average lines are written only if at least one trial was completed. Average rate = mean of the per-trial rates. Average latency = the sum of latencies divided by the number of trials, in **whole-number division** (the remainder is dropped).
-- Break point = the highest click count among that option's completed trials, or 0 if the option was never completed.
+- **Rows:** one per **completed** trial (click count > 0). A trial cut short by a timeout is left out, even if its choice was made.
+- **Columns:** trial number (from 1), choice (`1` or `2`), click count (labelled "PR Value", equal to the target), rate (two decimals), latency (whole seconds). Column widths are `%5d %7d %9d`, 8 spaces, rate, `%9d`.
+- **Averages:** the two average lines are written only if at least one trial was completed. Average rate = mean of the per-trial rates. Average latency = the sum of latencies divided by the number of trials, in **whole-number division** (the remainder is dropped).
+- **Break point:** the highest click count among that option's completed trials, or 0 if the option was never completed.
+
+### 3.2 SelfAdmin2
+
+Each session writes **two files with the same name**: the report (`.TXT`) for people to read, and a CSV (`.csv`) for analysis. Both are **UTF-8** without a byte-order mark.
+
+- **Folder:** the **Results folder** shown on the setup screen (section 1.1). The default is `~/Documents/SelfAdmin Results/`, created if needed.
+  - **Choose…** picks another folder, which is remembered between launches (user defaults key `ResultsFolder`). Choosing the default again forgets the setting.
+  - A chosen folder is never created. If it's missing when OK is pressed, for example on a drive that isn't connected, an alert says so and the session doesn't start.
+- **Name:** `‹SubjectID›.‹MMddyyyy›.‹HHmm›.TXT` and `.csv`, using the session start time on a 24-hour clock, for example `XXX.12122026.1430.TXT`.
+- **Never overwritten:** if either name is taken, `.1`, `.2`, … (up to `.999`) is added before the extension, and the two files always get the same number.
+- **Subject ID in the file name** (only there) is cleaned up:
+  - `/`, `:`, tabs, newlines and other control characters become `_`;
+  - spaces at either end and leading dots are removed;
+  - it's cut to 100 characters;
+  - an ID left empty becomes `XXX`.
+
+  The files show the ID exactly as typed.
+- **If writing fails**, an alert gives the reason and offers **Save As…** (the CSV goes next to the chosen report file, under the same name) or **Don't Save** (section 2.7).
+
+Report:
+
+```
+Data Summary for subject ID ‹SubjectID›
+Session start: MM/dd/yyyy hh:mm:ss AM
+Session end:   MM/dd/yyyy hh:mm:ss PM
+Ended by:      all trials completed
+Click counter: count only
+
+Trial #   Choice   PR Value      Rate   Latency
+-------   ------   --------   -------   -------
+      1   DRUG            2      1.50      1.20
+      2   DRUG            4      2.25      3.25
+      3   MONEY           2      0.33      2.00
+
+Average rate of response: 1.36
+Average latency to choose: 2.15
+[1] DRUG break point: 4
+[2] MONEY break point: 2
+```
+
+- **Ended by:** `all trials completed`, `time ran out`, or `stopped early (the app was quit)` (section 5).
+- **Click counter:** what the subject saw while clicking: `none`, `count only` or `count and target` (section 2.5).
+- **Choice column:** shows the operator's label, or `1`/`2` if the label is empty. It's as wide as the longest label.
+- **Rate and latency:** both are in seconds with two decimals. Latency is measured precisely and only rounded for display.
+- **Averages:** the average latency is a true mean (no whole-number division).
+- **Same as 2011:** rows (completed trials only), when the averages appear, and break points.
+
+CSV, one header row and then one row per completed trial:
+
+```
+subject_id,session_start,trial,option,label,pr_value,rate,latency_s,click_counter
+S1,2026-12-12T14:30:00-05:00,1,1,DRUG,2,1.50,1.20,count only
+```
+
+| Column | Meaning |
+| --- | --- |
+| `subject_id` | as typed |
+| `session_start` | ISO 8601, local time with its UTC offset |
+| `trial` | trial number, from 1 |
+| `option` | `1` or `2` |
+| `label` | the operator's label for that option (or `1`/`2` if empty) |
+| `pr_value` | clicks required and made |
+| `rate` | clicks per second, two decimals |
+| `latency_s` | seconds to choose, two decimals |
+| `click_counter` | `none`, `count only` or `count and target` |
+
+Numbers always use a `.` decimal point, whatever the Mac's region settings. Fields with commas, quotes or line breaks are quoted (RFC 4180).
 
 ## 4. Printing
 
@@ -189,6 +256,10 @@ Average latency to choose: 2
 
 - The trial window is fixed at 1000 × 700 (minimum and maximum size are equal). It can be moved, minimized and closed. Closing it doesn't end the session, and the timer keeps running.
 - Quitting during a session (⌘Q) quits at once: nothing is saved and nothing asks for confirmation.
+- **SelfAdmin2:**
+  - **Trial window:** it can't be minimized at all, and it can't be closed (close button or ⌘W) while a session is running. After the session it can be closed.
+  - **Closing the last window quits the app:** before a session that's the setup window, afterwards the trial window.
+  - **Quitting during a session** (⌘Q or the menu) asks first: "A session is in progress." **Continue Session**, the default, carries on. **End Session and Quit** ends the session early, saves the results so far (completed trials only; the report's `Ended by:` line says `stopped early (the app was quit)`), opens the report, and quits.
 - The menu bar has the standard Xcode template menus. None are hooked up to app-specific actions; Quit is the only one that matters.
 
 ## Known defects
@@ -199,12 +270,12 @@ These describe what the app actually does; they're probably not intended. They a
 - **#2.** Same subject ID on the same day **overwrites** the earlier results file. The default ID `XXX` makes this likely. Fixed in SelfAdmin2 (time in the name, `.1`/`.2` suffixes, cleaned-up subject ID).
 - **#3.** **Write errors are ignored**: "Data written to…" is shown even if the write failed (for example, if the app's folder is read-only). Fixed in SelfAdmin2: it saves to `~/Documents/SelfAdmin Results/` and handles write errors as described in 2.7.
 - **#4.** Printing throws on 10.4/10.5, where Menlo isn't installed. Not applicable to SelfAdmin2, which no longer prints.
-- **#5.** Quitting mid-session loses all data.
+- **#5.** Quitting mid-session loses all data. Fixed in SelfAdmin2: it asks first, and saves partial results if you go ahead (section 5).
 - **#6.** The final images use the **break point** (a click count) as the image number, so with any normal PR schedule they show image 10. **Intended** (confirmed 2026-12-12): the number of choices earned for that option, meaning its completed trials, capped at 10. That matches how the images move on during the session. A choice cut short by a timeout doesn't count. Fixed in SelfAdmin2.
-- **#7.** Latency is rounded to whole seconds, and the average latency uses whole-number division.
+- **#7.** Latency is rounded to whole seconds, and the average latency uses whole-number division. Fixed in SelfAdmin2: two decimals, and a true average (section 3.2).
 - **#8.** ~~Typos in "left of the right option" and "mising".~~ Fixed in SelfAdmin2.
 - **#12.** ~~Clicks on the instruction text may not be counted.~~ Not a defect: checked by hand on 2026-12-12, they count.
-- **#13.** The subject can leave a running session from the keyboard: ⌘W closes the trial window with no way to get it back, while the timer keeps running; ⌘Q quits and loses the data (#5). Closing the setup window with its close button leaves the app running with no windows. (Found 2026-12-12.)
+- **#13.** The subject can leave a running session from the keyboard: ⌘W closes the trial window with no way to get it back, while the timer keeps running; ⌘Q quits and loses the data (#5). Closing the setup window with its close button leaves the app running with no windows. (Found 2026-12-12.) Fixed in SelfAdmin2 (section 5).
 
 ## SelfAdmin2 differences (as of 2026-12-12)
 
@@ -216,6 +287,7 @@ These describe what the app actually does; they're probably not intended. They a
 - The setup screen starts with the last-used Ratio Values, or the default schedule (sections 1.2 and 1.4).
 - The two typos above are fixed.
 - The final images show the number of choices earned (#6).
-- Results go to `~/Documents/SelfAdmin Results/` as `ID.MMddyyyy.HHmm.TXT`, never overwriting (#2), and write errors are reported with a chance to save somewhere else (#3).
+- Results: a UTF-8 report and a CSV, named `ID.MMddyyyy.HHmm`, never overwriting (#2), in a results folder chosen on the setup screen (default `~/Documents/SelfAdmin Results/`). Write errors are reported with a chance to save somewhere else (#3). The report shows option labels, latency to two decimals and a true average (#7), and how the session ended (section 3.2).
+- Quitting mid-session asks first and saves partial results (#5). The trial window can't be closed mid-session or minimized, and closing the last window quits (#13) (section 5).
 - No printing: at the end, the results file opens in the default app for text files (`NSWorkspace openURL:`). `PrintView` was removed.
-- Otherwise, every behaviour and every defect above not marked fixed is unchanged. Phase 4 of `MODERNIZATION_PLAN.md` will fix the defects; when it does, update this spec.
+- Otherwise, every behaviour above is unchanged. All the known defects are fixed in SelfAdmin2 (#12 turned out not to be one).

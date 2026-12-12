@@ -16,7 +16,7 @@
 @property (nonatomic) NSInteger index;
 @property (nonatomic) NSInteger prValue;
 @property (nonatomic) SAOption option;
-@property (nonatomic) NSInteger latency;
+@property (nonatomic) NSTimeInterval latency;	// seconds from the choice screen to the choice
 @property (nonatomic) NSInteger clickCount;
 @property (nonatomic, copy) NSNumber *rateOfResponse;
 

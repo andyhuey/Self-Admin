@@ -18,6 +18,8 @@ final class SessionEngineTests: XCTestCase {
         engine.click(times: 1, clock: clock)
         XCTAssertEqual(engine.state, .finished)
         XCTAssertFalse(engine.didTimeOut)
+        XCTAssertEqual(engine.endReason, .completed)
+        XCTAssertEqual(model.endReason, .completed)
 
         let statesBefore = recorder.states
         let clicksBefore = recorder.countedClicks
@@ -26,6 +28,7 @@ final class SessionEngineTests: XCTestCase {
         engine.click(times: 5, clock: clock)
         engine.choose(.money)
         engine.start()
+        engine.stop()
         clock.advance(10_000)
         engine.tick()
 
@@ -34,6 +37,7 @@ final class SessionEngineTests: XCTestCase {
         XCTAssertEqual(recorder.countedClicks, clicksBefore)
         XCTAssertEqual(model.sessionEndTime, endTime)
         XCTAssertFalse(engine.didTimeOut)
+        XCTAssertEqual(engine.endReason, .completed)
     }
 
     func testTimeoutWhileClickingEndsSessionAndIgnoresLaterClicks() {
@@ -50,6 +54,7 @@ final class SessionEngineTests: XCTestCase {
         engine.tick()
         XCTAssertEqual(engine.state, .finished)
         XCTAssertTrue(engine.didTimeOut)
+        XCTAssertEqual(model.endReason, .timedOut)
         XCTAssertEqual(engine.timeRemaining, 0)
 
         let clicks = recorder.countedClicks
@@ -80,6 +85,49 @@ final class SessionEngineTests: XCTestCase {
         XCTAssertEqual(recorder.count(of: .finished), 1)
         XCTAssertEqual(model.choicesEarned(for: .drug), 1)
         XCTAssertFalse(model.trials[1].isCompleted)
+    }
+
+    // MARK: - Stopping early (finding 5: quitting mid-session)
+
+    func testStopWhileClickingEndsSessionKeepingCompletedTrials() {
+        let (engine, model, clock, recorder) = makeEngine(pr: [2, 4, 6])
+        engine.start()
+        engine.choose(.drug)
+        engine.click(times: 2, clock: clock)       // trial 1 done
+        engine.choose(.money)
+        engine.click(times: 1, clock: clock)       // trial 2 cut off
+        clock.advance(5)
+
+        engine.stop()
+        XCTAssertEqual(engine.state, .finished)
+        XCTAssertEqual(engine.endReason, .stopped)
+        XCTAssertEqual(model.endReason, .stopped)
+        XCTAssertFalse(engine.didTimeOut)
+        XCTAssertEqual(model.sessionEndTime, clock.now)
+        XCTAssertEqual(recorder.count(of: .finished), 1)
+        XCTAssertTrue(model.trials[0].isCompleted)
+        XCTAssertFalse(model.trials[1].isCompleted)
+
+        engine.click(times: 5, clock: clock)
+        XCTAssertEqual(recorder.count(of: .finished), 1)
+    }
+
+    func testStopWhileChoosingEndsSession() {
+        let (engine, _, _, _) = makeEngine(pr: [2])
+        engine.start()
+        engine.stop()
+        XCTAssertEqual(engine.state, .finished)
+        XCTAssertEqual(engine.endReason, .stopped)
+    }
+
+    func testStopBeforeStartDoesNothing() {
+        let (engine, model, _, recorder) = makeEngine(pr: [2])
+        engine.stop()
+        XCTAssertEqual(engine.state, .notStarted)
+        XCTAssertEqual(engine.endReason, .none)
+        XCTAssertEqual(model.endReason, .none)
+        XCTAssertTrue(recorder.states.isEmpty)
+        XCTAssertFalse(engine.isRunning)
     }
 
     // MARK: - Starting
@@ -157,21 +205,22 @@ final class SessionEngineTests: XCTestCase {
         XCTAssertTrue(trial.isCompleted)
         XCTAssertEqual(trial.option, .drug)
         XCTAssertEqual(trial.clickCount, 4)
-        XCTAssertEqual(trial.latency, 3)        // 2.6 s, rounded
+        XCTAssertEqual(trial.latency, 2.6, accuracy: 0.0001)
         XCTAssertEqual(trial.rateOfResponse.doubleValue, 2.0, accuracy: 0.001)
         XCTAssertEqual(recorder.states, [.choosing, .responding, .choosing])
     }
 
-    func testLatencyRoundsToNearestSecond() {
+    /// Finding 7: latency is kept to fractions of a second, not rounded.
+    func testLatencyIsNotRounded() {
         let (engine, model, clock, _) = makeEngine(pr: [1, 2, 3])
         engine.start()
         clock.advance(0.4)
         engine.choose(.drug)
         engine.click(times: 1, clock: clock)
-        clock.advance(1.5)
+        clock.advance(1.537)
         engine.choose(.drug)
-        XCTAssertEqual(model.trials[0].latency, 0)
-        XCTAssertEqual(model.trials[1].latency, 2)
+        XCTAssertEqual(model.trials[0].latency, 0.4, accuracy: 0.0001)
+        XCTAssertEqual(model.trials[1].latency, 1.537, accuracy: 0.0001)
     }
 
     /// Each option climbs the shared PR list on its own (SPEC 2.3).
