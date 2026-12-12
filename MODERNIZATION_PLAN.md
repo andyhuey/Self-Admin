@@ -60,7 +60,7 @@ Done later on 2026-12-12 (test-first; 60 tests):
 - **#5.** Quit mid-session: `applicationShouldTerminate:` asks (Continue Session / End Session and Quit); ending stops the engine (`SessionEngine stop`, end reason `Stopped`), saves partial results and quits.
 - **#7.** Latency kept unrounded (`TrialData.latency` is an `NSTimeInterval`); report and CSV show two decimals; the average is a true mean.
 - **#13.** The trial window refuses to close while a session runs (`windowShouldClose:`) and can't be minimized; the app quits when its last window closes (so closing the setup window quits).
-- Results folder: chosen on the setup screen (Choose…), remembered (user defaults `ResultsFolder`), checked at OK; a chosen folder is never created.
+- Results folder: chosen on the setup screen (Choose…), remembered (user defaults `ResultsFolder`), checked at OK and created if missing (a folder on a disconnected drive can't be created, so that still fails with an alert).
 - Format: report and CSV in UTF-8; the report's Choice column shows labels, and a new `Ended by:` line says how the session ended; a per-trial CSV is written next to the report with the same name and number.
 
 Phase 4 is complete.
@@ -93,4 +93,4 @@ Added 2026-12-12 (found reviewing SelfAdmin2):
 
 ## Verification
 - Each phase: clean `xcodebuild build` with zero warnings; `xcodebuild test` passing from Phase 3 on.
-- Manual run of a short session (1-minute length, 3 trials, small PR values) covering normal completion, timeout while choosing, timeout while clicking, quit mid-session, ⌘W during a session, two sessions with the same ID in the same minute, an awkward subject ID (e.g. `a/b:c`), and an unwritable output folder; check the report and CSV, that the results file opens, choosing a results folder (and one that's been removed), ⌘Q during a session (both buttons), and that the trial window can't be closed or minimized mid-session.
+- Manual run of a short session (1-minute length, 3 trials, small PR values) covering normal completion, timeout while choosing, timeout while clicking, quit mid-session, ⌘W during a session, two sessions with the same ID in the same minute, an awkward subject ID (e.g. `a/b:c`), and an unwritable output folder; check the report and CSV, that the results file opens, choosing a results folder (and one on a drive that's been unplugged), ⌘Q during a session (both buttons), and that the trial window can't be closed or minimized mid-session.

@@ -37,22 +37,13 @@ static NSString * const ResultsFolderKey = @"ResultsFolder";
 }
 
 +(BOOL) prepareFolder: (NSURL *)folder error: (NSError **)error {
-	NSFileManager *fm = [NSFileManager defaultManager];
-	if ([folder.path isEqualToString:[self defaultFolderURL].path]) {
-		return [fm createDirectoryAtURL:folder withIntermediateDirectories:YES attributes:nil error:error];
-	}
-	BOOL isDir = NO;
-	if ([fm fileExistsAtPath:folder.path isDirectory:&isDir] && isDir) {
-		return YES;
-	}
-	if (error) {
-		*error = [NSError errorWithDomain:NSCocoaErrorDomain code:NSFileNoSuchFileError
-								 userInfo:@{ NSLocalizedDescriptionKey:
-			[NSString stringWithFormat:@"The results folder “%@” can't be found. "
-			 "If it's on a drive that isn't connected, connect it, or choose another folder.",
-			 folder.path] }];
-	}
-	return NO;
+	// Created if missing, chosen or default. A folder on a drive that isn't
+	// connected still fails: /Volumes belongs to root, so the drive's folder
+	// can't be made there.
+	return [[NSFileManager defaultManager] createDirectoryAtURL:folder
+									withIntermediateDirectories:YES
+													 attributes:nil
+														  error:error];
 }
 
 // -- names

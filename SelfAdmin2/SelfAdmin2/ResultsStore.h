@@ -25,9 +25,9 @@ NS_ASSUME_NONNULL_BEGIN
 // Remembers the chosen folder; nil forgets it (back to the default).
 +(void) saveFolderURL: (nullable NSURL *)folder toDefaults: (NSUserDefaults *)defaults;
 
-// Makes sure the folder can be written to before a session starts: the
-// default folder is created if needed; a chosen folder must already exist
-// (it may be on a drive that isn't connected). NO with *error set if not.
+// Makes sure the folder exists before a session starts, creating it (and
+// any missing parent folders) if needed. NO with *error set if it can't be
+// made, e.g. on a drive that isn't connected.
 +(BOOL) prepareFolder: (NSURL *)folder error: (NSError **)error;
 
 // -- names

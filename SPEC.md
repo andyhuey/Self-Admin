@@ -183,9 +183,9 @@ Average latency to choose: 2
 
 Each session writes **two files with the same name**: the report (`.TXT`) for people to read, and a CSV (`.csv`) for analysis. Both are **UTF-8** without a byte-order mark.
 
-- **Folder:** the **Results folder** shown on the setup screen (section 1.1). The default is `~/Documents/SelfAdmin Results/`, created if needed.
+- **Folder:** the **Results folder** shown on the setup screen (section 1.1). The default is `~/Documents/SelfAdmin Results/`.
   - **Choose…** picks another folder, which is remembered between launches (user defaults key `ResultsFolder`). Choosing the default again forgets the setting.
-  - A chosen folder is never created. If it's missing when OK is pressed, for example on a drive that isn't connected, an alert says so and the session doesn't start.
+  - When OK is pressed, the folder is created if it's missing, chosen or default. If it can't be created, for example on a drive that isn't connected, an alert says so and the session doesn't start.
 - **Name:** `‹SubjectID›.‹MMddyyyy›.‹HHmm›.TXT` and `.csv`, using the session start time on a 24-hour clock, for example `XXX.12122026.1430.TXT`.
 - **Never overwritten:** if either name is taken, `.1`, `.2`, … (up to `.999`) is added before the extension, and the two files always get the same number.
 - **Subject ID in the file name** (only there) is cleaned up:

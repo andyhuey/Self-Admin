@@ -148,12 +148,18 @@ final class ResultsStoreTests: XCTestCase {
         XCTAssertNoThrow(try ResultsStore.prepareFolder(folder))
     }
 
-    /// A chosen folder isn't created: it may be on a drive that isn't connected.
-    func testPrepareRejectsAMissingChosenFolder() {
-        let missing = folder.appendingPathComponent("not here", isDirectory: true)
-        XCTAssertThrowsError(try ResultsStore.prepareFolder(missing)) { error in
-            XCTAssertTrue(error.localizedDescription.contains("can't be found"))
-        }
-        XCTAssertFalse(FileManager.default.fileExists(atPath: missing.path))
+    func testPrepareCreatesAMissingFolder() throws {
+        let missing = folder.appendingPathComponent("new/nested", isDirectory: true)
+        try ResultsStore.prepareFolder(missing)
+        var isDir: ObjCBool = false
+        XCTAssertTrue(FileManager.default.fileExists(atPath: missing.path, isDirectory: &isDir))
+        XCTAssertTrue(isDir.boolValue)
+    }
+
+    /// A folder on a drive that isn't connected can't be created.
+    func testPrepareFailsForADisconnectedDrive() {
+        let offline = URL(fileURLWithPath: "/Volumes/SelfAdmin2Tests-\(UUID().uuidString)/Results", isDirectory: true)
+        XCTAssertThrowsError(try ResultsStore.prepareFolder(offline))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: offline.deletingLastPathComponent().path))
     }
 }
