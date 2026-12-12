@@ -49,7 +49,7 @@ Verified: Xcode 27 reads the existing project (`xcodebuild -list` works) and com
 - Port leaf classes first (`TrialData`, `ReportWriter`, `SessionEngine`), then the controllers, keeping the xib. The Phase 3 tests stay unchanged and must pass after each class.
 
 ## Open questions
-- Where are the `drug0–10.png` / `money0–10.png` images? They aren't in the repo.
+- ~~Where are the `drug0–10.png` / `money0–10.png` images?~~ The originals are lost. Placeholder images (450×350, "DRUG 0"…"MONEY 10") are in `images/`, made by `swift tools/make_placeholder_images.swift`. To use them with the old app, copy `images/` next to `SelfAdmin.app`.
 - What should the final images show (review finding 6)?
 - Distribution: only this Mac, or other lab Macs (then signing and notarization)?
 - Update `CLAUDE.md` once `SelfAdmin2/` exists to describe both folders.
