@@ -95,7 +95,7 @@ The session ends when the last trial is done ("Session complete.") or the deadli
 1. The session timer stops, and the end time is recorded.
 2. The report is built and written to a file (section 3).
 3. The instructions show "Session complete." or "Session timed out.", then "Data written to ‹full path›" on a new line. The trial number is hidden.
-4. Both images are shown again: option 1 shows `drug{b1}.png` and option 2 shows `money{b2}.png`, where b1 and b2 are the break points, capped at 10. The choice buttons are not hidden again: after a normal end they stay hidden, but after a timeout during a choice phase they stay visible (and usable, see defect 1).
+4. Both images are shown again: option 1 shows `drug{b1}.png` and option 2 shows `money{b2}.png`, where b1 and b2 are the break points, capped at 10. (In SelfAdmin2 the image number is the number of choices earned instead; see defect 6.) The choice buttons are not hidden again: after a normal end they stay hidden, but after a timeout during a choice phase they stay visible (and usable, see defect 1).
 5. The standard print dialog opens for the report (section 4).
 
 There is no way to start a new session after this. To run another subject, quit and relaunch the app.
@@ -149,7 +149,7 @@ These describe what the app actually does; they're probably not intended. They a
 3. **Write errors are ignored**: "Data written to…" is shown even if the write failed (for example, if the app's folder is read-only).
 4. Printing throws on 10.4/10.5, where Menlo isn't installed.
 5. Quitting mid-session loses all data.
-6. The final images use the **break point** (a click count) as the image number, so with any normal PR schedule they show image 10. Using the number of choices would match how the images move on during the session.
+6. The final images use the **break point** (a click count) as the image number, so with any normal PR schedule they show image 10. **Intended** (confirmed 2026-12-12): the number of choices earned for that option, meaning its completed trials, capped at 10. That matches how the images move on during the session. A choice cut short by a timeout doesn't count. Fixed in SelfAdmin2.
 7. Latency is rounded to whole seconds, and the average latency uses whole-number division.
 8. ~~Typos in "left of the right option" and "mising".~~ Fixed in SelfAdmin2.
 12. Clicks on the instruction text may not be counted.
@@ -160,4 +160,5 @@ These describe what the app actually does; they're probably not intended. They a
 - The placeholder images in the repo's `images/` folder are bundled into the app. An `images/` folder next to the app takes priority, file by file.
 - Closing the trial window doesn't release it (a fix for an ARC crash).
 - The two typos above are fixed.
+- The final images show the number of choices earned (defect 6).
 - Otherwise, every behaviour and defect above is unchanged. Phase 4 of `MODERNIZATION_PLAN.md` will fix the defects; when it does, update this spec.

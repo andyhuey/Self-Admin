@@ -41,7 +41,7 @@ Done 2026-12-12. Differences from the steps below: the xib was converted to the 
 2. and 3. Results files: save to a chosen, remembered folder (default `~/Documents/SelfAdmin Results/`); never overwrite (add the time to the name, e.g. `ID_2026-12-07_1430`); check write errors and show an alert on failure; make the subject ID safe for file names.
 4. Printing: `monospacedSystemFontOfSize:` instead of Menlo; use `NSPrintInfo.sharedPrintInfo` and drop the `NSDocument` subclass.
 5. Quit mid-session: confirm in `applicationShouldTerminate:`; write partial results on quit.
-6. Final images: confirm the intended index (choices earned vs. click count), then fix.
+6. Final images: use choices earned (completed trials per option), not click count. Done 2026-12-12.
 7. and 8. Latency precision and typos (`Constants.m` "left of the right option", `SetupController.m` "mising").
 - Format improvements: UTF-8; latency in milliseconds or decimal seconds; option labels instead of 1/2; also write a CSV of per-trial rows alongside the text report.
 - Images: bundle them in the app as resources, with an optional override folder.
@@ -51,7 +51,7 @@ Done 2026-12-12. Differences from the steps below: the xib was converted to the 
 
 ## Open questions
 - ~~Where are the `drug0–10.png` / `money0–10.png` images?~~ The originals are lost. Placeholder images (450×350, "DRUG 0"…"MONEY 10") are in `images/`, made by `swift tools/make_placeholder_images.swift`. To use them with the old app, copy `images/` next to `SelfAdmin.app`.
-- What should the final images show (review finding 6)?
+- ~~What should the final images show (review finding 6)?~~ The number of choices earned (completed trials per option), capped at 10. Decided 2026-12-12.
 - Distribution: only this Mac, or other lab Macs (then signing and notarization)?
 
 ## Review findings (2026-12-07, against the 2011 code)
@@ -60,7 +60,7 @@ Done 2026-12-12. Differences from the steps below: the xib was converted to the 
 3. Write errors ignored; "Data written to…" shown even on failure; file saved next to the app.
 4. Printing throws on 10.4/10.5 (Menlo font missing).
 5. Quitting mid-session loses all data.
-6. Final images indexed by click count rather than choices, so they nearly always show image 10.
+6. Final images indexed by click count rather than choices, so they nearly always show image 10. Fixed in SelfAdmin2.
 7. Latency rounded to whole seconds; average uses integer division.
 8. Subject-facing typo "left of the right option"; "mising". Fixed in SelfAdmin2.
 9. Latent over-release in `SelfAdminModel dealloc`; `setRptData:` makes the buffer immutable.

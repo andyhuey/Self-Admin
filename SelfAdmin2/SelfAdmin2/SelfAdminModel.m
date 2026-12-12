@@ -94,6 +94,8 @@
 
 	self.breakPt1 = 0;
 	self.breakPt2 = 0;
+	self.choiceCount1 = 0;
+	self.choiceCount2 = 0;
 	NSInteger nValidTrials = 0;
 	NSInteger nTotLatency = 0;
 	float nTotRate = 0;
@@ -107,8 +109,10 @@
 		[rpt appendFormat:@" %9ld\n", (long)td.latency];
 		if (td.option == SAOptionDrug) {
 			self.breakPt1 = MAX(self.breakPt1, td.clickCount);
+			self.choiceCount1++;
 		} else {
 			self.breakPt2 = MAX(self.breakPt2, td.clickCount);
+			self.choiceCount2++;
 		}
 		nValidTrials++;
 		nTotLatency += td.latency;

@@ -151,10 +151,11 @@
 	self.instructionFld.stringValue =
 		[NSString stringWithFormat:@"%@\nData written to %@", instFldVal, fileName];
 
-	// show the final images
-	[self showImageForOption:SAOptionDrug index:self.saModel.breakPt1 inView:self.drugImageView];
+	// show the final images: one step per choice earned (completed trial),
+	// the same way the images advance during the session
+	[self showImageForOption:SAOptionDrug index:self.saModel.choiceCount1 inView:self.drugImageView];
 	[self.drugImageView setHidden:NO];
-	[self showImageForOption:SAOptionMoney index:self.saModel.breakPt2 inView:self.moneyImageView];
+	[self showImageForOption:SAOptionMoney index:self.saModel.choiceCount2 inView:self.moneyImageView];
 	[self.moneyImageView setHidden:NO];
 
 	[self.trialNoFld setHidden:YES];

@@ -24,6 +24,8 @@
 @property (nonatomic, copy) NSDate *sessionEndTime;
 @property (nonatomic) NSInteger breakPt1;
 @property (nonatomic) NSInteger breakPt2;
+@property (nonatomic) NSInteger choiceCount1;	// completed trials per option
+@property (nonatomic) NSInteger choiceCount2;
 @property (nonatomic, readonly) NSMutableString *rptData;
 
 -(void) initTrialList;
