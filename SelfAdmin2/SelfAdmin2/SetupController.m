@@ -89,7 +89,7 @@
 	NSAlert *alert = [[NSAlert alloc] init];
 	alert.alertStyle = NSAlertStyleWarning;
 	alert.messageText = @"Warning";
-	alert.informativeText = @"Invalid or mising data in list.";
+	alert.informativeText = @"Invalid or missing data in list.";
 	[alert addButtonWithTitle:@"OK"];
 	[alert runModal];
 }

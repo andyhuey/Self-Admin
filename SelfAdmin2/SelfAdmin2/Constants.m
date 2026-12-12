@@ -15,7 +15,7 @@ NSInteger const MaxNumOfTrials = 100;
 NSInteger const NumberOfImages = 11;		// 0 thru 10
 
 NSString * const ChoiceInstructionMsg =
-	@"Click on the left of the right option to work for either %@ or %@.";
+	@"Click on the left or the right option to work for either %@ or %@.";
 
 NSString * const TrialInstructionMsg =
 	@"You have selected the %@ option. Please respond by clicking the mouse.";

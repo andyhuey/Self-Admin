@@ -62,7 +62,7 @@ Done 2026-12-12. Differences from the steps below: the xib was converted to the 
 5. Quitting mid-session loses all data.
 6. Final images indexed by click count rather than choices, so they nearly always show image 10.
 7. Latency rounded to whole seconds; average uses integer division.
-8. Subject-facing typo "left of the right option"; "mising".
+8. Subject-facing typo "left of the right option"; "mising". Fixed in SelfAdmin2.
 9. Latent over-release in `SelfAdminModel dealloc`; `setRptData:` makes the buffer immutable.
 10. Minor leaks (`PrintView` global, `fmtDT`, `saModel`).
 11. `%d` used with `NSInteger`.

@@ -958,7 +958,7 @@ DQ
                     <textField verticalHuggingPriority="750" id="625">
                         <rect key="frame" x="387" y="183" width="236" height="67"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                        <textFieldCell key="cell" sendsActionOnEndEditing="YES" alignment="center" title="Click on the left of the right option to work for either DRUG or MONEY." id="626">
+                        <textFieldCell key="cell" sendsActionOnEndEditing="YES" alignment="center" title="Click on the left or the right option to work for either DRUG or MONEY." id="626">
                             <font key="font" metaFont="system"/>
                             <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                             <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
