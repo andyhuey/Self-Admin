@@ -25,6 +25,10 @@ The app expects its files next to `SelfAdmin.app`, not inside it:
 - **Images:** an `images/` folder holding `drug0.png`–`drug10.png` and `money0.png`–`money10.png`. The original images are lost. To try the app, copy the repository's placeholder `images/` folder next to the app.
 - **Results:** each session writes `‹SubjectID›.‹MMddyyyy›.TXT` (UTF-16) to the same folder, overwriting any earlier file with that name, then opens the print dialog.
 
+## License
+
+MIT; see [`LICENSE`](../LICENSE).
+
 ## Source files
 
 | File | What it does |

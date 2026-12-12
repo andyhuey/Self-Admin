@@ -52,8 +52,13 @@ xcodebuild test -project SelfAdmin2/SelfAdmin2.xcodeproj -scheme SelfAdmin2 -des
 | `tools/` | `make_placeholder_images.swift`, which generates the placeholder images. |
 | `SPEC.md` | What SelfAdmin2 does, step by step. |
 | `MODERNIZATION_PLAN.md` | The plan and status of the modernization, and the review findings. |
+| `LICENSE` | The MIT License. |
 | `CLAUDE.md` | Notes on the code's architecture for Claude Code. |
 | `SelfAdmin/` | The original 2011 app, with its own [README](SelfAdmin/README.md) and [spec](SelfAdmin/SPEC.md). |
+
+## License
+
+MIT; see [`LICENSE`](LICENSE).
 
 ## Screenshot
 
