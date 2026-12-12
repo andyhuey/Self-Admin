@@ -11,7 +11,7 @@ The repo was converted from Mercurial. There are no tests and no lint setup; `RE
 ## Two versions
 
 - `SelfAdmin/` is the original 2011 app. Leave it untouched; everything below about build settings, manual retain/release and the 10.4 target applies only to it.
-- `SelfAdmin2/` is the modernized version (see `MODERNIZATION_PLAN.md`): `SelfAdmin2/SelfAdmin2.xcodeproj`, macOS 13+, ARC, `@property`, Objective-C for now. Same classes and flow as described under Architecture. Build: `xcodebuild -project SelfAdmin2/SelfAdmin2.xcodeproj -scheme SelfAdmin2 -derivedDataPath SelfAdmin2/build build`. It bundles the repo's `images/` folder (placeholders made by `tools/make_placeholder_images.swift`); an `images/` folder next to the app overrides them.
+- `SelfAdmin2/` is the modernized version (see `MODERNIZATION_PLAN.md`; behaviour, including where it differs from the original, is in `SPEC.md`): `SelfAdmin2/SelfAdmin2.xcodeproj`, macOS 13+, ARC, `@property`, Objective-C for now. Same classes and flow as described under Architecture. Build: `xcodebuild -project SelfAdmin2/SelfAdmin2.xcodeproj -scheme SelfAdmin2 -derivedDataPath SelfAdmin2/build build`. It bundles the repo's `images/` folder (placeholders made by `tools/make_placeholder_images.swift`); an `images/` folder next to the app overrides them.
 
 ## Build (SelfAdmin, 2011)
 
@@ -34,11 +34,11 @@ Flow:
 1. **`SetupController`** (setup window) creates the single `SelfAdminModel` in `awakeFromNib`. The operator enters the two labels, subject ID, session length (minutes) and number of trials, then presses Next, which builds `trialList` (one `TrialData` per trial) and enables an `NSTableView` (this controller is its data source) to enter the progressive-ratio (PR) value for each trial. OK validates the PR values (`isPrArrayValid`, `isPrArrayProgressive`), hands the model to `TrialController` (`trialCtrl.saModel = saModel`) and hides the setup window.
 2. **`TrialController`** (trial window) runs the session: a 1-second `NSTimer` counts down the session length; each trial shows two images and two choice buttons, records choice latency, then counts mouse clicks until the target is reached. The session ends when all trials are done or the timer runs out (`endOfSession`).
 3. **`TrialWindowView`** is the trial window's content view; its `mouseDown:` forwards every click to `TrialController handleMouseClick`, which only counts while `countClicks` is set.
-4. At the end, `SelfAdminModel writeResultsToFile` builds the report in `rptData`, computes each option's break point (the highest click count reached), and writes the file. **`PrintView`** (an `NSDocument` subclass used only for printing) prints the same report.
+4. At the end, `SelfAdminModel writeResultsToFile` builds the report in `rptData`, computes each option's break point (the highest click count reached), and writes the file. **`PrintView`** (an `NSDocument` subclass used only for printing) prints the same report. SelfAdmin2 has no `PrintView`; it opens the results file with `NSWorkspace` instead.
 
 Things that aren't obvious from a single file:
 
 - **Shared PR schedule per option.** `trialList[i]` stores both the results of trial *i* and the PR value for row *i*. The click target for a choice is taken from `trialList[drugIndex]` or `trialList[moneyIndex]`, so each option climbs the same PR list on its own, separate from the overall trial number.
-- **External files sit next to the .app, not inside it.** Images are loaded from `<folder containing SelfAdmin.app>/images/drug{N}.png` and `money{N}.png`, N = 0–10 (`NumberOfImages`, capped). The results file is written to the same folder as `<SubjectID>.<MMddyyyy>.TXT` (UTF-16, via `NSUnicodeStringEncoding`). The images are not in the repo.
+- **External files sit next to the .app, not inside it.** Images are loaded from `<folder containing SelfAdmin.app>/images/drug{N}.png` and `money{N}.png`, N = 0–10 (`NumberOfImages`, capped). The results file is written to the same folder as `<SubjectID>.<MMddyyyy>.TXT` (UTF-16, via `NSUnicodeStringEncoding`). The images are not in the repo. (SelfAdmin2 writes results to `~/Documents/SelfAdmin Results/<SafeID>.<MMddyyyy>.<HHmm>[.N].TXT` instead, never overwriting.)
 - Trials with `clickCount <= 0` (never completed, e.g. after a timeout) are left out of the report. At the end, each option's break point is also used as the index of the final image shown.
 - Defaults, limits, option IDs and on-screen message formats are in `Constants.h`/`.m`.

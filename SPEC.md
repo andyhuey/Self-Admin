@@ -94,16 +94,17 @@ The session ends when the last trial is done ("Session complete.") or the deadli
 
 1. The session timer stops, and the end time is recorded.
 2. The report is built and written to a file (section 3).
-3. The instructions show "Session complete." or "Session timed out.", then "Data written to ‹full path›" on a new line. The trial number is hidden.
+3. The instructions show "Session complete." or "Session timed out.", then "Data written to ‹full path›" on a new line. The trial number is hidden. In SelfAdmin2, if the write fails, an alert gives the reason and offers **Save As…** (choose another place) or **Don't Save**. Cancelling Save As goes back to the alert. If nothing gets saved, the second line reads "Results were NOT saved." and no file is opened.
 4. Both images are shown again: option 1 shows `drug{b1}.png` and option 2 shows `money{b2}.png`, where b1 and b2 are the break points, capped at 10. (In SelfAdmin2 the image number is the number of choices earned instead; see defect 6.) The choice buttons are not hidden again: after a normal end they stay hidden, but after a timeout during a choice phase they stay visible (and usable, see defect 1).
-5. The standard print dialog opens for the report (section 4).
+5. The standard print dialog opens for the report (section 4). SelfAdmin2 opens the results file in the default app for text files instead.
 
 There is no way to start a new session after this. To run another subject, quit and relaunch the app.
 
 ## 3. Results file
 
-- **Location**: the folder containing `SelfAdmin.app`.
+- **Location**: the folder containing `SelfAdmin.app`. SelfAdmin2: `~/Documents/SelfAdmin Results/`, created if needed.
 - **Name**: `‹SubjectID›.‹MMddyyyy›.TXT`, using the session start date. An existing file with the same name is overwritten.
+- **SelfAdmin2 name**: `‹SubjectID›.‹MMddyyyy›.‹HHmm›.TXT`, using the session start time on a 24-hour clock, for example `XXX.12122026.1430.TXT`. If that name is taken, `.1`, `.2`, … (up to `.999`) is added before `.TXT`; an existing file is never overwritten. In the file name only, the subject ID is cleaned up: `/`, `:`, tabs, newlines and other control characters become `_`; spaces at either end and leading dots are removed; it's cut to 100 characters; and an ID left empty becomes `XXX`. The report inside the file shows the ID exactly as typed. **Save As…** after a write error suggests the name without a suffix, and the save panel asks before replacing a file.
 - **Encoding**: UTF-16 with a byte-order mark (`NSUnicodeStringEncoding`).
 
 Contents:
@@ -133,6 +134,7 @@ Average latency to choose: 2
 
 - A print dialog appears right away for the report: a bold 14 pt centred title "Self-Admin Test Results", a blank line, then the report text in Menlo 14 pt, on a page 480 points wide, scaled to fit the page width.
 - Cancelling the print dialog doesn't affect the file.
+- SelfAdmin2 doesn't print. It opens the results file in the default app for text files (for example TextEdit), and the operator can print from there.
 
 ## 5. Other behaviour
 
@@ -144,10 +146,10 @@ Average latency to choose: 2
 
 These describe what the app actually does; they're probably not intended. They are numbered as in the review findings in `MODERNIZATION_PLAN.md`.
 
-1. **Timeout doesn't stop the click phase.** If time runs out during a click phase, clicks keep counting. Finishing the trial carries on with more trials, and the last trial triggers a second end of session: the report is appended to the first one, rewritten to the same file and printed again. A timeout during a choice phase leaves the choice buttons live, with the same effect.
-2. Same subject ID on the same day **overwrites** the earlier results file. The default ID `XXX` makes this likely.
-3. **Write errors are ignored**: "Data written to…" is shown even if the write failed (for example, if the app's folder is read-only).
-4. Printing throws on 10.4/10.5, where Menlo isn't installed.
+1. **Timeout doesn't stop the click phase.** If time runs out during a click phase, clicks keep counting. Finishing the trial carries on with more trials, and the last trial triggers a second end of session: the report is appended to the first one, rewritten to the same file and printed again (in SelfAdmin2, opened again). A timeout during a choice phase leaves the choice buttons live, with the same effect.
+2. Same subject ID on the same day **overwrites** the earlier results file. The default ID `XXX` makes this likely. Fixed in SelfAdmin2 (time in the name, `.1`/`.2` suffixes, cleaned-up subject ID).
+3. **Write errors are ignored**: "Data written to…" is shown even if the write failed (for example, if the app's folder is read-only). Fixed in SelfAdmin2: it saves to `~/Documents/SelfAdmin Results/` and handles write errors as described in 2.6.
+4. Printing throws on 10.4/10.5, where Menlo isn't installed. Not applicable to SelfAdmin2, which no longer prints.
 5. Quitting mid-session loses all data.
 6. The final images use the **break point** (a click count) as the image number, so with any normal PR schedule they show image 10. **Intended** (confirmed 2026-12-12): the number of choices earned for that option, meaning its completed trials, capped at 10. That matches how the images move on during the session. A choice cut short by a timeout doesn't count. Fixed in SelfAdmin2.
 7. Latency is rounded to whole seconds, and the average latency uses whole-number division.
@@ -161,4 +163,6 @@ These describe what the app actually does; they're probably not intended. They a
 - Closing the trial window doesn't release it (a fix for an ARC crash).
 - The two typos above are fixed.
 - The final images show the number of choices earned (defect 6).
+- Results go to `~/Documents/SelfAdmin Results/` as `ID.MMddyyyy.HHmm.TXT`, never overwriting (defect 2), and write errors are reported with a chance to save somewhere else (defect 3).
+- No printing: at the end, the results file opens in the default app for text files (`NSWorkspace openURL:`). `PrintView` was removed.
 - Otherwise, every behaviour and defect above is unchanged. Phase 4 of `MODERNIZATION_PLAN.md` will fix the defects; when it does, update this spec.

@@ -10,7 +10,6 @@
 #import "SelfAdminModel.h"
 #import "TrialData.h"
 #import "TrialWindowView.h"
-#import "PrintView.h"
 
 @interface TrialController ()
 
@@ -147,9 +146,18 @@
 	self.saModel.sessionStartTime = sessionStartTime;
 	self.saModel.sessionEndTime = [NSDate date];
 
-	NSString *fileName = [self.saModel writeResultsToFile];
-	self.instructionFld.stringValue =
-		[NSString stringWithFormat:@"%@\nData written to %@", instFldVal, fileName];
+	NSError *error = nil;
+	NSString *fileName = [self.saModel writeResultsToFile:&error];
+	if (fileName == nil) {
+		fileName = [self saveResultsAfterError:error];
+	}
+	if (fileName != nil) {
+		self.instructionFld.stringValue =
+			[NSString stringWithFormat:@"%@\nData written to %@", instFldVal, fileName];
+	} else {
+		self.instructionFld.stringValue =
+			[NSString stringWithFormat:@"%@\nResults were NOT saved.", instFldVal];
+	}
 
 	// show the final images: one step per choice earned (completed trial),
 	// the same way the images advance during the session
@@ -160,8 +168,41 @@
 
 	[self.trialNoFld setHidden:YES];
 
-	PrintView *prView = [[PrintView alloc] init];
-	[prView printResults: self.saModel.rptData];
+	// open the results file in the default app for text files
+	if (fileName != nil) {
+		[[NSWorkspace sharedWorkspace] openURL: [NSURL fileURLWithPath: fileName]];
+	}
+}
+
+// The results file couldn't be written: say why and let the operator pick
+// another place, until it's saved or they choose not to save.
+// Returns the path written, or nil if they gave up.
+-(NSString *) saveResultsAfterError:(NSError *)error {
+	while (YES) {
+		NSAlert *alert = [[NSAlert alloc] init];
+		alert.alertStyle = NSAlertStyleCritical;
+		alert.messageText = @"The results file couldn't be saved.";
+		alert.informativeText = [NSString stringWithFormat:
+			@"%@\n\nChoose another location, or the results from this session will be lost.",
+			error.localizedDescription];
+		[alert addButtonWithTitle:@"Save As…"];
+		[alert addButtonWithTitle:@"Don't Save"];
+		if ([alert runModal] != NSAlertFirstButtonReturn) {
+			return nil;
+		}
+
+		NSSavePanel *panel = [NSSavePanel savePanel];
+		panel.nameFieldStringValue = [self.saModel resultsFileName];
+		if ([panel runModal] != NSModalResponseOK) {
+			continue;	// back to the alert
+		}
+		NSString *path = panel.URL.path;
+		NSError *saveError = nil;
+		if ([self.saModel writeReportToPath:path error:&saveError]) {
+			return path;
+		}
+		error = saveError;
+	}
 }
 
 -(void) endCurrentTrial {

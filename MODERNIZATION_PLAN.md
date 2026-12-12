@@ -38,8 +38,8 @@ Done 2026-12-12. Differences from the steps below: the xib was converted to the 
 
 ## Phase 4: Fix the review findings (test-first, on top of the engine)
 1. Session stops at timeout: engine `finished` state; UI hides the buttons and stops counting.
-2. and 3. Results files: save to a chosen, remembered folder (default `~/Documents/SelfAdmin Results/`); never overwrite (add the time to the name, e.g. `ID_2026-12-07_1430`); check write errors and show an alert on failure; make the subject ID safe for file names.
-4. Printing: `monospacedSystemFontOfSize:` instead of Menlo; use `NSPrintInfo.sharedPrintInfo` and drop the `NSDocument` subclass.
+2. and 3. Results files: save to a chosen, remembered folder (default `~/Documents/SelfAdmin Results/`); never overwrite (add the time to the name, e.g. `ID_2026-12-07_1430`); check write errors and show an alert on failure; make the subject ID safe for file names. Done 2026-12-12: saving to `~/Documents/SelfAdmin Results/` (fixed, no chooser yet), and on a write error an alert with Save As… / Don't Save. Also done: name `ID.MMddyyyy.HHmm.TXT` with `.1`, `.2`… instead of overwriting, and a subject ID cleaned up for file names. Still to do: a folder chooser.
+4. Printing: dropped 2026-12-12. Instead of printing, the app opens the results file in the default app for text files; `PrintView` was removed.
 5. Quit mid-session: confirm in `applicationShouldTerminate:`; write partial results on quit.
 6. Final images: use choices earned (completed trials per option), not click count. Done 2026-12-12.
 7. and 8. Latency precision and typos (`Constants.m` "left of the right option", `SetupController.m` "mising").
@@ -56,9 +56,9 @@ Done 2026-12-12. Differences from the steps below: the xib was converted to the 
 
 ## Review findings (2026-12-07, against the 2011 code)
 1. Session doesn't stop at timeout; can continue and write/print a duplicated report.
-2. Same subject ID on the same day silently overwrites the results file (default ID `XXX`).
-3. Write errors ignored; "Data written to…" shown even on failure; file saved next to the app.
-4. Printing throws on 10.4/10.5 (Menlo font missing).
+2. Same subject ID on the same day silently overwrites the results file (default ID `XXX`). Fixed in SelfAdmin2.
+3. Write errors ignored; "Data written to…" shown even on failure; file saved next to the app. Fixed in SelfAdmin2.
+4. Printing throws on 10.4/10.5 (Menlo font missing). Moot in SelfAdmin2: printing removed.
 5. Quitting mid-session loses all data.
 6. Final images indexed by click count rather than choices, so they nearly always show image 10. Fixed in SelfAdmin2.
 7. Latency rounded to whole seconds; average uses integer division.
@@ -70,4 +70,4 @@ Done 2026-12-12. Differences from the steps below: the xib was converted to the 
 
 ## Verification
 - Each phase: clean `xcodebuild build` with zero warnings; `xcodebuild test` passing from Phase 3 on.
-- Manual run of a short session (1-minute length, 3 trials, small PR values) covering normal completion, timeout while choosing, timeout while clicking, quit mid-session, two sessions with the same ID on the same day, and an unwritable output folder; check the report, CSV and printout.
+- Manual run of a short session (1-minute length, 3 trials, small PR values) covering normal completion, timeout while choosing, timeout while clicking, quit mid-session, two sessions with the same ID on the same day, and an unwritable output folder; check the report and CSV, and that the results file opens.

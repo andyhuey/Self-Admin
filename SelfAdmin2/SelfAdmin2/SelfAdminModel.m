@@ -73,7 +73,7 @@
 	return [[NSBundle mainBundle] pathForResource:name ofType:nil inDirectory:@"images"];
 }
 
--(NSString *) writeResultsToFile {
+-(NSString *) writeResultsToFile: (NSError **)error {
 	NSMutableString *rpt = self.rptData;
 	[rpt appendFormat:@"Data Summary for subject ID %@\n", self.subjectID];
 
@@ -127,21 +127,90 @@
 	[rpt appendFormat:@"[1] %@ break point: %ld\n", self.label1, (long)self.breakPt1];
 	[rpt appendFormat:@"[2] %@ break point: %ld\n", self.label2, (long)self.breakPt2];
 
-	NSString *path = [[[NSBundle mainBundle] bundlePath] stringByDeletingLastPathComponent];
+	NSFileManager *fm = [NSFileManager defaultManager];
+	NSURL *docs = [fm URLForDirectory:NSDocumentDirectory inDomain:NSUserDomainMask
+					appropriateForURL:nil create:YES error:error];
+	if (docs == nil) {
+		return nil;
+	}
+	NSURL *folder = [docs URLByAppendingPathComponent:ResultsFolderName isDirectory:YES];
+	if (![fm createDirectoryAtURL:folder withIntermediateDirectories:YES attributes:nil error:error]) {
+		return nil;
+	}
 
+	// Never overwrite: if the name is taken, try ID.date.time.1.TXT, .2, ...
+	// Writing "without overwriting" makes the existence check and the write
+	// one step, so two sessions can't claim the same name.
+	NSData *data = [self.rptData dataUsingEncoding:NSUnicodeStringEncoding];
+	NSString *baseName = [self resultsBaseName];
+	for (NSInteger n = 0; n <= MaxResultsFileSuffix; n++) {
+		NSString *name = (n == 0)
+			? [baseName stringByAppendingString:@".TXT"]
+			: [NSString stringWithFormat:@"%@.%ld.TXT", baseName, (long)n];
+		NSString *path = [folder.path stringByAppendingPathComponent:name];
+		NSError *writeError = nil;
+		if ([data writeToFile:path options:NSDataWritingWithoutOverwriting error:&writeError]) {
+			return path;
+		}
+		if (!([writeError.domain isEqualToString:NSCocoaErrorDomain]
+			  && writeError.code == NSFileWriteFileExistsError)) {
+			if (error) *error = writeError;
+			return nil;
+		}
+	}
+	if (error) {
+		*error = [NSError errorWithDomain:NSCocoaErrorDomain code:NSFileWriteFileExistsError
+								 userInfo:@{ NSLocalizedDescriptionKey:
+		  [NSString stringWithFormat:@"Too many results files named %@.", baseName] }];
+	}
+	return nil;
+}
+
+// "ID.MMddyyyy.HHmm" from the cleaned-up subject ID and the session start
+// (24-hour time).
+-(NSString *) resultsBaseName {
 	NSDateFormatter *fmtFN = [[NSDateFormatter alloc] init];
-	[fmtFN setDateFormat:@"MMddyyyy"];
+	fmtFN.locale = [NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"];
+	[fmtFN setDateFormat:@"MMddyyyy.HHmm"];
+	return [NSString stringWithFormat:@"%@.%@",
+			[SelfAdminModel fileNameSafeSubjectID:self.subjectID],
+			[fmtFN stringFromDate: self.sessionStartTime]];
+}
 
-	NSString *fileName = [NSString stringWithFormat:@"%@/%@.%@.TXT",
-						  path, self.subjectID, [fmtFN stringFromDate: self.sessionStartTime]];
+-(NSString *) resultsFileName {
+	return [[self resultsBaseName] stringByAppendingString:@".TXT"];
+}
 
-	NSError *error;
-	[rpt writeToFile: fileName
-		  atomically:YES
-			encoding:NSUnicodeStringEncoding
-			   error:&error];
++(NSString *) fileNameSafeSubjectID: (NSString *)subjectID {
+	// "/" and ":" are the separators macOS forbids in names; control
+	// characters (tabs, newlines, ...) are replaced too.
+	NSMutableCharacterSet *bad = [NSMutableCharacterSet controlCharacterSet];
+	[bad formUnionWithCharacterSet:[NSCharacterSet newlineCharacterSet]];
+	[bad addCharactersInString:@"/:"];
+	NSArray *parts = [(subjectID ?: @"") componentsSeparatedByCharactersInSet:bad];
+	NSString *safe = [parts componentsJoinedByString:@"_"];
 
-	return fileName;
+	// No leading/trailing spaces, and no leading dots (they hide the file).
+	safe = [safe stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
+	while ([safe hasPrefix:@"."]) {
+		safe = [safe substringFromIndex:1];
+	}
+
+	// Keep the whole name well under the 255-byte limit.
+	if (safe.length > MaxSubjectIDFileNameLength) {
+		// cut at a character boundary (don't split an emoji or accent)
+		NSRange r = [safe rangeOfComposedCharacterSequenceAtIndex:MaxSubjectIDFileNameLength];
+		safe = [safe substringToIndex:r.location];
+	}
+
+	return (safe.length > 0) ? safe : DefaultSubjectID;
+}
+
+-(BOOL) writeReportToPath: (NSString *)path error: (NSError **)error {
+	return [self.rptData writeToFile: path
+						  atomically:YES
+							encoding:NSUnicodeStringEncoding
+							   error:error];
 }
 
 @end

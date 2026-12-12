@@ -32,6 +32,17 @@
 -(BOOL) isPrArrayValid;
 -(BOOL) isPrArrayProgressive;
 -(NSString *) imagePathForOption: (SAOption)option index: (NSInteger)index;
--(NSString *) writeResultsToFile;
+// Builds the report and writes it to ~/Documents/SelfAdmin Results/,
+// never overwriting an existing file (adds .1, .2, ... instead).
+// Returns the path written, or nil (with *error set) if the write failed.
+-(NSString *) writeResultsToFile: (NSError **)error;
+// The results file's name without any .1/.2 suffix (no folder),
+// e.g. "XXX.12122026.1430.TXT".
+-(NSString *) resultsFileName;
+// The subject ID with characters macOS can't have in a file name replaced
+// by "_", leading dots and outer spaces removed, and cut to a safe length.
++(NSString *) fileNameSafeSubjectID: (NSString *)subjectID;
+// Writes the already-built report to the given path.
+-(BOOL) writeReportToPath: (NSString *)path error: (NSError **)error;
 
 @end

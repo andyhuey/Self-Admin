@@ -8,7 +8,6 @@
 /* Begin PBXBuildFile section */
 		5A0000000000000000000025 /* Constants.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000014 /* Constants.m */; };
 		5A0000000000000000000026 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000015 /* main.m */; };
-		5A0000000000000000000027 /* PrintView.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000016 /* PrintView.m */; };
 		5A0000000000000000000028 /* SelfAdminAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000017 /* SelfAdminAppDelegate.m */; };
 		5A0000000000000000000029 /* SelfAdminModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000018 /* SelfAdminModel.m */; };
 		5A000000000000000000002A /* SetupController.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000019 /* SetupController.m */; };
@@ -23,7 +22,6 @@
 		5A0000000000000000000005 /* SelfAdmin2.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SelfAdmin2.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5A0000000000000000000014 /* Constants.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Constants.m; sourceTree = "<group>"; };
 		5A0000000000000000000015 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
-		5A0000000000000000000016 /* PrintView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PrintView.m; sourceTree = "<group>"; };
 		5A0000000000000000000017 /* SelfAdminAppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SelfAdminAppDelegate.m; sourceTree = "<group>"; };
 		5A0000000000000000000018 /* SelfAdminModel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SelfAdminModel.m; sourceTree = "<group>"; };
 		5A0000000000000000000019 /* SetupController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SetupController.m; sourceTree = "<group>"; };
@@ -31,7 +29,6 @@
 		5A000000000000000000001B /* TrialData.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TrialData.m; sourceTree = "<group>"; };
 		5A000000000000000000001C /* TrialWindowView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TrialWindowView.m; sourceTree = "<group>"; };
 		5A000000000000000000001D /* Constants.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Constants.h; sourceTree = "<group>"; };
-		5A000000000000000000001E /* PrintView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PrintView.h; sourceTree = "<group>"; };
 		5A000000000000000000001F /* SelfAdminAppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SelfAdminAppDelegate.h; sourceTree = "<group>"; };
 		5A0000000000000000000020 /* SelfAdminModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SelfAdminModel.h; sourceTree = "<group>"; };
 		5A0000000000000000000021 /* SetupController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SetupController.h; sourceTree = "<group>"; };
@@ -76,8 +73,6 @@
 				5A0000000000000000000015 /* main.m */,
 				5A000000000000000000001D /* Constants.h */,
 				5A0000000000000000000014 /* Constants.m */,
-				5A000000000000000000001E /* PrintView.h */,
-				5A0000000000000000000016 /* PrintView.m */,
 				5A000000000000000000001F /* SelfAdminAppDelegate.h */,
 				5A0000000000000000000017 /* SelfAdminAppDelegate.m */,
 				5A0000000000000000000020 /* SelfAdminModel.h */,
@@ -161,7 +156,6 @@
 			files = (
 				5A0000000000000000000025 /* Constants.m in Sources */,
 				5A0000000000000000000026 /* main.m in Sources */,
-				5A0000000000000000000027 /* PrintView.m in Sources */,
 				5A0000000000000000000028 /* SelfAdminAppDelegate.m in Sources */,
 				5A0000000000000000000029 /* SelfAdminModel.m in Sources */,
 				5A000000000000000000002A /* SetupController.m in Sources */,

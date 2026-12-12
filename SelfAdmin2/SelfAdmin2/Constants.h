@@ -26,3 +26,6 @@ extern NSInteger const NumberOfImages;
 extern NSString * const ChoiceInstructionMsg;
 extern NSString * const TrialInstructionMsg;
 extern NSString * const TimeRemMsg;
+extern NSString * const ResultsFolderName;
+extern NSInteger const MaxResultsFileSuffix;
+extern NSUInteger const MaxSubjectIDFileNameLength;

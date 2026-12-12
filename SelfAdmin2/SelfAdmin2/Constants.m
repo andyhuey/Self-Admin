@@ -20,5 +20,9 @@ NSString * const ChoiceInstructionMsg =
 NSString * const TrialInstructionMsg =
 	@"You have selected the %@ option. Please respond by clicking the mouse.";
 
+NSString * const ResultsFolderName = @"SelfAdmin Results";	// in ~/Documents
+NSInteger const MaxResultsFileSuffix = 999;			// ID.date.time.999.TXT
+NSUInteger const MaxSubjectIDFileNameLength = 100;	// UTF-16 units
+
 NSString * const TimeRemMsg =
 	@"Time Remaining: %02ld:%02ld";
