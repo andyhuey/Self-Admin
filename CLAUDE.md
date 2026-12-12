@@ -8,7 +8,12 @@ SelfAdmin is a small Cocoa (Objective-C) Mac app from 2011 that runs a progressi
 
 The repo was converted from Mercurial (`.hgignore` is still present alongside `.gitignore`). There are no tests, no README and no lint setup.
 
-## Build
+## Two versions
+
+- `SelfAdmin/` is the original 2011 app. Leave it untouched; everything below about build settings, manual retain/release and the 10.4 target applies only to it.
+- `SelfAdmin2/` is the modernized version (see `MODERNIZATION_PLAN.md`): `SelfAdmin2/SelfAdmin2.xcodeproj`, macOS 13+, ARC, `@property`, Objective-C for now. Same classes and flow as described under Architecture. Build: `xcodebuild -project SelfAdmin2/SelfAdmin2.xcodeproj -scheme SelfAdmin2 -derivedDataPath SelfAdmin2/build build`. It bundles the repo's `images/` folder (placeholders made by `tools/make_placeholder_images.swift`); an `images/` folder next to the app overrides them.
+
+## Build (SelfAdmin, 2011)
 
 - The Xcode project is `SelfAdmin/SelfAdmin.xcodeproj` (old Xcode 3 format, with `andrew.pbxuser` / `.mode1v3` user files).
 - Build settings target legacy systems on purpose: `SDKROOT = macosx10.6`, `MACOSX_DEPLOYMENT_TARGET = 10.4`, `GCC_VERSION = 4.0`, `ARCHS = ppc + 32-bit Intel`. The last commits were about getting it to run on PPC / Mac OS X 10.4 Tiger. A modern Xcode will not build it as configured; ask before "modernizing" these settings, since 10.4/PPC support was deliberate.

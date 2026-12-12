@@ -1,0 +1,352 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+/* Begin PBXBuildFile section */
+		5A0000000000000000000025 /* Constants.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000014 /* Constants.m */; };
+		5A0000000000000000000026 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000015 /* main.m */; };
+		5A0000000000000000000027 /* PrintView.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000016 /* PrintView.m */; };
+		5A0000000000000000000028 /* SelfAdminAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000017 /* SelfAdminAppDelegate.m */; };
+		5A0000000000000000000029 /* SelfAdminModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000018 /* SelfAdminModel.m */; };
+		5A000000000000000000002A /* SetupController.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000019 /* SetupController.m */; };
+		5A000000000000000000002B /* TrialController.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A000000000000000000001A /* TrialController.m */; };
+		5A000000000000000000002C /* TrialData.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A000000000000000000001B /* TrialData.m */; };
+		5A000000000000000000002D /* TrialWindowView.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A000000000000000000001C /* TrialWindowView.m */; };
+		5A0000000000000000000011 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000010 /* MainMenu.xib */; };
+		5A0000000000000000000013 /* images in Resources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000012 /* images */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		5A0000000000000000000005 /* SelfAdmin2.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SelfAdmin2.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A0000000000000000000014 /* Constants.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Constants.m; sourceTree = "<group>"; };
+		5A0000000000000000000015 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		5A0000000000000000000016 /* PrintView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PrintView.m; sourceTree = "<group>"; };
+		5A0000000000000000000017 /* SelfAdminAppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SelfAdminAppDelegate.m; sourceTree = "<group>"; };
+		5A0000000000000000000018 /* SelfAdminModel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SelfAdminModel.m; sourceTree = "<group>"; };
+		5A0000000000000000000019 /* SetupController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SetupController.m; sourceTree = "<group>"; };
+		5A000000000000000000001A /* TrialController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TrialController.m; sourceTree = "<group>"; };
+		5A000000000000000000001B /* TrialData.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TrialData.m; sourceTree = "<group>"; };
+		5A000000000000000000001C /* TrialWindowView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TrialWindowView.m; sourceTree = "<group>"; };
+		5A000000000000000000001D /* Constants.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Constants.h; sourceTree = "<group>"; };
+		5A000000000000000000001E /* PrintView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PrintView.h; sourceTree = "<group>"; };
+		5A000000000000000000001F /* SelfAdminAppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SelfAdminAppDelegate.h; sourceTree = "<group>"; };
+		5A0000000000000000000020 /* SelfAdminModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SelfAdminModel.h; sourceTree = "<group>"; };
+		5A0000000000000000000021 /* SetupController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SetupController.h; sourceTree = "<group>"; };
+		5A0000000000000000000022 /* TrialController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TrialController.h; sourceTree = "<group>"; };
+		5A0000000000000000000023 /* TrialData.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TrialData.h; sourceTree = "<group>"; };
+		5A0000000000000000000024 /* TrialWindowView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TrialWindowView.h; sourceTree = "<group>"; };
+		5A0000000000000000000010 /* MainMenu.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainMenu.xib; sourceTree = "<group>"; };
+		5A0000000000000000000012 /* images */ = {isa = PBXFileReference; lastKnownFileType = folder; name = images; path = ../images; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5A0000000000000000000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5A0000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				5A0000000000000000000003 /* SelfAdmin2 */,
+				5A0000000000000000000012 /* images */,
+				5A0000000000000000000004 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5A0000000000000000000004 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5A0000000000000000000005 /* SelfAdmin2.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5A0000000000000000000003 /* SelfAdmin2 */ = {
+			isa = PBXGroup;
+			children = (
+				5A0000000000000000000015 /* main.m */,
+				5A000000000000000000001D /* Constants.h */,
+				5A0000000000000000000014 /* Constants.m */,
+				5A000000000000000000001E /* PrintView.h */,
+				5A0000000000000000000016 /* PrintView.m */,
+				5A000000000000000000001F /* SelfAdminAppDelegate.h */,
+				5A0000000000000000000017 /* SelfAdminAppDelegate.m */,
+				5A0000000000000000000020 /* SelfAdminModel.h */,
+				5A0000000000000000000018 /* SelfAdminModel.m */,
+				5A0000000000000000000021 /* SetupController.h */,
+				5A0000000000000000000019 /* SetupController.m */,
+				5A0000000000000000000022 /* TrialController.h */,
+				5A000000000000000000001A /* TrialController.m */,
+				5A0000000000000000000023 /* TrialData.h */,
+				5A000000000000000000001B /* TrialData.m */,
+				5A0000000000000000000024 /* TrialWindowView.h */,
+				5A000000000000000000001C /* TrialWindowView.m */,
+				5A0000000000000000000010 /* MainMenu.xib */,
+			);
+			path = SelfAdmin2;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5A0000000000000000000006 /* SelfAdmin2 */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A000000000000000000000B /* Build configuration list for PBXNativeTarget "SelfAdmin2" */;
+			buildPhases = (
+				5A0000000000000000000007 /* Sources */,
+				5A0000000000000000000008 /* Frameworks */,
+				5A0000000000000000000009 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SelfAdmin2;
+			productName = SelfAdmin2;
+			productReference = 5A0000000000000000000005 /* SelfAdmin2.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5A0000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2700;
+				ORGANIZATIONNAME = "Andrew Huey";
+			};
+			buildConfigurationList = 5A000000000000000000000A /* Build configuration list for PBXProject "SelfAdmin2" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 5A0000000000000000000002;
+			productRefGroup = 5A0000000000000000000004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5A0000000000000000000006 /* SelfAdmin2 */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5A0000000000000000000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A0000000000000000000011 /* MainMenu.xib in Resources */,
+				5A0000000000000000000013 /* images in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5A0000000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A0000000000000000000025 /* Constants.m in Sources */,
+				5A0000000000000000000026 /* main.m in Sources */,
+				5A0000000000000000000027 /* PrintView.m in Sources */,
+				5A0000000000000000000028 /* SelfAdminAppDelegate.m in Sources */,
+				5A0000000000000000000029 /* SelfAdminModel.m in Sources */,
+				5A000000000000000000002A /* SetupController.m in Sources */,
+				5A000000000000000000002B /* TrialController.m in Sources */,
+				5A000000000000000000002C /* TrialData.m in Sources */,
+				5A000000000000000000002D /* TrialWindowView.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		5A000000000000000000000C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				ONLY_ACTIVE_ARCH = YES;
+			};
+			name = Debug;
+		};
+		5A000000000000000000000D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+			};
+			name = Release;
+		};
+		5A000000000000000000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = SelfAdmin2;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright 2011 EVI. All rights reserved.";
+				INFOPLIST_KEY_NSMainNibFile = MainMenu;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.andrewhuey.SelfAdmin2;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		5A000000000000000000000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = SelfAdmin2;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright 2011 EVI. All rights reserved.";
+				INFOPLIST_KEY_NSMainNibFile = MainMenu;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.andrewhuey.SelfAdmin2;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5A000000000000000000000A /* Build configuration list for PBXProject "SelfAdmin2" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A000000000000000000000C /* Debug */,
+				5A000000000000000000000D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5A000000000000000000000B /* Build configuration list for PBXNativeTarget "SelfAdmin2" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A000000000000000000000E /* Debug */,
+				5A000000000000000000000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5A0000000000000000000001 /* Project object */;
+}

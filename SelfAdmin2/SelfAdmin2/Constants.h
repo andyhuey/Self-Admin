@@ -1,0 +1,29 @@
+//
+//  Constants.h
+//  SelfAdmin
+//
+//  Created by Andrew Huey on 3/12/11.
+//  Copyright 2011 EVI. All rights reserved.
+//
+
+#import <Cocoa/Cocoa.h>
+
+// The two options the subject chooses between. Internally option 1 is "drug"
+// and option 2 is "money"; the on-screen labels are set by the operator.
+// The raw values are written to the results file.
+typedef NS_ENUM(NSInteger, SAOption) {
+	SAOptionNone = -1,
+	SAOptionDrug = 1,
+	SAOptionMoney = 2,
+};
+
+extern NSString * const DefaultSubjectID;
+extern NSInteger const DefaultSessionLength;
+extern NSInteger const DefaultNumOfTrials;
+extern NSInteger const MaxSessionLength;
+extern NSInteger const MaxNumOfTrials;
+extern NSInteger const NumberOfImages;
+
+extern NSString * const ChoiceInstructionMsg;
+extern NSString * const TrialInstructionMsg;
+extern NSString * const TimeRemMsg;

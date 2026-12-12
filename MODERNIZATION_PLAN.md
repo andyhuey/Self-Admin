@@ -1,6 +1,6 @@
 # Plan: Modernize SelfAdmin for current Macs
 
-Status: proposed, not started (written 2026-12-07).
+Status: Phase 1 done 2026-12-12 (written 2026-12-07). Known bugs from the review are still present; see Phase 4.
 
 ## Context
 
@@ -14,7 +14,8 @@ Decisions:
 
 Verified: Xcode 27 reads the existing project (`xcodebuild -list` works) and compiles the 2011 `MainMenu.xib` cleanly, so the UI can be reused.
 
-## Phase 1: Create SelfAdmin2 and get it building (no behaviour change)
+## Phase 1: Create SelfAdmin2 and get it building (no behaviour change) — done
+Done 2026-12-12. Differences from the steps below: the xib was converted to the current format (`ibtool --upgrade`), the Trial window no longer releases itself when closed (ARC crash), and the repo's `images/` are bundled into the app, with an `images/` folder next to the app taking priority (pulled forward from Phase 4).
 - Create a fresh macOS App project (Objective-C, xib-based, no SwiftUI) in `SelfAdmin2/` with current Xcode, rather than upgrading the 2011 project file. Copy in the `.h`/`.m` sources, `Constants`, and `English.lproj/MainMenu.xib` from `SelfAdmin/`.
 - Settings: standard archs (arm64 + x86_64), macOS SDK, deployment target 13.0, ARC on.
 - `.gitignore`: add `SelfAdmin2/build/`, `xcuserdata/`, `DerivedData/`.
@@ -52,7 +53,6 @@ Verified: Xcode 27 reads the existing project (`xcodebuild -list` works) and com
 - ~~Where are the `drug0–10.png` / `money0–10.png` images?~~ The originals are lost. Placeholder images (450×350, "DRUG 0"…"MONEY 10") are in `images/`, made by `swift tools/make_placeholder_images.swift`. To use them with the old app, copy `images/` next to `SelfAdmin.app`.
 - What should the final images show (review finding 6)?
 - Distribution: only this Mac, or other lab Macs (then signing and notarization)?
-- Update `CLAUDE.md` once `SelfAdmin2/` exists to describe both folders.
 
 ## Review findings (2026-12-07, against the 2011 code)
 1. Session doesn't stop at timeout; can continue and write/print a duplicated report.
