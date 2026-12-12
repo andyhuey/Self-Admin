@@ -1,0 +1,162 @@
+# SelfAdmin (2011): behaviour spec
+
+This spec describes the original 2011 app in this folder. It was worked out from the source on 2026-12-12. It describes what the app does, not what it should do. Where the code looks like it does something by mistake, the spec says so in [Known defects](#known-defects). The review findings in `../MODERNIZATION_PLAN.md` have more detail.
+
+The current version, SelfAdmin2, is described in [`../SPEC.md`](../SPEC.md). It fixes all the defects listed here.
+
+Words used here:
+
+- **Option 1 / option 2**: the two things the subject can work for. The code calls them "drug" (1) and "money" (2). The operator sets the on-screen label for each.
+- **PR value**: progressive-ratio value, the number of mouse clicks needed to earn a choice.
+- **Break point**: for each option, the highest number of clicks the subject completed for it in one trial.
+
+## 1. Launch and setup
+
+At launch the app shows only the **SelfAdmin Setup** window. The trial window is hidden.
+
+### 1.1 Session fields
+
+| Field | Default | Allowed values |
+| --- | --- | --- |
+| Label 1 | `DRUG` | any text, including empty |
+| Label 2 | `MONEY` | any text, including empty |
+| Subject ID | `XXX` | at least 1 character |
+| Session length (min) | 30 | 1–100, with a stepper |
+| Number of trials | 10 | 1–100, with a stepper |
+
+The PR table and the **OK** button start out disabled.
+
+**Cancel** quits the app at any point during setup.
+
+**Next >>** checks the fields. If the number of trials or the session length is out of range, or the subject ID is empty, nothing happens and no message is shown. Otherwise:
+
+1. The values are saved, and one empty row per trial is created.
+2. The PR table fills with one row per trial: column "Trial #" (1…N) and column "Ratio Value" (empty).
+3. The PR table and **OK** are enabled. The session fields, steppers and **Next >>** are disabled for good; you can't go back.
+
+### 1.2 PR table
+
+- Clicking a row starts editing its Ratio Value. Values are whole numbers from 0 to 99999.
+- Every Ratio Value starts out empty.
+- On Mac OS X 10.5 and later, entering a value that differs from the old one moves editing to the next row automatically. On 10.4 it doesn't.
+- The Ratio Value column is narrow (41 points), so its header may be cut off ("Ratio Va…"), as it is when the same layout runs on current macOS.
+
+### 1.3 OK
+
+1. The cell being edited is committed.
+2. **Validity check**: every row needs a value from 1 to 99998. If any row is empty or out of range, an alert says "Invalid or mising data in list." (sic) with OK, and you stay on setup.
+3. **Progressive check**: each value must be strictly greater than the one before it. If it isn't, an alert says "Non-increasing progressive ratio detected." with **Continue** (go on anyway) and **Cancel** (stay on setup).
+4. The setup window closes and the **Trial** window (1000 × 700) opens.
+
+## 2. Trial window
+
+### 2.1 Start screen
+
+Only a button reading "Click button to begin session." is shown. The images, choice buttons, instructions, timer and trial number are hidden. The choice buttons already show Label 1 (left) and Label 2 (right), sized to fit.
+
+Pressing the button starts the session (2.2) and shows the first choice (2.3).
+
+### 2.2 Session timer
+
+- When the session starts, the start time is recorded and the deadline is set to start + session length.
+- Once a second, "Time Remaining: MM:SS" is updated, rounded down. Before the first tick it shows the placeholder "00:00".
+- The timer keeps running through the choice and click phases; it never pauses.
+- When the deadline passes, the session ends with a timeout (2.6).
+
+### 2.3 Choice phase
+
+Shown: two images (option 1 on the left, option 2 on the right), each option's button under its image, the instructions "Click on the left of the right option to work for either ‹Label 1› or ‹Label 2›." (sic) and the timer. The trial number is hidden.
+
+- Image for option 1: `drug{k}.png`, where k is the number of times option 1 has been chosen so far this session, capped at 10. The same goes for option 2 with `money{k}.png`. So each image moves on by one only when its own option is chosen.
+- Image folder: the `images/` folder next to `SelfAdmin.app`. If a file is missing, that image is left blank and no error is shown.
+- Latency timing starts when this screen appears.
+- Clicks anywhere other than the two buttons are ignored.
+
+Pressing a choice button:
+
+1. Latency = seconds from the screen appearing to the press, rounded to the nearest whole second. It is stored with the choice (1 or 2) under the current trial number.
+2. **Click target**: if this is the option's *k*th choice (counting from 0), the target is the PR value in row *k+1* of the table. Each option climbs the PR list separately from the other option and from the trial number. For example, with PR values 5, 10, 20 and choices 1, 1, 2, the targets are 5, 10 and 5.
+3. The click phase starts.
+
+### 2.4 Click phase
+
+Shown: "Trial # n" (counting from 1), the instructions "You have selected the ‹label› option. Please respond by clicking the mouse." and the timer. The images and choice buttons are hidden.
+
+- Each mouse-down on the window's background counts one click and makes the system beep. Clicks on the instruction text count too (checked by hand in SelfAdmin2, 2026-12-12).
+- When the count reaches the target, the trial ends:
+  - **Rate of response** = clicks ÷ seconds from the choice to the last click (decimal).
+  - **Click count** = clicks made, which equals the target.
+- If trials are left, the next choice phase (2.3) starts at once. Otherwise the session ends as complete (2.6).
+
+### 2.5 Trial count
+
+Every trial ends in a choice. A session has at most *N* trials (the number of trials), so neither option can run past the end of the PR list.
+
+### 2.6 End of session
+
+The session ends when the last trial is done ("Session complete.") or the deadline passes ("Session timed out."). Then:
+
+1. The session timer stops, and the end time is recorded.
+2. The report is built and written to a file (section 3).
+3. The instructions show "Session complete." or "Session timed out.", then "Data written to ‹full path›" on a new line. The trial number is hidden.
+4. Both images are shown again: option 1 shows `drug{b1}.png` and option 2 shows `money{b2}.png`, where b1 and b2 are the break points, capped at 10 (see #6). The choice buttons are not hidden again: after a normal end they stay hidden, but after a timeout during a choice phase they stay visible (and usable, see #1).
+5. The standard print dialog opens for the report (section 4).
+
+There is no way to start a new session after this. To run another subject, quit and relaunch the app.
+
+## 3. Results file
+
+- **Location**: the folder containing `SelfAdmin.app`.
+- **Name**: `‹SubjectID›.‹MMddyyyy›.TXT`, using the session start date. An existing file with the same name is overwritten.
+- **Encoding**: UTF-16 with a byte-order mark (`NSUnicodeStringEncoding`).
+
+Contents:
+
+```
+Data Summary for subject ID ‹SubjectID›
+Session start: MM/dd/yyyy hh:mm:ss AM
+Session end:   MM/dd/yyyy hh:mm:ss PM
+
+Trial #   Choice    PR Value   Rate      Latency
+-------   ------    --------   ----      -------
+    1       1         5        1.23         2
+...
+
+Average rate of response: 1.23
+Average latency to choose: 2
+[1] ‹Label 1› break point: ‹b1›
+[2] ‹Label 2› break point: ‹b2›
+```
+
+- **Rows:** one per **completed** trial (click count > 0). A trial cut short by a timeout is left out, even if its choice was made.
+- **Columns:** trial number (from 1), choice (`1` or `2`), click count (labelled "PR Value", equal to the target), rate (two decimals), latency (whole seconds). Column widths are `%5d %7d %9d`, 8 spaces, rate, `%9d`.
+- **Averages:** the two average lines are written only if at least one trial was completed. Average rate = mean of the per-trial rates. Average latency = the sum of latencies divided by the number of trials, in **whole-number division** (the remainder is dropped).
+- **Break point:** the highest click count among that option's completed trials, or 0 if the option was never completed.
+
+## 4. Printing
+
+- A print dialog appears right away for the report: a bold 14 pt centred title "Self-Admin Test Results", a blank line, then the report text in Menlo 14 pt, on a page 480 points wide, scaled to fit the page width.
+- Cancelling the print dialog doesn't affect the file.
+
+## 5. Other behaviour
+
+- The trial window is fixed at 1000 × 700 (minimum and maximum size are equal). It can be moved, minimized and closed. Closing it doesn't end the session, and the timer keeps running.
+- Quitting during a session (⌘Q) quits at once: nothing is saved and nothing asks for confirmation.
+- The menu bar has the standard Xcode template menus. None are hooked up to app-specific actions; Quit is the only one that matters.
+
+## Known defects
+
+These describe what the app actually does; they're probably not intended. They're numbered as in the review findings in `../MODERNIZATION_PLAN.md`. All are fixed in SelfAdmin2.
+
+- **#1. Timeout doesn't stop the click phase.** If time runs out during a click phase, clicks keep counting. Finishing the trial carries on with more trials, and the last trial triggers a second end of session: the report is appended to the first one, rewritten to the same file and printed again. A timeout during a choice phase leaves the choice buttons live, with the same effect.
+- **#2.** Same subject ID on the same day **overwrites** the earlier results file. The default ID `XXX` makes this likely.
+- **#3. Write errors are ignored**: "Data written to…" is shown even if the write failed (for example, if the app's folder is read-only).
+- **#4.** Printing throws on 10.4/10.5, where Menlo isn't installed.
+- **#5.** Quitting mid-session loses all data.
+- **#6.** The final images use the **break point** (a click count) as the image number, so with any normal PR schedule they show image 10. The intended number (confirmed 2026-12-12) is the number of choices earned for that option, meaning its completed trials, capped at 10. That matches how the images move on during the session.
+- **#7.** Latency is rounded to whole seconds, and the average latency uses whole-number division.
+- **#8.** Typos the subject or operator sees: "left of the right option" and "mising".
+- **#9–#11.** Memory-management slips and format-string mismatches in the code (see the plan); no visible effect in normal use.
+- **#13.** The subject can leave a running session from the keyboard: ⌘W closes the trial window with no way to get it back, while the timer keeps running; ⌘Q quits and loses the data (#5). Closing the setup window with its close button leaves the app running with no windows.
+
+(#12, "clicks on the instruction text may not be counted", turned out not to be a defect: they count.)
