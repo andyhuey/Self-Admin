@@ -24,6 +24,8 @@
 @property (nonatomic, copy) NSDate *sessionEndTime;
 
 -(void) initTrialList;
+// The PR value of each row of trialList (-1 where none is set).
+@property (nonatomic, copy) NSArray<NSNumber *> *prValues;
 -(BOOL) isPrArrayValid;
 -(BOOL) isPrArrayProgressive;
 -(NSString *) imagePathForOption: (SAOption)option index: (NSInteger)index;

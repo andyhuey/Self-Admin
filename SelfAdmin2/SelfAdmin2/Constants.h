@@ -22,6 +22,8 @@ extern NSInteger const DefaultNumOfTrials;
 extern NSInteger const MaxSessionLength;
 extern NSInteger const MaxNumOfTrials;
 extern NSInteger const NumberOfImages;
+extern NSInteger const MaxPrValue;
+extern NSInteger const PRScheduleScale;
 
 extern NSString * const ChoiceInstructionMsg;
 extern NSString * const TrialInstructionMsg;

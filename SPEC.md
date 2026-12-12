@@ -36,6 +36,11 @@ The PR table and the **OK** button start out disabled.
 
 - Clicking a row starts editing its Ratio Value. Values are whole numbers from 0 to 99999.
 - On Mac OS X 10.5 and later, entering a value that differs from the old one moves editing to the next row automatically. On 10.4 it doesn't.
+- In the 2011 app every Ratio Value starts out empty.
+- **SelfAdmin2 starting values.** When Next is pressed, the table is filled in, and the operator can still edit any row:
+  - If the last session that got past OK had the **same number of trials**, its Ratio Values are used again. The list is saved when OK accepts it, so it's remembered between launches.
+  - Otherwise, including the very first run, or a saved list that's damaged or out of range, the **default schedule** (section 1.4) is used.
+- SelfAdmin2's Ratio Value column is wide enough to show its whole header.
 
 ### 1.3 OK
 
@@ -43,6 +48,26 @@ The PR table and the **OK** button start out disabled.
 2. **Validity check**: every row needs a value from 1 to 99998. If any row is empty or out of range, an alert says "Invalid or missing data in list." with OK, and you stay on setup.
 3. **Progressive check**: each value must be strictly greater than the one before it. If it isn't, an alert says "Non-increasing progressive ratio detected." with **Continue** (go on anyway) and **Cancel** (stay on setup).
 4. The setup window closes and the **Trial** window (1000 × 700) opens.
+
+### 1.4 Default PR schedule (SelfAdmin2)
+
+The default is the exponential progressive-ratio series from Richardson & Roberts (1996, *Journal of Neuroscience Methods*), the standard series in progressive-ratio research, multiplied by 10:
+
+> value(n) = 10 × (round(5 × e^(0.2 n)) − 5), for row n = 1, 2, 3, …
+
+| Row | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Clicks | 10 | 20 | 40 | 60 | 90 | 120 | 150 | 200 | 250 | 320 | 400 | 500 |
+
+Why this series, and why ×10:
+
+- **The series** starts easy and gets harder ever faster, which is what finds a break point: the point where the subject stops being willing to work for an option.
+- **The ×10** is because the unscaled series (1, 2, 4, 6, 9, …) was designed for animal lever presses. For a person clicking a mouse, the first ten steps would be trivially easy.
+- **Fit with the defaults:** with 10 trials and 30 minutes, putting every choice on one option needs 10 + 20 + … + 320 = 1,260 clicks. That's tiring but possible: a fast clicker manages roughly 3–5 clicks a second, or about 5,000–9,000 in 30 minutes. It also fits the 11 images per option (0–10).
+- **Long lists:** each option climbs this list separately (section 2.3), so a row is only reached once an option has been chosen that many times.
+- **The limit:** past row 38 (99,860) the series would pass the 99,998 limit. The remaining rows rise in equal steps up to 99,998 (99,862, 99,864, … up to 99,984 at row 100), so every row stays valid and strictly increasing. No one reaches values like that in a session.
+
+The values are set by `PRSchedule` (`PRScheduleScale` and `MaxPrValue` are in `Constants.m`).
 
 ## 2. Trial window
 
@@ -163,6 +188,7 @@ These describe what the app actually does; they're probably not intended. They a
 - The placeholder images in the repo's `images/` folder are bundled into the app. An `images/` folder next to the app takes priority, file by file.
 - Closing the trial window doesn't release it (a fix for an ARC crash).
 - The session ends for good at the timeout (#1): later clicks and choices are ignored.
+- The setup screen starts with the last-used Ratio Values, or the default schedule (sections 1.2 and 1.4).
 - The two typos above are fixed.
 - The final images show the number of choices earned (#6).
 - Results go to `~/Documents/SelfAdmin Results/` as `ID.MMddyyyy.HHmm.TXT`, never overwriting (#2), and write errors are reported with a chance to save somewhere else (#3).

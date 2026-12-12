@@ -34,9 +34,13 @@ Done 2026-12-12, as described below. `SessionEngine`, `ReportWriter` (report tex
 - Move report generation out of `SelfAdminModel writeResultsToFile` into a `ReportWriter` that returns the text; file I/O kept separate.
 - Keep `SetupController`, the xib and the two-window flow.
 
+## Quality-of-life changes (before Phase 3) — done 2026-12-12
+- Setup screen fills in the Ratio Values: the last-used list (saved in user defaults when OK accepts it) if the number of trials matches, otherwise the default schedule, Richardson & Roberts × 10 (`PRSchedule`; see `SPEC.md` 1.4).
+- The Ratio Value column is wide enough for its header.
+
 ## Phase 3: Unit tests (XCTest, in Swift)
 - Add a `SelfAdmin2Tests` target with a bridging header to the ObjC classes.
-- Cover: progressive-ratio list validation; per-option PR indexing (each option climbs the same list independently); click counting and trial completion; timeout while choosing and while clicking ends the session and ignores later input; break-point calculation; report contents; file naming and collision handling.
+- Cover: progressive-ratio list validation; per-option PR indexing (each option climbs the same list independently); click counting and trial completion; timeout while choosing and while clicking ends the session and ignores later input; break-point calculation; report contents; file naming and collision handling; the default PR schedule (valid and increasing for 1–100 trials) and last-used list handling.
 - Run: `xcodebuild test -project SelfAdmin2/SelfAdmin2.xcodeproj -scheme SelfAdmin2 -destination 'platform=macOS'` (prefix with `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer` unless `xcode-select` points at Xcode).
 
 ## Phase 4: Fix the review findings (test-first, on top of the engine)

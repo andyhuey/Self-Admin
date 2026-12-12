@@ -10,6 +10,7 @@
 #import "SelfAdminModel.h"
 #import "TrialData.h"
 #import "Constants.h"
+#import "PRSchedule.h"
 
 @interface SetupController ()
 
@@ -133,8 +134,10 @@
 	self.saModel.sessionLength = nSessionLength;
 	self.saModel.numberOfTrials = nTrials;
 
-	// init the array for the PR values
+	// init the array for the PR values: the list from the last session if
+	// it has the same number of trials, otherwise the default schedule
 	[self.saModel initTrialList];
+	self.saModel.prValues = [PRSchedule initialValuesForCount:nTrials];
 
 	// populate PR list
 	[self.prTableView reloadData];
@@ -163,6 +166,9 @@
 			return;
 		}
 	}
+
+	// start with this list next time
+	[PRSchedule saveLastUsedValues:self.saModel.prValues];
 
 	// pass the model along to TrialController.
 	self.trialCtrl.saModel = self.saModel;

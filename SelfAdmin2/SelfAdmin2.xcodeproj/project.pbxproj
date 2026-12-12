@@ -19,6 +19,7 @@
 		5A0000000000000000000042 /* SessionEngine.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000040 /* SessionEngine.m */; };
 		5A0000000000000000000045 /* ReportWriter.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000043 /* ReportWriter.m */; };
 		5A0000000000000000000048 /* ResultsStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000046 /* ResultsStore.m */; };
+		5A000000000000000000004B /* PRSchedule.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000049 /* PRSchedule.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -46,6 +47,8 @@
 		5A0000000000000000000044 /* ReportWriter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ReportWriter.h; sourceTree = "<group>"; };
 		5A0000000000000000000046 /* ResultsStore.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ResultsStore.m; sourceTree = "<group>"; };
 		5A0000000000000000000047 /* ResultsStore.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ResultsStore.h; sourceTree = "<group>"; };
+		5A0000000000000000000049 /* PRSchedule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PRSchedule.m; sourceTree = "<group>"; };
+		5A000000000000000000004A /* PRSchedule.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PRSchedule.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -100,6 +103,8 @@
 				5A0000000000000000000043 /* ReportWriter.m */,
 				5A0000000000000000000047 /* ResultsStore.h */,
 				5A0000000000000000000046 /* ResultsStore.m */,
+				5A000000000000000000004A /* PRSchedule.h */,
+				5A0000000000000000000049 /* PRSchedule.m */,
 				5A0000000000000000000010 /* MainMenu.xib */,
 			);
 			path = SelfAdmin2;
@@ -180,6 +185,7 @@
 				5A0000000000000000000042 /* SessionEngine.m in Sources */,
 				5A0000000000000000000045 /* ReportWriter.m in Sources */,
 				5A0000000000000000000048 /* ResultsStore.m in Sources */,
+				5A000000000000000000004B /* PRSchedule.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

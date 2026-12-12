@@ -24,11 +24,25 @@
 	}
 }
 
+-(NSArray<NSNumber *> *) prValues {
+	NSMutableArray *values = [NSMutableArray arrayWithCapacity:self.trialList.count];
+	for (TrialData *td in self.trialList) {
+		[values addObject:@(td.prValue)];
+	}
+	return values;
+}
+
+-(void) setPrValues: (NSArray<NSNumber *> *)values {
+	for (NSUInteger i = 0; i < self.trialList.count && i < values.count; i++) {
+		self.trialList[i].prValue = values[i].integerValue;
+	}
+}
+
 -(BOOL) isPrArrayValid {
 	// returns true if array contains valid values
 	for (TrialData *td in self.trialList) {
 		NSInteger iCurrVal = td.prValue;
-		if (iCurrVal <= 0 || iCurrVal >= 99999) {
+		if (iCurrVal <= 0 || iCurrVal > MaxPrValue) {
 			return NO;
 		}
 	}

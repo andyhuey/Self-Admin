@@ -12,6 +12,8 @@ NSInteger const DefaultSessionLength = 30;
 NSInteger const DefaultNumOfTrials = 10;
 NSInteger const MaxSessionLength = 100;
 NSInteger const MaxNumOfTrials = 100;
+NSInteger const MaxPrValue = 99998;		// valid PR values: 1 to this
+NSInteger const PRScheduleScale = 10;	// default schedule = Richardson & Roberts x 10
 NSInteger const NumberOfImages = 11;		// 0 thru 10
 
 NSString * const ChoiceInstructionMsg =
