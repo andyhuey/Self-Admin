@@ -2,8 +2,7 @@
 //  SelfAdminModel.m
 //  SelfAdmin
 //
-//  Created by Andrew Huey on 3/6/11.
-//  Copyright 2011 EVI. All rights reserved.
+//  Copyright 2026 Andrew Huey. All rights reserved.
 //
 
 #import "SelfAdminModel.h"

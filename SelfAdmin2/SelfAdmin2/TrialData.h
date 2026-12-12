@@ -2,8 +2,7 @@
 //  TrialData.h
 //  SelfAdmin
 //
-//  Created by Andrew Huey on 3/12/11.
-//  Copyright 2011 EVI. All rights reserved.
+//  Copyright 2026 Andrew Huey. All rights reserved.
 //
 
 #import <Cocoa/Cocoa.h>

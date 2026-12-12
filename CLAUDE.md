@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 SelfAdmin is a small Cocoa (Objective-C) Mac app from 2011 that runs a progressive-ratio "self-administration" choice experiment: a subject repeatedly chooses between two options (internally "drug" = option 1 and "money" = option 2; the on-screen labels are set by the operator), then clicks the mouse a required number of times to "earn" that choice. Results are written to a text file and printed.
 
-The repo was converted from Mercurial (`.hgignore` is still present alongside `.gitignore`). There are no tests, no README and no lint setup.
+The repo was converted from Mercurial. There are no tests and no lint setup; `README.md` has a short description and a map of the folders.
 
 ## Two versions
 
