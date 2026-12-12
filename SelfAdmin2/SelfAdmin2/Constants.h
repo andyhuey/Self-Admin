@@ -5,7 +5,7 @@
 //  Copyright 2026 Andrew Huey. All rights reserved.
 //
 
-#import <Cocoa/Cocoa.h>
+#import <Foundation/Foundation.h>
 
 // The two options the subject chooses between. Internally option 1 is "drug"
 // and option 2 is "money"; the on-screen labels are set by the operator.

@@ -5,7 +5,7 @@
 //  Copyright 2026 Andrew Huey. All rights reserved.
 //
 
-#import <Cocoa/Cocoa.h>
+#import <Foundation/Foundation.h>
 #import "Constants.h"
 
 // One row of the session: the progressive-ratio value entered for row `index`,
@@ -19,6 +19,9 @@
 @property (nonatomic) NSInteger latency;
 @property (nonatomic) NSInteger clickCount;
 @property (nonatomic, copy) NSNumber *rateOfResponse;
+
+// The subject reached the click target (a trial cut off by the timeout isn't).
+@property (nonatomic, readonly, getter=isCompleted) BOOL completed;
 
 -(instancetype) initWithIndex: (NSInteger) newIndex NS_DESIGNATED_INITIALIZER;
 

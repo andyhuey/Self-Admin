@@ -21,6 +21,10 @@
 	return self;
 }
 
+-(BOOL) isCompleted {
+	return self.clickCount > 0;
+}
+
 -(instancetype) init {
 	return [self initWithIndex:-1];
 }

@@ -78,7 +78,7 @@ Pressing a choice button:
 
 Shown: "Trial # n" (counting from 1), the instructions "You have selected the ‹label› option. Please respond by clicking the mouse." and the timer. The images and choice buttons are hidden.
 
-- Each mouse-down on the window's background counts one click and makes the system beep. Clicks on the text fields may not reach the counter (not tested).
+- Each mouse-down on the window's background counts one click and makes the system beep. Clicks on the instruction text count too (checked by hand, 2026-12-12).
 - When the count reaches the target, the trial ends:
   - **Rate of response** = clicks ÷ seconds from the choice to the last click (decimal).
   - **Click count** = clicks made, which equals the target.
@@ -95,7 +95,7 @@ The session ends when the last trial is done ("Session complete.") or the deadli
 1. The session timer stops, and the end time is recorded.
 2. The report is built and written to a file (section 3).
 3. The instructions show "Session complete." or "Session timed out.", then "Data written to ‹full path›" on a new line. The trial number is hidden. In SelfAdmin2, if the write fails, an alert gives the reason and offers **Save As…** (choose another place) or **Don't Save**. Cancelling Save As goes back to the alert. If nothing gets saved, the second line reads "Results were NOT saved." and no file is opened.
-4. Both images are shown again: option 1 shows `drug{b1}.png` and option 2 shows `money{b2}.png`, where b1 and b2 are the break points, capped at 10. (In SelfAdmin2 the image number is the number of choices earned instead; see defect 6.) The choice buttons are not hidden again: after a normal end they stay hidden, but after a timeout during a choice phase they stay visible (and usable, see defect 1).
+4. Both images are shown again: option 1 shows `drug{b1}.png` and option 2 shows `money{b2}.png`, where b1 and b2 are the break points, capped at 10. (In SelfAdmin2 the image number is the number of choices earned instead; see #6.) The choice buttons are not hidden again: after a normal end they stay hidden, but after a timeout during a choice phase they stay visible (and usable, see #1). SelfAdmin2 hides them.
 5. The standard print dialog opens for the report (section 4). SelfAdmin2 opens the results file in the default app for text files instead.
 
 There is no way to start a new session after this. To run another subject, quit and relaunch the app.
@@ -146,7 +146,7 @@ Average latency to choose: 2
 
 These describe what the app actually does; they're probably not intended. They are numbered as in the review findings in `MODERNIZATION_PLAN.md`.
 
-- **#1. Timeout doesn't stop the click phase.** If time runs out during a click phase, clicks keep counting. Finishing the trial carries on with more trials, and the last trial triggers a second end of session: the report is appended to the first one, rewritten to the same file and printed again. In SelfAdmin2 the doubled report goes to a separate `.1` file, which is opened. A timeout during a choice phase leaves the choice buttons live, with the same effect.
+- **#1. Timeout doesn't stop the click phase.** If time runs out during a click phase, clicks keep counting. Finishing the trial carries on with more trials, and the last trial triggers a second end of session: the report is appended to the first one, rewritten to the same file and printed again. Fixed in SelfAdmin2: once the session has ended, clicks, choices and timer ticks are all ignored, and the choice buttons are hidden. A timeout during a choice phase leaves the choice buttons live, with the same effect.
 - **#2.** Same subject ID on the same day **overwrites** the earlier results file. The default ID `XXX` makes this likely. Fixed in SelfAdmin2 (time in the name, `.1`/`.2` suffixes, cleaned-up subject ID).
 - **#3.** **Write errors are ignored**: "Data written to…" is shown even if the write failed (for example, if the app's folder is read-only). Fixed in SelfAdmin2: it saves to `~/Documents/SelfAdmin Results/` and handles write errors as described in 2.6.
 - **#4.** Printing throws on 10.4/10.5, where Menlo isn't installed. Not applicable to SelfAdmin2, which no longer prints.
@@ -154,7 +154,7 @@ These describe what the app actually does; they're probably not intended. They a
 - **#6.** The final images use the **break point** (a click count) as the image number, so with any normal PR schedule they show image 10. **Intended** (confirmed 2026-12-12): the number of choices earned for that option, meaning its completed trials, capped at 10. That matches how the images move on during the session. A choice cut short by a timeout doesn't count. Fixed in SelfAdmin2.
 - **#7.** Latency is rounded to whole seconds, and the average latency uses whole-number division.
 - **#8.** ~~Typos in "left of the right option" and "mising".~~ Fixed in SelfAdmin2.
-- **#12.** Clicks on the instruction text may not be counted.
+- **#12.** ~~Clicks on the instruction text may not be counted.~~ Not a defect: checked by hand on 2026-12-12, they count.
 - **#13.** The subject can leave a running session from the keyboard: ⌘W closes the trial window with no way to get it back, while the timer keeps running; ⌘Q quits and loses the data (#5). Closing the setup window with its close button leaves the app running with no windows. (Found 2026-12-12.)
 
 ## SelfAdmin2 differences (as of 2026-12-12)
@@ -162,8 +162,9 @@ These describe what the app actually does; they're probably not intended. They a
 - Built for macOS 13+, with ARC.
 - The placeholder images in the repo's `images/` folder are bundled into the app. An `images/` folder next to the app takes priority, file by file.
 - Closing the trial window doesn't release it (a fix for an ARC crash).
+- The session ends for good at the timeout (#1): later clicks and choices are ignored.
 - The two typos above are fixed.
-- The final images show the number of choices earned (defect 6).
-- Results go to `~/Documents/SelfAdmin Results/` as `ID.MMddyyyy.HHmm.TXT`, never overwriting (defect 2), and write errors are reported with a chance to save somewhere else (defect 3).
+- The final images show the number of choices earned (#6).
+- Results go to `~/Documents/SelfAdmin Results/` as `ID.MMddyyyy.HHmm.TXT`, never overwriting (#2), and write errors are reported with a chance to save somewhere else (#3).
 - No printing: at the end, the results file opens in the default app for text files (`NSWorkspace openURL:`). `PrintView` was removed.
 - Otherwise, every behaviour and every defect above not marked fixed is unchanged. Phase 4 of `MODERNIZATION_PLAN.md` will fix the defects; when it does, update this spec.

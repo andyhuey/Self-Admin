@@ -16,6 +16,9 @@
 		5A000000000000000000002D /* TrialWindowView.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A000000000000000000001C /* TrialWindowView.m */; };
 		5A0000000000000000000011 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000010 /* MainMenu.xib */; };
 		5A0000000000000000000013 /* images in Resources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000012 /* images */; };
+		5A0000000000000000000042 /* SessionEngine.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000040 /* SessionEngine.m */; };
+		5A0000000000000000000045 /* ReportWriter.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000043 /* ReportWriter.m */; };
+		5A0000000000000000000048 /* ResultsStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000046 /* ResultsStore.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -37,6 +40,12 @@
 		5A0000000000000000000024 /* TrialWindowView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TrialWindowView.h; sourceTree = "<group>"; };
 		5A0000000000000000000010 /* MainMenu.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainMenu.xib; sourceTree = "<group>"; };
 		5A0000000000000000000012 /* images */ = {isa = PBXFileReference; lastKnownFileType = folder; name = images; path = ../images; sourceTree = SOURCE_ROOT; };
+		5A0000000000000000000040 /* SessionEngine.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SessionEngine.m; sourceTree = "<group>"; };
+		5A0000000000000000000041 /* SessionEngine.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SessionEngine.h; sourceTree = "<group>"; };
+		5A0000000000000000000043 /* ReportWriter.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ReportWriter.m; sourceTree = "<group>"; };
+		5A0000000000000000000044 /* ReportWriter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ReportWriter.h; sourceTree = "<group>"; };
+		5A0000000000000000000046 /* ResultsStore.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ResultsStore.m; sourceTree = "<group>"; };
+		5A0000000000000000000047 /* ResultsStore.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ResultsStore.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -85,6 +94,12 @@
 				5A000000000000000000001B /* TrialData.m */,
 				5A0000000000000000000024 /* TrialWindowView.h */,
 				5A000000000000000000001C /* TrialWindowView.m */,
+				5A0000000000000000000041 /* SessionEngine.h */,
+				5A0000000000000000000040 /* SessionEngine.m */,
+				5A0000000000000000000044 /* ReportWriter.h */,
+				5A0000000000000000000043 /* ReportWriter.m */,
+				5A0000000000000000000047 /* ResultsStore.h */,
+				5A0000000000000000000046 /* ResultsStore.m */,
 				5A0000000000000000000010 /* MainMenu.xib */,
 			);
 			path = SelfAdmin2;
@@ -162,6 +177,9 @@
 				5A000000000000000000002B /* TrialController.m in Sources */,
 				5A000000000000000000002C /* TrialData.m in Sources */,
 				5A000000000000000000002D /* TrialWindowView.m in Sources */,
+				5A0000000000000000000042 /* SessionEngine.m in Sources */,
+				5A0000000000000000000045 /* ReportWriter.m in Sources */,
+				5A0000000000000000000048 /* ResultsStore.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

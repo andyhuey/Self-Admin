@@ -4,14 +4,20 @@
 //
 //  Copyright 2026 Andrew Huey. All rights reserved.
 //
+//  The trial window. Passes the subject's input and a once-a-second tick to
+//  the SessionEngine and shows whatever state the engine is in; at the end,
+//  saves the report and opens it.
+//
 
 #import "TrialController.h"
 #import "Constants.h"
 #import "SelfAdminModel.h"
-#import "TrialData.h"
+#import "SessionEngine.h"
+#import "ReportWriter.h"
+#import "ResultsStore.h"
 #import "TrialWindowView.h"
 
-@interface TrialController ()
+@interface TrialController () <SessionEngineDelegate>
 
 @property (nonatomic, strong) IBOutlet NSWindow *trialWindow;
 @property (nonatomic, weak) IBOutlet TrialWindowView *trWinView;
@@ -27,28 +33,20 @@
 @property (nonatomic, weak) IBOutlet NSTextField *timeRemFld;
 @property (nonatomic, weak) IBOutlet NSTextField *trialNoFld;
 
+@property (nonatomic, strong) SessionEngine *engine;
+
 @end
 
 @implementation TrialController {
-	NSDate *sessionStartTime;
-	NSDate *sessionTimeoutTime;
 	NSTimer *sessionTimer;
-	BOOL didSessionTimeout;
-
-	NSInteger currentTrialNo;		// this is incremented with every trial
-	NSInteger drugIndex;			// these two are incremented with every drug or money trial
-	NSInteger moneyIndex;
-	BOOL countClicks;
-	NSInteger currTargetClicks;		// this is the target # of clicks for the current trial
-	NSInteger clickCounter;			// this is the counter for the current trial
-
-	NSDate *latencyStartTime;
-	NSDate *trialStartTime;
 }
 
 -(void) awakeFromNib {
 	[self showBeginScreen:YES];
-	countClicks = NO;
+}
+
+-(void) dealloc {
+	[sessionTimer invalidate];
 }
 
 -(void) showTrialWindow {
@@ -62,6 +60,70 @@
 	[self.moneyButton sizeToFit];
 	[self.trialNoFld setHidden:YES];
 }
+
+// -- input
+
+-(IBAction) beginButtonPressed:(id)sender {
+	if (self.engine != nil) {
+		return;
+	}
+	self.engine = [[SessionEngine alloc] initWithModel:self.saModel];
+	self.engine.delegate = self;
+
+	[self showBeginScreen:NO];
+	sessionTimer = [NSTimer scheduledTimerWithTimeInterval: 1
+													target: self
+												  selector: @selector(sessionTimerFired:)
+												  userInfo: nil
+												   repeats: YES];
+	[self.engine start];
+}
+
+-(IBAction) drugButtonPressed:(id)sender {
+	[self.engine choose:SAOptionDrug];
+}
+
+-(IBAction) moneyButtonPressed:(id)sender {
+	[self.engine choose:SAOptionMoney];
+}
+
+-(void) handleMouseClick {
+	[self.engine click];
+}
+
+-(void) sessionTimerFired:(NSTimer *)timer {
+	[self.engine tick];
+	if (self.engine.isRunning) {
+		// update the countdown
+		NSInteger totSeconds = (NSInteger)self.engine.timeRemaining;
+		self.timeRemFld.stringValue =
+			[NSString stringWithFormat: TimeRemMsg, (long)(totSeconds / 60), (long)(totSeconds % 60)];
+	}
+}
+
+// -- SessionEngineDelegate
+
+-(void) sessionEngineDidCountClick:(SessionEngine *)engine {
+	NSBeep();
+}
+
+-(void) sessionEngineDidChangeState:(SessionEngine *)engine {
+	switch (engine.state) {
+		case SASessionStateNotStarted:
+			break;
+		case SASessionStateChoosing:
+			[self showChoiceScreen];
+			break;
+		case SASessionStateResponding:
+			[self showResponseScreen];
+			break;
+		case SASessionStateFinished:
+			[self finishSession];
+			break;
+	}
+}
+
+// -- screens
 
 -(void)showBeginScreen:(BOOL)isBegin {
 	// we only see this screen once, when we first start the process
@@ -77,7 +139,27 @@
 	[self.trialNoFld setHidden:YES];
 }
 
--(void)showTrialScreen:(SAOption)choice {
+-(void) showImageForOption:(SAOption)option index:(NSInteger)index inView:(NSImageView *)view {
+	NSString *path = [self.saModel imagePathForOption:option index:index];
+	view.image = path ? [[NSImage alloc] initWithContentsOfFile:path] : nil;
+}
+
+-(void) showChoiceScreen {
+	[self showBeginScreen:NO];
+
+	self.instructionFld.stringValue =
+		[NSString stringWithFormat: ChoiceInstructionMsg, self.saModel.label1, self.saModel.label2];
+
+	// each image moves on one step every time its option is chosen
+	[self showImageForOption:SAOptionDrug
+					   index:[self.engine choicesMadeForOption:SAOptionDrug]
+					  inView:self.drugImageView];
+	[self showImageForOption:SAOptionMoney
+					   index:[self.engine choicesMadeForOption:SAOptionMoney]
+					  inView:self.moneyImageView];
+}
+
+-(void) showResponseScreen {
 	// hide the pictures and buttons
 	[self.drugImageView setHidden:YES];
 	[self.moneyImageView setHidden:YES];
@@ -86,71 +168,24 @@
 
 	// show the trial # and instructions
 	[self.trialNoFld setHidden:NO];
-	self.trialNoFld.stringValue = [NSString stringWithFormat:@"Trial # %ld", (long)(currentTrialNo+1)];
+	self.trialNoFld.stringValue =
+		[NSString stringWithFormat:@"Trial # %ld", (long)(self.engine.currentTrialIndex + 1)];
 
-	NSString *label = (choice == SAOptionDrug) ? self.saModel.label1 : self.saModel.label2;
+	NSString *label = (self.engine.currentOption == SAOptionDrug) ? self.saModel.label1 : self.saModel.label2;
 	self.instructionFld.stringValue = [NSString stringWithFormat: TrialInstructionMsg, label];
 }
 
--(void) showImageForOption:(SAOption)option index:(NSInteger)index inView:(NSImageView *)view {
-	NSString *path = [self.saModel imagePathForOption:option index:index];
-	view.image = path ? [[NSImage alloc] initWithContentsOfFile:path] : nil;
-}
-
--(void) startTrialChoice {
-	self.instructionFld.stringValue =
-		[NSString stringWithFormat: ChoiceInstructionMsg, self.saModel.label1, self.saModel.label2];
-
-	// show the images
-	[self showImageForOption:SAOptionDrug index:drugIndex inView:self.drugImageView];
-	[self showImageForOption:SAOptionMoney index:moneyIndex inView:self.moneyImageView];
-
-	// start latency timer for trial
-	latencyStartTime = [NSDate date];
-}
-
--(void) endTrialChoice:(SAOption)choice {
-	// end latency timer for current trial
-	NSTimeInterval timeElapsed = -[latencyStartTime timeIntervalSinceNow];
-	TrialData *td = self.saModel.trialList[currentTrialNo];
-	td.latency = lround(timeElapsed);
-	td.option = choice;
-	latencyStartTime = nil;
-
-	// how many clicks?
-	if (choice == SAOptionDrug) {
-		currTargetClicks = self.saModel.trialList[drugIndex].prValue;
-		drugIndex++;
-	} else {
-		currTargetClicks = self.saModel.trialList[moneyIndex].prValue;
-		moneyIndex++;
-	}
-
-	// tell the mouse click handler that we care about mouse clicks right now.
-	countClicks = YES;
-
-	// start trial timer
-	trialStartTime = [NSDate date];
-	clickCounter = 0;
-
-	// hide & show appropriate stuff...
-	[self showTrialScreen:choice];
-}
-
--(void) endOfSession {
+-(void) finishSession {
 	[sessionTimer invalidate];
 	sessionTimer = nil;
 
-	NSString *instFldVal = didSessionTimeout ? @"Session timed out." : @"Session complete.";
+	// the engine ignores the choice buttons now, so don't show them
+	[self.drugButton setHidden:YES];
+	[self.moneyButton setHidden:YES];
+	[self.trialNoFld setHidden:YES];
 
-	self.saModel.sessionStartTime = sessionStartTime;
-	self.saModel.sessionEndTime = [NSDate date];
-
-	NSError *error = nil;
-	NSString *fileName = [self.saModel writeResultsToFile:&error];
-	if (fileName == nil) {
-		fileName = [self saveResultsAfterError:error];
-	}
+	NSString *instFldVal = self.engine.didTimeOut ? @"Session timed out." : @"Session complete.";
+	NSString *fileName = [self saveResults];
 	if (fileName != nil) {
 		self.instructionFld.stringValue =
 			[NSString stringWithFormat:@"%@\nData written to %@", instFldVal, fileName];
@@ -161,12 +196,14 @@
 
 	// show the final images: one step per choice earned (completed trial),
 	// the same way the images advance during the session
-	[self showImageForOption:SAOptionDrug index:self.saModel.choiceCount1 inView:self.drugImageView];
+	[self showImageForOption:SAOptionDrug
+					   index:[self.saModel choicesEarnedForOption:SAOptionDrug]
+					  inView:self.drugImageView];
 	[self.drugImageView setHidden:NO];
-	[self showImageForOption:SAOptionMoney index:self.saModel.choiceCount2 inView:self.moneyImageView];
+	[self showImageForOption:SAOptionMoney
+					   index:[self.saModel choicesEarnedForOption:SAOptionMoney]
+					  inView:self.moneyImageView];
 	[self.moneyImageView setHidden:NO];
-
-	[self.trialNoFld setHidden:YES];
 
 	// open the results file in the default app for text files
 	if (fileName != nil) {
@@ -174,10 +211,31 @@
 	}
 }
 
+// -- saving
+
+// Writes the report to the results folder. Returns the path written, or nil
+// if it couldn't be saved anywhere.
+-(NSString *) saveResults {
+	NSString *report = [ReportWriter reportForModel:self.saModel];
+
+	NSError *error = nil;
+	NSURL *folder = [ResultsStore defaultFolderURL:&error];
+	NSString *path = nil;
+	if (folder != nil) {
+		NSString *baseName = [ResultsStore baseNameForSubjectID:self.saModel.subjectID
+													  startTime:self.saModel.sessionStartTime];
+		path = [ResultsStore writeReport:report toFolder:folder baseName:baseName error:&error];
+	}
+	if (path == nil) {
+		path = [self saveReport:report afterError:error];
+	}
+	return path;
+}
+
 // The results file couldn't be written: say why and let the operator pick
 // another place, until it's saved or they choose not to save.
 // Returns the path written, or nil if they gave up.
--(NSString *) saveResultsAfterError:(NSError *)error {
+-(NSString *) saveReport:(NSString *)report afterError:(NSError *)error {
 	while (YES) {
 		NSAlert *alert = [[NSAlert alloc] init];
 		alert.alertStyle = NSAlertStyleCritical;
@@ -192,98 +250,18 @@
 		}
 
 		NSSavePanel *panel = [NSSavePanel savePanel];
-		panel.nameFieldStringValue = [self.saModel resultsFileName];
+		panel.nameFieldStringValue = [ResultsStore fileNameForSubjectID:self.saModel.subjectID
+															  startTime:self.saModel.sessionStartTime];
 		if ([panel runModal] != NSModalResponseOK) {
 			continue;	// back to the alert
 		}
 		NSString *path = panel.URL.path;
 		NSError *saveError = nil;
-		if ([self.saModel writeReportToPath:path error:&saveError]) {
+		if ([ResultsStore writeReport:report toPath:path error:&saveError]) {
 			return path;
 		}
 		error = saveError;
 	}
-}
-
--(void) endCurrentTrial {
-	// end trial timer
-	NSTimeInterval timeElapsed = -[trialStartTime timeIntervalSinceNow];
-	trialStartTime = nil;
-
-	// save data
-	TrialData *td = self.saModel.trialList[currentTrialNo];
-	td.rateOfResponse = @((float)(clickCounter / timeElapsed));
-	td.clickCount = clickCounter;
-
-	currentTrialNo++;
-
-	// if this was the last trial, go to summary screen, else start next trial
-	if (currentTrialNo >= self.saModel.numberOfTrials) {
-		[self endOfSession];
-	} else {
-		[self showBeginScreen:NO];
-		[self startTrialChoice];
-	}
-}
-
--(void) handleMouseClick {
-	if (countClicks) {
-		clickCounter++;
-		NSBeep();
-		if (clickCounter >= currTargetClicks) {
-			countClicks = NO;	// stop counting
-			[self endCurrentTrial];
-		}
-	}
-}
-
--(void) sessionTimerMethod:(NSTimer *)timer {
-	NSTimeInterval timeLeft = [sessionTimeoutTime timeIntervalSinceNow];
-	// is time up?
-	if (timeLeft <= 0) {
-		// if so, invalidate timer and end session.
-		[sessionTimer invalidate];
-		sessionTimer = nil;
-		didSessionTimeout = YES;
-		[self endOfSession];
-	} else {
-		// update timeRemFld countdown
-		NSInteger totSeconds = (NSInteger)timeLeft;
-		self.timeRemFld.stringValue =
-			[NSString stringWithFormat: TimeRemMsg, (long)(totSeconds / 60), (long)(totSeconds % 60)];
-	}
-}
-
--(void) startSession {
-	// start session timer
-	didSessionTimeout = NO;
-	sessionStartTime = [NSDate date];
-	sessionTimeoutTime = [NSDate dateWithTimeIntervalSinceNow: (self.saModel.sessionLength * 60)];
-	sessionTimer = [NSTimer scheduledTimerWithTimeInterval: 1
-													target: self
-												  selector: @selector(sessionTimerMethod:)
-												  userInfo: nil
-												   repeats: YES];
-
-	// first trial
-	currentTrialNo = 0;
-	drugIndex = 0;
-	moneyIndex = 0;
-	countClicks = NO;
-}
-
--(IBAction) beginButtonPressed:(id)sender {
-	[self showBeginScreen:NO];
-	[self startSession];
-	[self startTrialChoice];
-}
-
--(IBAction) drugButtonPressed:(id)sender {
-	[self endTrialChoice:SAOptionDrug];
-}
-
--(IBAction) moneyButtonPressed:(id)sender {
-	[self endTrialChoice:SAOptionMoney];
 }
 
 @end
