@@ -12,6 +12,7 @@ The original app was written in 2011 in Objective-C/Cocoa for Mac OS X 10.4 (Pow
 | `SelfAdmin2/` | The modernized app: same classes and flow, macOS 13+, ARC. Open `SelfAdmin2/SelfAdmin2.xcodeproj`. |
 | `images/` | Placeholder trial images (`drug0`–`drug10.png`, `money0`–`money10.png`) bundled into SelfAdmin2. Put a folder named `images` next to the app to use your own images instead. |
 | `tools/` | `make_placeholder_images.swift`, the script that generates the placeholder images. |
+| `SPEC.md` | What the app does, step by step, worked out from the 2011 code, including its known defects. |
 | `MODERNIZATION_PLAN.md` | The plan and status for the SelfAdmin2 work. |
 | `CLAUDE.md` | Notes on the code's architecture for Claude Code. |
 
