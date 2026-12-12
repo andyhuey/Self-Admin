@@ -48,8 +48,15 @@ xcodebuild test -project SelfAdmin2/SelfAdmin2.xcodeproj -scheme SelfAdmin2 -des
 | `SelfAdmin2/SelfAdmin2/` | The app's source (Objective-C) and its UI (`MainMenu.xib`). |
 | `SelfAdmin2/SelfAdmin2Tests/` | Unit tests (XCTest, Swift). |
 | `images/` | Placeholder trial images, bundled into SelfAdmin2. |
+| `docs/` | Images for the docs (the screenshot below). |
 | `tools/` | `make_placeholder_images.swift`, which generates the placeholder images. |
 | `SPEC.md` | What SelfAdmin2 does, step by step. |
 | `MODERNIZATION_PLAN.md` | The plan and status of the modernization, and the review findings. |
 | `CLAUDE.md` | Notes on the code's architecture for Claude Code. |
 | `SelfAdmin/` | The original 2011 app, with its own [README](SelfAdmin/README.md) and [spec](SelfAdmin/SPEC.md). |
+
+## Screenshot
+
+The trial window during the choice phase, with the placeholder images:
+
+![SelfAdmin2's trial window: a red "DRUG 0" image and a green "MONEY 0" image, each with its choice button below, the instructions and the time remaining](docs/trial-window.png)
