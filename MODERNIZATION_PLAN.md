@@ -1,6 +1,6 @@
 # Plan: Modernize SelfAdmin for current Macs
 
-Status: Phase 1 done 2026-12-12 (written 2026-12-07). Known bugs from the review are still present; see Phase 4.
+Status (2026-12-12; plan written 2026-12-07): Phase 1 done. Some Phase 4 fixes were pulled forward and are done (see Phase 4). Next: Phase 2.
 
 ## Context
 
@@ -27,6 +27,8 @@ Done 2026-12-12. Differences from the steps below: the xib was converted to the 
 
 ## Phase 2: Architecture: extract a UI-free session engine
 - New `SessionEngine` class owning the trial progression now spread across `TrialController` (`startSession`, `endTrialChoice:`, `handleMouseClick`, `endCurrentTrial`, `sessionTimerMethod`, `endOfSession`). Explicit states: `notStarted → choosing → responding → finished`; every input (choose, click, tick) is ignored once `finished`. Injectable clock so tests don't need real time. Reports state changes via a delegate.
+- The `finished` state fixes review finding 1 (timeout doesn't stop the session) as part of the design. Make "input after `finished` is ignored" the first test in Phase 3.
+- Expose whether a session is running, so the app can guard ⌘W/⌘Q during a session (Phase 4, finding 13).
 - `TrialController` becomes a thin view controller: forwards button/click/timer events to the engine and shows its state.
 - Move report generation out of `SelfAdminModel writeResultsToFile` into a `ReportWriter` that returns the text; file I/O kept separate.
 - Keep `SetupController`, the xib and the two-window flow.
@@ -37,14 +39,22 @@ Done 2026-12-12. Differences from the steps below: the xib was converted to the 
 - Run: `xcodebuild test -project SelfAdmin2/SelfAdmin2.xcodeproj -scheme SelfAdmin2 -destination 'platform=macOS'` (prefix with `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer` unless `xcode-select` points at Xcode).
 
 ## Phase 4: Fix the review findings (test-first, on top of the engine)
-1. Session stops at timeout: engine `finished` state; UI hides the buttons and stops counting.
-2. and 3. Results files: save to a chosen, remembered folder (default `~/Documents/SelfAdmin Results/`); never overwrite (add the time to the name, e.g. `ID_2026-12-07_1430`); check write errors and show an alert on failure; make the subject ID safe for file names. Done 2026-12-12: saving to `~/Documents/SelfAdmin Results/` (fixed, no chooser yet), and on a write error an alert with Save As… / Don't Save. Also done: name `ID.MMddyyyy.HHmm.TXT` with `.1`, `.2`… instead of overwriting, and a subject ID cleaned up for file names. Still to do: a folder chooser.
-4. Printing: dropped 2026-12-12. Instead of printing, the app opens the results file in the default app for text files; `PrintView` was removed.
-5. Quit mid-session: confirm in `applicationShouldTerminate:`; write partial results on quit.
-6. Final images: use choices earned (completed trials per option), not click count. Done 2026-12-12.
-7. and 8. Latency precision and typos (`Constants.m` "left of the right option", `SetupController.m` "mising").
-- Format improvements: UTF-8; latency in milliseconds or decimal seconds; option labels instead of 1/2; also write a CSV of per-trial rows alongside the text report.
-- Images: bundle them in the app as resources, with an optional override folder.
+Done (2026-12-12, ahead of Phase 2, without tests yet; add tests for them in Phase 3):
+- **#2 and #3.** Results files: saved to `~/Documents/SelfAdmin Results/` (created if needed) as `ID.MMddyyyy.HHmm.TXT`, adding `.1`, `.2`… instead of overwriting; the subject ID is cleaned up for the file name; a write error shows an alert with Save As… / Don't Save.
+- **#4.** Printing: dropped. The app opens the results file in the default app for text files instead; `PrintView` was removed.
+- **#6.** Final images: use choices earned (completed trials per option), not click count.
+- **#8.** Typos fixed ("left or the right option", "missing").
+- **#9, #10, #11.** Gone with ARC and the Phase 1 clean-up.
+- Images: the repo's `images/` are bundled in the app, and an `images/` folder next to the app overrides them (done in Phase 1).
+
+To do:
+- **#1.** Session stops at timeout: engine `finished` state (Phase 2); UI hides the buttons and stops counting.
+- **#5.** Quit mid-session: confirm in `applicationShouldTerminate:`; write partial results on quit.
+- **#7.** Latency precision: milliseconds or decimal seconds, and no integer division in the average.
+- **#12.** Clicks on the instruction text: check by hand before running real sessions; if they're lost, forward them to the click counter.
+- **#13.** Keyboard exits during a session: block ⌘W (or make the trial window non-closable) while a session runs, and cover ⌘Q with #5. Also quit the app when the setup window is closed (`applicationShouldTerminateAfterLastWindowClosed:` or the close button doing what Cancel does).
+- Results folder: let the operator choose it, remembered between launches (default stays `~/Documents/SelfAdmin Results/`).
+- Format improvements: UTF-8; option labels instead of 1/2; also write a CSV of per-trial rows alongside the text report.
 
 ## Phase 5: Gradual Swift port (later, optional)
 - Port leaf classes first (`TrialData`, `ReportWriter`, `SessionEngine`), then the controllers, keeping the xib. The Phase 3 tests stay unchanged and must pass after each class.
@@ -55,7 +65,7 @@ Done 2026-12-12. Differences from the steps below: the xib was converted to the 
 - Distribution: only this Mac, or other lab Macs (then signing and notarization)?
 
 ## Review findings (2026-12-07, against the 2011 code)
-1. Session doesn't stop at timeout; can continue and write/print a duplicated report.
+1. Session doesn't stop at timeout; can continue and write/print a duplicated report. (In SelfAdmin2 the second report goes to a separate `.1` file holding both reports.)
 2. Same subject ID on the same day silently overwrites the results file (default ID `XXX`). Fixed in SelfAdmin2.
 3. Write errors ignored; "Data written to…" shown even on failure; file saved next to the app. Fixed in SelfAdmin2.
 4. Printing throws on 10.4/10.5 (Menlo font missing). Moot in SelfAdmin2: printing removed.
@@ -63,11 +73,15 @@ Done 2026-12-12. Differences from the steps below: the xib was converted to the 
 6. Final images indexed by click count rather than choices, so they nearly always show image 10. Fixed in SelfAdmin2.
 7. Latency rounded to whole seconds; average uses integer division.
 8. Subject-facing typo "left of the right option"; "mising". Fixed in SelfAdmin2.
-9. Latent over-release in `SelfAdminModel dealloc`; `setRptData:` makes the buffer immutable.
-10. Minor leaks (`PrintView` global, `fmtDT`, `saModel`).
-11. `%d` used with `NSInteger`.
+9. Latent over-release in `SelfAdminModel dealloc`; `setRptData:` makes the buffer immutable. Gone in SelfAdmin2 (ARC).
+10. Minor leaks (`PrintView` global, `fmtDT`, `saModel`). Gone in SelfAdmin2 (ARC; `PrintView` removed).
+11. `%d` used with `NSInteger`. Fixed in SelfAdmin2 (Phase 1).
 12. Clicks on the instruction text may not be counted (untested).
+
+Added 2026-12-12 (found reviewing SelfAdmin2):
+
+13. The subject can leave a running session from the keyboard: ⌘W closes the trial window with no way back while the timer keeps running; ⌘Q quits and loses the data (see 5). Closing the setup window with its close button leaves the app running with no windows.
 
 ## Verification
 - Each phase: clean `xcodebuild build` with zero warnings; `xcodebuild test` passing from Phase 3 on.
-- Manual run of a short session (1-minute length, 3 trials, small PR values) covering normal completion, timeout while choosing, timeout while clicking, quit mid-session, two sessions with the same ID on the same day, and an unwritable output folder; check the report and CSV, and that the results file opens.
+- Manual run of a short session (1-minute length, 3 trials, small PR values) covering normal completion, timeout while choosing, timeout while clicking, quit mid-session, ⌘W during a session, clicks on the instruction text, two sessions with the same ID in the same minute, an awkward subject ID (e.g. `a/b:c`), and an unwritable output folder; check the report and CSV, and that the results file opens.
