@@ -30,6 +30,12 @@ NS_ASSUME_NONNULL_BEGIN
 +(nullable NSArray<NSNumber *> *) lastUsedValues;
 +(void) saveLastUsedValues: (NSArray<NSNumber *> *)values;
 
+// The same, with the user defaults to use (the methods above use the
+// standard user defaults; tests pass their own).
++(NSArray<NSNumber *> *) initialValuesForCount: (NSInteger)count defaults: (NSUserDefaults *)defaults;
++(nullable NSArray<NSNumber *> *) lastUsedValuesInDefaults: (NSUserDefaults *)defaults;
++(void) saveLastUsedValues: (NSArray<NSNumber *> *)values toDefaults: (NSUserDefaults *)defaults;
+
 @end
 
 NS_ASSUME_NONNULL_END

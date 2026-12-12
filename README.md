@@ -10,6 +10,7 @@ The original app was written in 2011 in Objective-C/Cocoa for Mac OS X 10.4 (Pow
 | --- | --- |
 | `SelfAdmin/` | The original 2011 app (Xcode 3 project, manual retain/release, 10.4/PPC target). Kept as-is for reference; it won't build with a modern Xcode. |
 | `SelfAdmin2/` | The modernized app: same classes and flow, macOS 13+, ARC. Open `SelfAdmin2/SelfAdmin2.xcodeproj`. |
+| `SelfAdmin2/SelfAdmin2Tests/` | Unit tests for SelfAdmin2 (XCTest, Swift). |
 | `images/` | Placeholder trial images (`drug0`–`drug10.png`, `money0`–`money10.png`) bundled into SelfAdmin2. Put a folder named `images` next to the app to use your own images instead. |
 | `tools/` | `make_placeholder_images.swift`, the script that generates the placeholder images. |
 | `SPEC.md` | What the app does, step by step, worked out from the 2011 code, including its known defects. |
@@ -22,6 +23,12 @@ SelfAdmin2:
 
 ```sh
 xcodebuild -project SelfAdmin2/SelfAdmin2.xcodeproj -scheme SelfAdmin2 -derivedDataPath SelfAdmin2/build build
+```
+
+Run the unit tests:
+
+```sh
+xcodebuild test -project SelfAdmin2/SelfAdmin2.xcodeproj -scheme SelfAdmin2 -destination 'platform=macOS' -derivedDataPath SelfAdmin2/build
 ```
 
 The original `SelfAdmin/` project needs an old toolchain (Mac OS X 10.6 SDK, GCC 4.0); see `CLAUDE.md`.

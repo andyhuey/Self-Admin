@@ -1,6 +1,6 @@
 # Plan: Modernize SelfAdmin for current Macs
 
-Status (2026-12-12; plan written 2026-12-07): Phases 1 and 2 done. Some Phase 4 fixes were pulled forward and are done (see Phase 4). Next: Phase 3.
+Status (2026-12-12; plan written 2026-12-07): Phases 1, 2 and 3 done. Some Phase 4 fixes were pulled forward and are done (see Phase 4). Next: the rest of Phase 4, test-first.
 
 ## Context
 
@@ -39,13 +39,14 @@ Done 2026-12-12, as described below. `SessionEngine`, `ReportWriter` (report tex
 - The Ratio Value column is wide enough for its header.
 - Optional click counter on the trial screen, below Time Remaining: None / Count ("Clicks: 3", default) / Count and target ("Clicks: 3 of 30"). Set on the setup screen, remembered (user defaults `LastClickCounter`), and recorded in the report header (`Click counter: …`). See `SPEC.md` 2.5 for why it's a setting.
 
-## Phase 3: Unit tests (XCTest, in Swift)
+## Phase 3: Unit tests (XCTest, in Swift) — done
+Done 2026-12-12: 46 tests in `SelfAdmin2/SelfAdmin2Tests/`, all passing. The target is a logic-test bundle: the Foundation-only classes (`Constants`, `TrialData`, `SelfAdminModel`, `SessionEngine`, `ReportWriter`, `ResultsStore`, `PRSchedule`) are compiled into it directly and seen through `SelfAdmin2Tests-Bridging-Header.h`, so running the tests never launches the app. It targets macOS 14 because XCTest requires it; the app stays at 13. Tests use a fake clock, temporary folders and a throwaway user-defaults suite, so they never touch `~/Documents` or the app's preferences (`PRSchedule` gained `…defaults:` variants for this). Checked that the tests catch bug #1: removing the engine's "ignore input once finished" guards makes 6 tests fail.
 - Add a `SelfAdmin2Tests` target with a bridging header to the ObjC classes.
 - Cover: progressive-ratio list validation; per-option PR indexing (each option climbs the same list independently); click counting and trial completion; timeout while choosing and while clicking ends the session and ignores later input; break-point calculation; report contents; file naming and collision handling; the default PR schedule (valid and increasing for 1–100 trials) and last-used list handling.
 - Run: `xcodebuild test -project SelfAdmin2/SelfAdmin2.xcodeproj -scheme SelfAdmin2 -destination 'platform=macOS'` (prefix with `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer` unless `xcode-select` points at Xcode).
 
 ## Phase 4: Fix the review findings (test-first, on top of the engine)
-Done (2026-12-12, ahead of the Phase 3 tests; add tests for them there):
+Done (2026-12-12; covered by the Phase 3 tests):
 - **#1.** Session stops at timeout: the engine ignores all input once `Finished` (Phase 2), and the trial window hides the choice buttons.
 - **#2 and #3.** Results files: saved to `~/Documents/SelfAdmin Results/` (created if needed) as `ID.MMddyyyy.HHmm.TXT`, adding `.1`, `.2`… instead of overwriting; the subject ID is cleaned up for the file name; a write error shows an alert with Save As… / Don't Save.
 - **#4.** Printing: dropped. The app opens the results file in the default app for text files instead; `PrintView` was removed.

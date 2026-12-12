@@ -20,6 +20,19 @@
 		5A0000000000000000000045 /* ReportWriter.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000043 /* ReportWriter.m */; };
 		5A0000000000000000000048 /* ResultsStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000046 /* ResultsStore.m */; };
 		5A000000000000000000004B /* PRSchedule.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000049 /* PRSchedule.m */; };
+		5A0000000000000000000081 /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000071 /* TestSupport.swift */; };
+		5A0000000000000000000082 /* SessionEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000072 /* SessionEngineTests.swift */; };
+		5A0000000000000000000083 /* ModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000073 /* ModelTests.swift */; };
+		5A0000000000000000000084 /* ReportWriterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000074 /* ReportWriterTests.swift */; };
+		5A0000000000000000000085 /* ResultsStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000075 /* ResultsStoreTests.swift */; };
+		5A0000000000000000000086 /* PRScheduleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000076 /* PRScheduleTests.swift */; };
+		5A0000000000000000000087 /* Constants.m in Sources (tests) */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000014 /* Constants.m */; };
+		5A0000000000000000000088 /* TrialData.m in Sources (tests) */ = {isa = PBXBuildFile; fileRef = 5A000000000000000000001B /* TrialData.m */; };
+		5A0000000000000000000089 /* SelfAdminModel.m in Sources (tests) */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000018 /* SelfAdminModel.m */; };
+		5A000000000000000000008A /* SessionEngine.m in Sources (tests) */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000040 /* SessionEngine.m */; };
+		5A000000000000000000008B /* ReportWriter.m in Sources (tests) */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000043 /* ReportWriter.m */; };
+		5A000000000000000000008C /* ResultsStore.m in Sources (tests) */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000046 /* ResultsStore.m */; };
+		5A000000000000000000008D /* PRSchedule.m in Sources (tests) */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000049 /* PRSchedule.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -49,10 +62,25 @@
 		5A0000000000000000000047 /* ResultsStore.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ResultsStore.h; sourceTree = "<group>"; };
 		5A0000000000000000000049 /* PRSchedule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PRSchedule.m; sourceTree = "<group>"; };
 		5A000000000000000000004A /* PRSchedule.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PRSchedule.h; sourceTree = "<group>"; };
+		5A0000000000000000000070 /* SelfAdmin2Tests-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SelfAdmin2Tests-Bridging-Header.h; sourceTree = "<group>"; };
+		5A0000000000000000000071 /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
+		5A0000000000000000000072 /* SessionEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionEngineTests.swift; sourceTree = "<group>"; };
+		5A0000000000000000000073 /* ModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelTests.swift; sourceTree = "<group>"; };
+		5A0000000000000000000074 /* ReportWriterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportWriterTests.swift; sourceTree = "<group>"; };
+		5A0000000000000000000075 /* ResultsStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultsStoreTests.swift; sourceTree = "<group>"; };
+		5A0000000000000000000076 /* PRScheduleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PRScheduleTests.swift; sourceTree = "<group>"; };
+		5A0000000000000000000066 /* SelfAdmin2Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SelfAdmin2Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		5A0000000000000000000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A0000000000000000000062 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -66,6 +94,7 @@
 			isa = PBXGroup;
 			children = (
 				5A0000000000000000000003 /* SelfAdmin2 */,
+				5A0000000000000000000067 /* SelfAdmin2Tests */,
 				5A0000000000000000000012 /* images */,
 				5A0000000000000000000004 /* Products */,
 			);
@@ -75,6 +104,7 @@
 			isa = PBXGroup;
 			children = (
 				5A0000000000000000000005 /* SelfAdmin2.app */,
+				5A0000000000000000000066 /* SelfAdmin2Tests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -110,6 +140,20 @@
 			path = SelfAdmin2;
 			sourceTree = "<group>";
 		};
+		5A0000000000000000000067 /* SelfAdmin2Tests */ = {
+			isa = PBXGroup;
+			children = (
+				5A0000000000000000000070 /* SelfAdmin2Tests-Bridging-Header.h */,
+				5A0000000000000000000071 /* TestSupport.swift */,
+				5A0000000000000000000072 /* SessionEngineTests.swift */,
+				5A0000000000000000000073 /* ModelTests.swift */,
+				5A0000000000000000000074 /* ReportWriterTests.swift */,
+				5A0000000000000000000075 /* ResultsStoreTests.swift */,
+				5A0000000000000000000076 /* PRScheduleTests.swift */,
+			);
+			path = SelfAdmin2Tests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -129,6 +173,22 @@
 			productName = SelfAdmin2;
 			productReference = 5A0000000000000000000005 /* SelfAdmin2.app */;
 			productType = "com.apple.product-type.application";
+		};
+		5A0000000000000000000060 /* SelfAdmin2Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A0000000000000000000063 /* Build configuration list for PBXNativeTarget "SelfAdmin2Tests" */;
+			buildPhases = (
+				5A0000000000000000000061 /* Sources */,
+				5A0000000000000000000062 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SelfAdmin2Tests;
+			productName = SelfAdmin2Tests;
+			productReference = 5A0000000000000000000066 /* SelfAdmin2Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -153,6 +213,7 @@
 			projectRoot = "";
 			targets = (
 				5A0000000000000000000006 /* SelfAdmin2 */,
+				5A0000000000000000000060 /* SelfAdmin2Tests */,
 			);
 		};
 /* End PBXProject section */
@@ -186,6 +247,26 @@
 				5A0000000000000000000045 /* ReportWriter.m in Sources */,
 				5A0000000000000000000048 /* ResultsStore.m in Sources */,
 				5A000000000000000000004B /* PRSchedule.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A0000000000000000000061 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A0000000000000000000081 /* TestSupport.swift in Sources */,
+				5A0000000000000000000082 /* SessionEngineTests.swift in Sources */,
+				5A0000000000000000000083 /* ModelTests.swift in Sources */,
+				5A0000000000000000000084 /* ReportWriterTests.swift in Sources */,
+				5A0000000000000000000085 /* ResultsStoreTests.swift in Sources */,
+				5A0000000000000000000086 /* PRScheduleTests.swift in Sources */,
+				5A0000000000000000000087 /* Constants.m in Sources (tests) */,
+				5A0000000000000000000088 /* TrialData.m in Sources (tests) */,
+				5A0000000000000000000089 /* SelfAdminModel.m in Sources (tests) */,
+				5A000000000000000000008A /* SessionEngine.m in Sources (tests) */,
+				5A000000000000000000008B /* ReportWriter.m in Sources (tests) */,
+				5A000000000000000000008C /* ResultsStore.m in Sources (tests) */,
+				5A000000000000000000008D /* PRSchedule.m in Sources (tests) */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -343,6 +424,54 @@
 			};
 			name = Release;
 		};
+		5A0000000000000000000064 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MARKETING_VERSION = 2.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;	/* XCTest itself needs 14; the app stays at 13 */
+				PRODUCT_BUNDLE_IDENTIFIER = com.andrewhuey.SelfAdmin2Tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "SelfAdmin2Tests/SelfAdmin2Tests-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				USER_HEADER_SEARCH_PATHS = "$(SRCROOT)/SelfAdmin2";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		5A0000000000000000000065 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MARKETING_VERSION = 2.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;	/* XCTest itself needs 14; the app stays at 13 */
+				PRODUCT_BUNDLE_IDENTIFIER = com.andrewhuey.SelfAdmin2Tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "SelfAdmin2Tests/SelfAdmin2Tests-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				USER_HEADER_SEARCH_PATHS = "$(SRCROOT)/SelfAdmin2";
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -360,6 +489,15 @@
 			buildConfigurations = (
 				5A000000000000000000000E /* Debug */,
 				5A000000000000000000000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5A0000000000000000000063 /* Build configuration list for PBXNativeTarget "SelfAdmin2Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A0000000000000000000064 /* Debug */,
+				5A0000000000000000000065 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

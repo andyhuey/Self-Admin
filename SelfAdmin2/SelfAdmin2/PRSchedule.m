@@ -36,15 +36,27 @@ static NSString * const LastPrValuesKey = @"LastPrValues";
 }
 
 +(NSArray<NSNumber *> *) initialValuesForCount: (NSInteger)count {
-	NSArray<NSNumber *> *last = [self lastUsedValues];
+	return [self initialValuesForCount:count defaults:[NSUserDefaults standardUserDefaults]];
+}
+
++(NSArray<NSNumber *> *) lastUsedValues {
+	return [self lastUsedValuesInDefaults:[NSUserDefaults standardUserDefaults]];
+}
+
++(void) saveLastUsedValues: (NSArray<NSNumber *> *)values {
+	[self saveLastUsedValues:values toDefaults:[NSUserDefaults standardUserDefaults]];
+}
+
++(NSArray<NSNumber *> *) initialValuesForCount: (NSInteger)count defaults: (NSUserDefaults *)defaults {
+	NSArray<NSNumber *> *last = [self lastUsedValuesInDefaults:defaults];
 	if (last.count == (NSUInteger)count) {
 		return last;
 	}
 	return [self defaultValuesForCount:count];
 }
 
-+(NSArray<NSNumber *> *) lastUsedValues {
-	id saved = [[NSUserDefaults standardUserDefaults] objectForKey:LastPrValuesKey];
++(NSArray<NSNumber *> *) lastUsedValuesInDefaults: (NSUserDefaults *)defaults {
+	id saved = [defaults objectForKey:LastPrValuesKey];
 	if (![saved isKindOfClass:[NSArray class]]) {
 		return nil;
 	}
@@ -57,8 +69,8 @@ static NSString * const LastPrValuesKey = @"LastPrValues";
 	return saved;
 }
 
-+(void) saveLastUsedValues: (NSArray<NSNumber *> *)values {
-	[[NSUserDefaults standardUserDefaults] setObject:values forKey:LastPrValuesKey];
++(void) saveLastUsedValues: (NSArray<NSNumber *> *)values toDefaults: (NSUserDefaults *)defaults {
+	[defaults setObject:values forKey:LastPrValuesKey];
 }
 
 @end

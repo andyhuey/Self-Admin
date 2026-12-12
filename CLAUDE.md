@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 SelfAdmin is a small Cocoa (Objective-C) Mac app from 2011 that runs a progressive-ratio "self-administration" choice experiment: a subject repeatedly chooses between two options (internally "drug" = option 1 and "money" = option 2; the on-screen labels are set by the operator), then clicks the mouse a required number of times to "earn" that choice. Results are written to a text file and printed.
 
-The repo was converted from Mercurial. There are no tests and no lint setup; `README.md` has a short description and a map of the folders.
+The repo was converted from Mercurial. SelfAdmin2 has unit tests (XCTest, Swift, in `SelfAdmin2/SelfAdmin2Tests/`); run them with `xcodebuild test -project SelfAdmin2/SelfAdmin2.xcodeproj -scheme SelfAdmin2 -destination 'platform=macOS' -derivedDataPath SelfAdmin2/build`. The test bundle compiles the Foundation-only classes directly (it doesn't load the app), so a new class under test must be added to the SelfAdmin2Tests target's Sources and to `SelfAdmin2Tests-Bridging-Header.h`. Tests must not touch `~/Documents` or the real user defaults: use temporary folders and a throwaway `UserDefaults(suiteName:)`. There's no lint setup; `README.md` has a short description and a map of the folders.
 
 ## Two versions
 
