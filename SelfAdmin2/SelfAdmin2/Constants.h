@@ -16,7 +16,16 @@ typedef NS_ENUM(NSInteger, SAOption) {
 	SAOptionMoney = 2,
 };
 
+// What the trial window shows while the subject clicks (a setup option).
+// The values are stored in user defaults and match the popup's item tags.
+typedef NS_ENUM(NSInteger, SAClickCounter) {
+	SAClickCounterNone = 0,				// nothing (as in the 2011 app)
+	SAClickCounterCount = 1,			// "Clicks: 3"
+	SAClickCounterCountAndTarget = 2,	// "Clicks: 3 of 30"
+};
+
 extern NSString * const DefaultSubjectID;
+extern SAClickCounter const DefaultClickCounter;
 extern NSInteger const DefaultSessionLength;
 extern NSInteger const DefaultNumOfTrials;
 extern NSInteger const MaxSessionLength;
@@ -28,6 +37,8 @@ extern NSInteger const PRScheduleScale;
 extern NSString * const ChoiceInstructionMsg;
 extern NSString * const TrialInstructionMsg;
 extern NSString * const TimeRemMsg;
+extern NSString * const ClickCountMsg;
+extern NSString * const ClickCountAndTargetMsg;
 extern NSString * const ResultsFolderName;
 extern NSInteger const MaxResultsFileSuffix;
 extern NSUInteger const MaxSubjectIDFileNameLength;

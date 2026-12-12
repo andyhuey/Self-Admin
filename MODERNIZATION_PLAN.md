@@ -37,6 +37,7 @@ Done 2026-12-12, as described below. `SessionEngine`, `ReportWriter` (report tex
 ## Quality-of-life changes (before Phase 3) — done 2026-12-12
 - Setup screen fills in the Ratio Values: the last-used list (saved in user defaults when OK accepts it) if the number of trials matches, otherwise the default schedule, Richardson & Roberts × 10 (`PRSchedule`; see `SPEC.md` 1.4).
 - The Ratio Value column is wide enough for its header.
+- Optional click counter on the trial screen, below Time Remaining: None / Count ("Clicks: 3", default) / Count and target ("Clicks: 3 of 30"). Set on the setup screen, remembered (user defaults `LastClickCounter`), and recorded in the report header (`Click counter: …`). See `SPEC.md` 2.5 for why it's a setting.
 
 ## Phase 3: Unit tests (XCTest, in Swift)
 - Add a `SelfAdmin2Tests` target with a bridging header to the ObjC classes.

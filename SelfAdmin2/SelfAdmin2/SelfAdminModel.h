@@ -17,6 +17,7 @@
 @property (nonatomic, copy) NSString *subjectID;
 @property (nonatomic) NSInteger sessionLength;	// minutes
 @property (nonatomic) NSInteger numberOfTrials;
+@property (nonatomic) SAClickCounter clickCounter;	// what the subject sees while clicking
 @property (nonatomic, readonly) NSMutableArray<TrialData *> *trialList;
 
 // session times (set by SessionEngine)

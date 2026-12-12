@@ -31,6 +31,7 @@
 
 @property (nonatomic, weak) IBOutlet NSTextField *instructionFld;
 @property (nonatomic, weak) IBOutlet NSTextField *timeRemFld;
+@property (nonatomic, weak) IBOutlet NSTextField *clickCountFld;
 @property (nonatomic, weak) IBOutlet NSTextField *trialNoFld;
 
 @property (nonatomic, strong) SessionEngine *engine;
@@ -105,6 +106,7 @@
 
 -(void) sessionEngineDidCountClick:(SessionEngine *)engine {
 	NSBeep();
+	[self updateClickCount];
 }
 
 -(void) sessionEngineDidChangeState:(SessionEngine *)engine {
@@ -137,6 +139,7 @@
 	[self.timeRemFld setHidden:isBegin];
 
 	[self.trialNoFld setHidden:YES];
+	[self.clickCountFld setHidden:YES];
 }
 
 -(void) showImageForOption:(SAOption)option index:(NSInteger)index inView:(NSImageView *)view {
@@ -173,6 +176,20 @@
 
 	NSString *label = (self.engine.currentOption == SAOptionDrug) ? self.saModel.label1 : self.saModel.label2;
 	self.instructionFld.stringValue = [NSString stringWithFormat: TrialInstructionMsg, label];
+
+	[self updateClickCount];
+	[self.clickCountFld setHidden: self.saModel.clickCounter == SAClickCounterNone];
+}
+
+// "Clicks: 3" or "Clicks: 3 of 30", per the setup option.
+-(void) updateClickCount {
+	if (self.saModel.clickCounter == SAClickCounterCountAndTarget) {
+		self.clickCountFld.stringValue = [NSString stringWithFormat: ClickCountAndTargetMsg,
+			(long)self.engine.clickCount, (long)self.engine.targetClicks];
+	} else {
+		self.clickCountFld.stringValue = [NSString stringWithFormat: ClickCountMsg,
+			(long)self.engine.clickCount];
+	}
 }
 
 -(void) finishSession {
@@ -183,6 +200,7 @@
 	[self.drugButton setHidden:YES];
 	[self.moneyButton setHidden:YES];
 	[self.trialNoFld setHidden:YES];
+	[self.clickCountFld setHidden:YES];
 
 	NSString *instFldVal = self.engine.didTimeOut ? @"Session timed out." : @"Session complete.";
 	NSString *fileName = [self saveResults];

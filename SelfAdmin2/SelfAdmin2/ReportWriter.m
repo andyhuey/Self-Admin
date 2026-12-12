@@ -11,6 +11,15 @@
 
 @implementation ReportWriter
 
++(NSString *) descriptionOfClickCounter: (SAClickCounter)counter {
+	switch (counter) {
+		case SAClickCounterNone:			return @"none";
+		case SAClickCounterCount:			return @"count only";
+		case SAClickCounterCountAndTarget:	return @"count and target";
+	}
+	return @"unknown";
+}
+
 +(NSString *) reportForModel: (SelfAdminModel *)model {
 	NSMutableString *rpt = [NSMutableString string];
 	[rpt appendFormat:@"Data Summary for subject ID %@\n", model.subjectID];
@@ -22,6 +31,7 @@
 	[rpt appendString: [fmtDT stringFromDate: model.sessionStartTime] ?: @""];
 	[rpt appendString:@"\nSession end:   "];
 	[rpt appendString: [fmtDT stringFromDate: model.sessionEndTime] ?: @""];
+	[rpt appendFormat:@"\nClick counter: %@", [self descriptionOfClickCounter:model.clickCounter]];
 
 	[rpt appendString:@"\n\nTrial #   Choice    PR Value   Rate      Latency\n"];
 	[rpt appendString:@"-------   ------    --------   ----      -------\n"];

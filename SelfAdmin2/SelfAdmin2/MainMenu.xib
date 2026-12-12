@@ -779,8 +779,32 @@
                             <action selector="numberOfTrialsValueChanged:" target="579" id="587"/>
                         </connections>
                     </stepper>
+                    <textField verticalHuggingPriority="750" id="Ckc-Lb-001">
+                        <rect key="frame" x="17" y="259" width="92" height="17"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Click counter:" id="Ckc-Lc-001">
+                            <font key="font" metaFont="system"/>
+                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                        </textFieldCell>
+                    </textField>
+                    <popUpButton verticalHuggingPriority="750" id="Ckc-Pp-001">
+                        <rect key="frame" x="114" y="253" width="170" height="25"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                        <popUpButtonCell key="cell" type="push" title="Count" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" tag="1" imageScaling="proportionallyDown" inset="2" selectedItem="Ckc-Mi-002" id="Ckc-Pc-001">
+                            <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" metaFont="system"/>
+                            <menu key="menu" id="Ckc-Mn-001">
+                                <items>
+                                    <menuItem title="None" id="Ckc-Mi-001"/>
+                                    <menuItem title="Count" state="on" tag="1" id="Ckc-Mi-002"/>
+                                    <menuItem title="Count and target" tag="2" id="Ckc-Mi-003"/>
+                                </items>
+                            </menu>
+                        </popUpButtonCell>
+                    </popUpButton>
                     <button imageHugsTitle="YES" verticalHuggingPriority="750" id="561">
-                        <rect key="frame" x="183" y="236" width="96" height="32"/>
+                        <rect key="frame" x="183" y="211" width="96" height="32"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <buttonCell key="cell" type="push" title="Next &gt;&gt;" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="562">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -791,7 +815,7 @@
                         </connections>
                     </button>
                     <button imageHugsTitle="YES" verticalHuggingPriority="750" id="563">
-                        <rect key="frame" x="14" y="236" width="96" height="32"/>
+                        <rect key="frame" x="14" y="211" width="96" height="32"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <buttonCell key="cell" type="push" title="Cancel" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="564">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -901,6 +925,7 @@ DQ
                 <outlet property="nextButton" destination="561" id="595"/>
                 <outlet property="numberOfTrialsField" destination="555" id="584"/>
                 <outlet property="numberOfTrialsStepper" destination="551" id="591"/>
+                <outlet property="clickCounterPopup" destination="Ckc-Pp-001" id="Ckc-Oc-001"/>
                 <outlet property="okButton" destination="565" id="596"/>
                 <outlet property="prTableView" destination="573" id="601"/>
                 <outlet property="prValCol" destination="576" id="613"/>
@@ -973,6 +998,15 @@ DQ
                             <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                         </textFieldCell>
                     </textField>
+                    <textField hidden="YES" verticalHuggingPriority="750" id="Ckc-Tf-001">
+                        <rect key="frame" x="380" y="111" width="250" height="17"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" title="Clicks: 0" id="Ckc-Tc-001">
+                            <font key="font" metaFont="system"/>
+                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                        </textFieldCell>
+                    </textField>
                     <button imageHugsTitle="YES" id="639">
                         <rect key="frame" x="355" y="280" width="300" height="40"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
@@ -1008,6 +1042,7 @@ DQ
                 <outlet property="moneyButton" destination="623" id="633"/>
                 <outlet property="moneyImageView" destination="619" id="634"/>
                 <outlet property="timeRemFld" destination="627" id="635"/>
+                <outlet property="clickCountFld" destination="Ckc-Tf-001" id="Ckc-Oc-002"/>
                 <outlet property="trWinView" destination="609" id="646"/>
                 <outlet property="trialNoFld" destination="648" id="650"/>
                 <outlet property="trialWindow" destination="608" id="636"/>

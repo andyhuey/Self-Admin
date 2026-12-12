@@ -21,6 +21,7 @@ At launch the app shows only the **SelfAdmin Setup** window. The trial window is
 | Subject ID | `XXX` | at least 1 character |
 | Session length (min) | 30 | 1–100, with a stepper |
 | Number of trials | 10 | 1–100, with a stepper |
+| Click counter (SelfAdmin2 only) | Count, or the last setting used | None, Count, Count and target (section 2.5) |
 
 The PR table and the **OK** button start out disabled.
 
@@ -82,7 +83,7 @@ Pressing the button starts the session (2.2) and shows the first choice (2.3).
 - When the session starts, the start time is recorded and the deadline is set to start + session length.
 - Once a second, "Time Remaining: MM:SS" is updated, rounded down. Before the first tick it shows the placeholder "00:00".
 - The timer keeps running through the choice and click phases; it never pauses.
-- When the deadline passes, the session ends with a timeout (2.6).
+- When the deadline passes, the session ends with a timeout (2.7).
 
 ### 2.3 Choice phase
 
@@ -101,19 +102,40 @@ Pressing a choice button:
 
 ### 2.4 Click phase
 
-Shown: "Trial # n" (counting from 1), the instructions "You have selected the ‹label› option. Please respond by clicking the mouse." and the timer. The images and choice buttons are hidden.
+Shown: "Trial # n" (counting from 1), the instructions "You have selected the ‹label› option. Please respond by clicking the mouse." and the timer. The images and choice buttons are hidden. SelfAdmin2 can also show a click counter under the timer (section 2.5).
 
 - Each mouse-down on the window's background counts one click and makes the system beep. Clicks on the instruction text count too (checked by hand, 2026-12-12).
 - When the count reaches the target, the trial ends:
   - **Rate of response** = clicks ÷ seconds from the choice to the last click (decimal).
   - **Click count** = clicks made, which equals the target.
-- If trials are left, the next choice phase (2.3) starts at once. Otherwise the session ends as complete (2.6).
+- If trials are left, the next choice phase (2.3) starts at once. Otherwise the session ends as complete (2.7).
 
-### 2.5 Trial count
+### 2.5 Click counter (SelfAdmin2)
+
+The **Click counter** setting on the setup screen controls what the subject sees under "Time Remaining" during the click phase:
+
+| Setting | Shown | Notes |
+| --- | --- | --- |
+| None | nothing | The same as the 2011 app. |
+| Count (default) | `Clicks: 3` | Confirms that clicks register (each one also beeps). Says nothing about how many are needed. |
+| Count and target | `Clicks: 3 of 30` | Tells the subject the requirement. |
+
+- The counter starts at 0 when the click phase starts, goes up with every click that counts, and is hidden during the choice phase and after the session.
+- The setting is remembered between launches (saved when OK accepts the setup). It's written into the report (section 3), so every results file says what the subject saw.
+
+**Why it's a setting.** Showing the target changes the task. In a progressive-ratio test the break point measures how much work the subject will do for an option.
+- **During a trial:** a subject who can see "40 of 320" knows exactly how much is left, while one who can't has to persist without knowing. These can lead to different break points, especially late in a session, when giving up just means letting the timer run out.
+- **Between trials:** knowing the requirements also makes each choice a more explicit cost-benefit decision.
+- **What other studies do:** animal studies give no such information, and human studies vary.
+- **What to check:** results collected with different settings may not be comparable, and the study's protocol may already say what participants are told.
+
+Count is the default because it gives feedback without revealing the requirement.
+
+### 2.6 Trial count
 
 Every trial ends in a choice. A session has at most *N* trials (the number of trials), so neither option can run past the end of the PR list.
 
-### 2.6 End of session
+### 2.7 End of session
 
 The session ends when the last trial is done ("Session complete.") or the deadline passes ("Session timed out."). Then:
 
@@ -138,6 +160,7 @@ Contents:
 Data Summary for subject ID ‹SubjectID›
 Session start: MM/dd/yyyy hh:mm:ss AM
 Session end:   MM/dd/yyyy hh:mm:ss PM
+Click counter: count only                (SelfAdmin2 only)
 
 Trial #   Choice    PR Value   Rate      Latency
 -------   ------    --------   ----      -------
@@ -151,6 +174,7 @@ Average latency to choose: 2
 ```
 
 - One row per **completed** trial (click count > 0). A trial cut short by a timeout is left out, even if its choice was made.
+- The `Click counter:` line (SelfAdmin2 only) records what the subject saw while clicking: `none`, `count only` or `count and target`.
 - Columns: trial number (from 1), choice (`1` or `2`), click count (labelled "PR Value", equal to the target), rate (two decimals), latency (whole seconds). Column widths are `%5d %7d %9d`, 8 spaces, rate, `%9d`.
 - The two average lines are written only if at least one trial was completed. Average rate = mean of the per-trial rates. Average latency = the sum of latencies divided by the number of trials, in **whole-number division** (the remainder is dropped).
 - Break point = the highest click count among that option's completed trials, or 0 if the option was never completed.
@@ -173,7 +197,7 @@ These describe what the app actually does; they're probably not intended. They a
 
 - **#1. Timeout doesn't stop the click phase.** If time runs out during a click phase, clicks keep counting. Finishing the trial carries on with more trials, and the last trial triggers a second end of session: the report is appended to the first one, rewritten to the same file and printed again. Fixed in SelfAdmin2: once the session has ended, clicks, choices and timer ticks are all ignored, and the choice buttons are hidden. A timeout during a choice phase leaves the choice buttons live, with the same effect.
 - **#2.** Same subject ID on the same day **overwrites** the earlier results file. The default ID `XXX` makes this likely. Fixed in SelfAdmin2 (time in the name, `.1`/`.2` suffixes, cleaned-up subject ID).
-- **#3.** **Write errors are ignored**: "Data written to…" is shown even if the write failed (for example, if the app's folder is read-only). Fixed in SelfAdmin2: it saves to `~/Documents/SelfAdmin Results/` and handles write errors as described in 2.6.
+- **#3.** **Write errors are ignored**: "Data written to…" is shown even if the write failed (for example, if the app's folder is read-only). Fixed in SelfAdmin2: it saves to `~/Documents/SelfAdmin Results/` and handles write errors as described in 2.7.
 - **#4.** Printing throws on 10.4/10.5, where Menlo isn't installed. Not applicable to SelfAdmin2, which no longer prints.
 - **#5.** Quitting mid-session loses all data.
 - **#6.** The final images use the **break point** (a click count) as the image number, so with any normal PR schedule they show image 10. **Intended** (confirmed 2026-12-12): the number of choices earned for that option, meaning its completed trials, capped at 10. That matches how the images move on during the session. A choice cut short by a timeout doesn't count. Fixed in SelfAdmin2.
@@ -188,6 +212,7 @@ These describe what the app actually does; they're probably not intended. They a
 - The placeholder images in the repo's `images/` folder are bundled into the app. An `images/` folder next to the app takes priority, file by file.
 - Closing the trial window doesn't release it (a fix for an ARC crash).
 - The session ends for good at the timeout (#1): later clicks and choices are ignored.
+- Optional click counter on the trial screen, recorded in the report (section 2.5).
 - The setup screen starts with the last-used Ratio Values, or the default schedule (sections 1.2 and 1.4).
 - The two typos above are fixed.
 - The final images show the number of choices earned (#6).

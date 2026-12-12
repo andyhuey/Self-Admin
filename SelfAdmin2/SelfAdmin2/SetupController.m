@@ -12,6 +12,8 @@
 #import "Constants.h"
 #import "PRSchedule.h"
 
+static NSString * const LastClickCounterKey = @"LastClickCounter";
+
 @interface SetupController ()
 
 @property (nonatomic, strong) SelfAdminModel *saModel;
@@ -26,6 +28,7 @@
 @property (nonatomic, weak) IBOutlet NSTextField *numberOfTrialsField;
 @property (nonatomic, weak) IBOutlet NSStepper *sessionLengthStepper;
 @property (nonatomic, weak) IBOutlet NSStepper *numberOfTrialsStepper;
+@property (nonatomic, weak) IBOutlet NSPopUpButton *clickCounterPopup;
 
 @property (nonatomic, weak) IBOutlet NSButton *cancelButton;
 @property (nonatomic, weak) IBOutlet NSButton *nextButton;
@@ -51,6 +54,15 @@
 	[self.sessionLengthStepper setIntegerValue: DefaultSessionLength];
 	[self.numberOfTrialsField setIntegerValue: DefaultNumOfTrials];
 	[self.numberOfTrialsStepper setIntegerValue: DefaultNumOfTrials];
+
+	// click counter: the last setting used, or Count
+	SAClickCounter counter = DefaultClickCounter;
+	id saved = [[NSUserDefaults standardUserDefaults] objectForKey:LastClickCounterKey];
+	if ([saved isKindOfClass:[NSNumber class]]
+		&& [self.clickCounterPopup.menu itemWithTag:[saved integerValue]] != nil) {
+		counter = [saved integerValue];
+	}
+	[self.clickCounterPopup selectItemWithTag:counter];
 }
 
 - (IBAction) sessionLengthValueChanged:(id)sender {
@@ -78,6 +90,7 @@
 	[self.numberOfTrialsField setEnabled: enable];
 	[self.sessionLengthStepper setEnabled: enable];
 	[self.numberOfTrialsStepper setEnabled: enable];
+	[self.clickCounterPopup setEnabled: enable];
 	[self.nextButton setEnabled: enable];
 }
 
@@ -133,6 +146,7 @@
 	self.saModel.subjectID = [self.subjectIDField stringValue];
 	self.saModel.sessionLength = nSessionLength;
 	self.saModel.numberOfTrials = nTrials;
+	self.saModel.clickCounter = self.clickCounterPopup.selectedTag;
 
 	// init the array for the PR values: the list from the last session if
 	// it has the same number of trials, otherwise the default schedule
@@ -169,6 +183,7 @@
 
 	// start with this list next time
 	[PRSchedule saveLastUsedValues:self.saModel.prValues];
+	[[NSUserDefaults standardUserDefaults] setInteger:self.saModel.clickCounter forKey:LastClickCounterKey];
 
 	// pass the model along to TrialController.
 	self.trialCtrl.saModel = self.saModel;

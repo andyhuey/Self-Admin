@@ -13,6 +13,7 @@
 -(instancetype) init {
 	if (self = [super init]) {
 		_trialList = [[NSMutableArray alloc] initWithCapacity: MaxNumOfTrials];
+		_clickCounter = DefaultClickCounter;
 	}
 	return self;
 }
